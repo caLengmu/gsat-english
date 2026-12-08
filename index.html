@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="paper" data-font="medium">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>學測英文・全方位自學系統</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-title">學測英文・全方位自學系統</span>
+      <span class="brand-sub">單字形音義 × 語意區塊・句子結構 × 篇章邏輯</span>
+    </div>
+    <div class="topbar-right">
+      <select class="year-select" id="yearSelector" aria-label="選擇學測年份"></select>
+      <button class="icon-btn" id="btnSettings" aria-label="設定">⚙️ 設定</button>
+    </div>
+  </header>
+
+  <!-- Settings Popover -->
+  <div class="settings-popover" id="settingsPopover">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.85rem; padding-bottom:0.55rem; border-bottom:1px solid var(--border-color);">
+      <span style="font-weight:800; font-size:0.95rem; color:var(--accent-primary);">⚙️ 閱讀與語音設定</span>
+      <button class="modal-close-btn" id="btnCloseSettings" style="width:1.9rem; height:1.9rem; font-size:0.95rem;" aria-label="關閉設定">✕</button>
+    </div>
+    <div class="setting-group">
+      <div class="setting-label"><span>字體大小（手機已自動最佳化放大）</span></div>
+      <div class="segmented-control" id="fontSelector">
+        <button class="seg-btn" data-val="small">小</button>
+        <button class="seg-btn active" data-val="medium">標準</button>
+        <button class="seg-btn" data-val="large">大</button>
+      </div>
+    </div>
+
+    <div class="setting-group">
+      <div class="setting-label"><span>閱讀主題配色</span></div>
+      <div class="segmented-control" id="themeSelector">
+        <button class="seg-btn active" data-val="paper">溫潤紙張</button>
+        <button class="seg-btn" data-val="sage">護眼豆沙</button>
+        <button class="seg-btn" data-val="dark">深邃夜間</button>
+      </div>
+    </div>
+
+    <div class="setting-group">
+      <div class="setting-label">
+        <span>美式發音語速 (en-US)</span>
+        <span id="rateHint">預設 0.8x</span>
+      </div>
+      <div class="rate-control">
+        <button class="rate-btn" id="rateDec">−</button>
+        <span class="rate-value" id="rateDisplay">0.8x</span>
+        <button class="rate-btn" id="rateInc">＋</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 共用全螢幕彈出視窗 (Modal) -->
+  <div class="modal-backdrop" id="globalModal" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <span class="modal-title" id="globalModalTitle">解說視窗</span>
+        <button class="modal-close-btn" id="globalModalClose" aria-label="關閉視窗">✕</button>
+      </div>
+      <div class="modal-body" id="globalModalBody"></div>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- 11大題型順序導覽列 -->
+    <nav class="section-nav" id="sectionNav" aria-label="學測題型導覽"></nav>
+
+    <!-- 三大核心學習模式切換 -->
+    <div class="mode-tabs">
+      <button class="mode-tab active" data-mode="practice">📖 題目精讀與拆解</button>
+      <button class="mode-tab" data-mode="srs">🧠 SRS 音形義閃卡 (<span id="dueCountBadge">0</span>)</button>
+      <button class="mode-tab" data-mode="bank">🗂️ 11大題單字庫</button>
+    </div>
+
+    <!-- 模式 1：題目練習與逐句／篇章解說 -->
+    <section id="viewPractice">
+      <div id="questionsContainer"></div>
+    </section>
+
+    <!-- 模式 2：SRS 間隔重複閃卡 -->
+    <section id="viewSrs" class="hidden">
+      <div id="srsContainer"></div>
+    </section>
+
+    <!-- 模式 3：可勾選單字庫 (IndexedDB 同步) -->
+    <section id="viewBank" class="hidden">
+      <div class="card">
+        <div class="bank-controls">
+          <div>
+            <strong>學習清單管理</strong>
+            <div style="font-size:0.82rem; color:var(--text-secondary);">
+              取消勾選「已經完全學會」的單字，該字將不會出現在解說重點與 SRS 複習中。
+            </div>
+          </div>
+          <div style="display:flex; gap:0.4rem;">
+            <button class="icon-btn" id="btnCheckAll">全部勾選</button>
+            <button class="icon-btn" id="btnResetSRS" style="color:var(--danger-text);">重置SRS進度</button>
+          </div>
+        </div>
+        <div id="vocabBankContainer"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 1. 註冊多年度容器 -->
+  <script src="data/registry.js"></script>
+  <!-- 2. 載入各年度題庫資料（未來新增 112、113 年只需在此多引入一隻 JS 檔） -->
+  <script src="data/year-111.js"></script>
+  <!-- 3. 載入共用核心引擎 -->
+  <script src="app.js"></script>
+</body>
+</html>
