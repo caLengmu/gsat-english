@@ -20,219 +20,376 @@
 ];
 
   /* =====================================================================
-   【老師自訂區 2：單字庫（依 11 大題順序排列，預設收錄超過 A2 等級單字）】
+   【老師自訂區 2：單字庫（依 11 大題順序排列，預設收錄Lv. 3 ～ Lv. 6 單字）】
    ===================================================================== */
 const VOCAB_SEED = [
-  // -------------------- (1) 詞彙題 (第 1~10 題) --------------------
-  { id: 'y111_v01_1', sectionId: 'sec01_vocab', qNum: 1, word: 'deliver', syllables: 'de-liv-er', pos: 'v.', cefr: 'B1', zh: '遞送、運送；發表（演說）', collocations: ['have sth delivered to + 地點 (請人把某物送到…)', 'deliver a speech (發表演說)'], context: "He often orders pizza online and has it delivered to his house." },
-  { id: 'y111_v01_2', sectionId: 'sec01_vocab', qNum: 1, word: 'advance', syllables: 'ad-vance', pos: 'v./n.', cefr: 'B1', zh: '前進、推進；預付', collocations: ['in advance (事先、提前)', 'technological advances (科技進步)'], context: "We booked the train tickets two weeks in advance." },
-  { id: 'y111_v01_3', sectionId: 'sec01_vocab', qNum: 1, word: 'stretch', syllables: 'stretch', pos: 'v./n.', cefr: 'B1', zh: '伸展、拉長；延伸', collocations: ['stretch out (伸展肢體)', 'stretch one’s budget (精打細算)'], context: "You should stretch your muscles before going for a run." },
+  // -------------------- ①詞彙題 (共 48 字，大考中心 Lv. 3 ～ Lv. 6) --------------------
+  { id: 'y111_v02_1', sectionId: 'sec01_vocab', qNum: 2, word: 'assistant', syllables: 'as-sis-tant', pos: 'n.', cefr: 'Lv. 3', zh: '助理、助手', collocations: ['personal assistant (私人助理)', 'shop assistant (店員)'], context: "Jane is the best assistant I have ever had in my office." },
+  { id: 'y111_v02_3', sectionId: 'sec01_vocab', qNum: 2, word: 'contribution', syllables: 'con-tri-bu-tion', pos: 'n.', cefr: 'Lv. 4', zh: '貢獻；捐獻', collocations: ['make a contribution to + N/V-ing (對…做出貢獻)'], context: "She made a significant contribution to medical research." },
+  { id: 'y111_v02_4', sectionId: 'sec01_vocab', qNum: 2, word: 'politician', syllables: 'pol-i-ti-cian', pos: 'n.', cefr: 'Lv. 3', zh: '政治人物、政客', collocations: ['local politician (地方政要)'], context: "The politician promised to improve public transportation." },
+  { id: 'y111_v03_1', sectionId: 'sec01_vocab', qNum: 3, word: 'puppet', syllables: 'pup-pet', pos: 'n.', cefr: 'Lv. 3', zh: '木偶、布袋戲偶', collocations: ['hand puppet show (布袋戲)', 'puppet theater (木偶劇團)'], context: "The temple hosted traditional Taiwanese operas and hand puppet shows." },
+  { id: 'y111_v04_1', sectionId: 'sec01_vocab', qNum: 4, word: 'potentially', syllables: 'po-ten-tial-ly', pos: 'adv.', cefr: 'Lv. 4', zh: '潛在地、可能地', collocations: ['potentially fatal / dangerous (可能致命的／危險的)'], context: "The new vaccine was banned due to its potentially fatal side effects." },
+  { id: 'y111_v04_2', sectionId: 'sec01_vocab', qNum: 4, word: 'fatal', syllables: 'fa-tal', pos: 'adj.', cefr: 'Lv. 4', zh: '致命的、毀滅性的', collocations: ['fatal side effects (致命副作用)', 'a fatal mistake (致命錯誤)'], context: "Ignoring safety rules on a construction site can be fatal." },
+  { id: 'y111_v04_3', sectionId: 'sec01_vocab', qNum: 4, word: 'delicately', syllables: 'del-i-cate-ly', pos: 'adv.', cefr: 'Lv. 4', zh: '精緻地、微妙謹慎地', collocations: ['handle the issue delicately (謹慎處理問題)'], context: "The glass ornament was delicately carved by hand." },
+  { id: 'y111_v04_4', sectionId: 'sec01_vocab', qNum: 4, word: 'ambiguously', syllables: 'am-big-u-ous-ly', pos: 'adv.', cefr: 'Lv. 4', zh: '模稜兩可地、含糊不清地', collocations: ['worded ambiguously (措辭含糊)'], context: "The contract was written so ambiguously that nobody understood it." },
+  { id: 'y111_v04_5', sectionId: 'sec01_vocab', qNum: 4, word: 'optionally', syllables: 'op-tion-al-ly', pos: 'adv.', cefr: 'Lv. 5', zh: '可自由選擇地、非強制地', collocations: ['available optionally (可選配的)'], context: "Students may optionally submit an extra report for bonus points." },
+  { id: 'y111_v05_1', sectionId: 'sec01_vocab', qNum: 5, word: 'tag', syllables: 'tag', pos: 'v./n.', cefr: 'Lv. 3', zh: '加標籤於、標記', collocations: ['tag photos with dates (為照片標註日期)', 'price tag (價格標籤)'], context: "Tagging the photos with dates and keywords helps you sort them easily." },
+  { id: 'y111_v05_2', sectionId: 'sec01_vocab', qNum: 5, word: 'flock', syllables: 'flock', pos: 'v./n.', cefr: 'Lv. 3', zh: '群集、蜂擁而至；一群（鳥／羊）', collocations: ['flock to + 地點 (蜂擁前往…)', 'a flock of birds (一群鳥)'], context: "Tourists flock to the valley every spring to see cherry blossoms." },
+  { id: 'y111_v05_3', sectionId: 'sec01_vocab', qNum: 5, word: 'snap', syllables: 'snap', pos: 'v.', cefr: 'Lv. 3', zh: '快速拍攝；啪地折斷', collocations: ['snap a photo (快拍一張照)', 'snap at sb (對某人厲聲說話)'], context: "She took out her phone and snapped a quick photo of the sunset." },
+  { id: 'y111_v06_1', sectionId: 'sec01_vocab', qNum: 6, word: 'agreeable', syllables: 'a-gree-a-ble', pos: 'adj.', cefr: 'Lv. 4', zh: '隨和的、令人愉快的；同意的', collocations: ['an agreeable person (隨和好相處的人)', 'be agreeable to a plan (同意某計畫)'], context: "An agreeable person is usually pleasant and easy to get along with." },
+  { id: 'y111_v06_2', sectionId: 'sec01_vocab', qNum: 6, word: 'enormous', syllables: 'e-nor-mous', pos: 'adj.', cefr: 'Lv. 4', zh: '巨大的、龐大的', collocations: ['enormous amount of time (大量的時間)'], context: "The project required an enormous amount of effort and patience." },
+  { id: 'y111_v06_3', sectionId: 'sec01_vocab', qNum: 6, word: 'intimate', syllables: 'in-ti-mate', pos: 'adj.', cefr: 'Lv. 4', zh: '親密的、私人的；詳盡的', collocations: ['intimate friends (摯友)', 'intimate atmosphere (溫馨私密的氛圍)'], context: "They shared an intimate dinner with just a few close friends." },
+  { id: 'y111_v06_4', sectionId: 'sec01_vocab', qNum: 6, word: 'ultimate', syllables: 'ul-ti-mate', pos: 'adj.', cefr: 'Lv. 5', zh: '最終的、極致的', collocations: ['ultimate goal (最終目標)'], context: "Our ultimate goal is to help students become independent learners." },
+  { id: 'y111_v07_1', sectionId: 'sec01_vocab', qNum: 7, word: 'visible', syllables: 'vis-i-ble', pos: 'adj.', cefr: 'Lv. 3', zh: '看得見的、明顯的', collocations: ['barely visible to + 對象 (對…而言幾乎看不見)', 'visible to the naked eye (肉眼可見)'], context: "The entrance of the restaurant is barely visible to passersby." },
+  { id: 'y111_v07_2', sectionId: 'sec01_vocab', qNum: 7, word: 'identical', syllables: 'i-den-ti-cal', pos: 'adj.', cefr: 'Lv. 4', zh: '完全相同的、一模一樣的', collocations: ['be identical to + N (與…完全相同)', 'identical twins (同卵雙胞胎)'], context: "The two dresses look almost identical in color and style." },
+  { id: 'y111_v07_3', sectionId: 'sec01_vocab', qNum: 7, word: 'remarkable', syllables: 're-mark-a-ble', pos: 'adj.', cefr: 'Lv. 4', zh: '非凡的、引人注目的', collocations: ['a remarkable achievement (非凡的成就)'], context: "She has made remarkable progress in English over the past month." },
+  { id: 'y111_v08_1', sectionId: 'sec01_vocab', qNum: 8, word: 'eventual', syllables: 'e-ven-tu-al', pos: 'adj.', cefr: 'Lv. 4', zh: '最終的、結果的', collocations: ['the eventual cost / outcome (最終花費／結果)'], context: "The original budget was NT$5,000, but the eventual cost was higher." },
+  { id: 'y111_v08_2', sectionId: 'sec01_vocab', qNum: 8, word: 'moderate', syllables: 'mod-er-ate', pos: 'adj.', cefr: 'Lv. 4', zh: '適度的、溫和的、中等的', collocations: ['moderate exercise (適度運動)', 'at a moderate price (以公道的價格)'], context: "Doctors recommend thirty minutes of moderate exercise every day." },
+  { id: 'y111_v08_3', sectionId: 'sec01_vocab', qNum: 8, word: 'absolute', syllables: 'ab-so-lute', pos: 'adj.', cefr: 'Lv. 4', zh: '絕對的、完全的', collocations: ['absolute silence (鴉雀無聲)', 'have absolute confidence in (對…有絕對信心)'], context: "The teacher demanded absolute silence during the mock exam." },
+  { id: 'y111_v08_4', sectionId: 'sec01_vocab', qNum: 8, word: 'promising', syllables: 'prom-is-ing', pos: 'adj.', cefr: 'Lv. 4', zh: '有希望的、有前途的', collocations: ['a promising young scientist (前途看好的年輕科學家)'], context: "The initial results of the medical trial look very promising." },
+  { id: 'y111_v09_1', sectionId: 'sec01_vocab', qNum: 9, word: 'quest', syllables: 'quest', pos: 'n.', cefr: 'Lv. 5', zh: '探索、追求、尋覓', collocations: ['go on a quest for + N (踏上尋找…的旅程)', 'in quest of (尋求…)'], context: "Adam decided to go on a quest for dinosaur fossils in South Dakota." },
+  { id: 'y111_v09_2', sectionId: 'sec01_vocab', qNum: 9, word: 'fossil', syllables: 'fos-sil', pos: 'n.', cefr: 'Lv. 4', zh: '化石', collocations: ['dinosaur fossils (恐龍化石)', 'fossil fuels (化石燃料)'], context: "Scientists discovered well-preserved dinosaur fossils in the desert." },
+  { id: 'y111_v10_1', sectionId: 'sec01_vocab', qNum: 10, word: 'blush', syllables: 'blush', pos: 'v./n.', cefr: 'Lv. 5', zh: '臉紅、泛紅', collocations: ['blush with embarrassment (羞紅了臉)', 'blush like a young bride (像年輕新娘般泛紅)'], context: "With pink cherry blossoms blooming, the valley blushes like a young bride." },
+  { id: 'y111_v10_2', sectionId: 'sec01_vocab', qNum: 10, word: 'bounce', syllables: 'bounce', pos: 'v.', cefr: 'Lv. 4', zh: '彈跳、反彈', collocations: ['bounce back (迅速恢復、反彈)'], context: "The rubber ball bounced off the wall and rolled under the desk." },
+  { id: 'y111_v10_3', sectionId: 'sec01_vocab', qNum: 10, word: 'polish', syllables: 'pol-ish', pos: 'v./n.', cefr: 'Lv. 4', zh: '擦亮、潤飾（文章）', collocations: ['polish one’s writing skills (潤飾寫作技巧)'], context: "Make sure to polish your English essay before handing it in." },
+  { id: 'y111_v10_4', sectionId: 'sec01_vocab', qNum: 10, word: 'transfer', syllables: 'trans-fer', pos: 'v./n.', cefr: 'Lv. 4', zh: '轉移、轉學、轉乘', collocations: ['transfer data from A to B (將資料從A傳輸到B)'], context: "You can transfer the photos from your camera to your laptop." },
+  { id: 'y111_ext_001', sectionId: 'sec01_vocab', qNum: 1, word: 'advanced', syllables: 'ad-vanced', pos: 'adj.', cefr: 'Lv. 3', zh: '先進的、進步的', collocations: ["have advanced considerably (已大幅進步演進)"], context: "When Jeffery doesn't feel like cooking, he often orders pizza online and has it delivered to his house. advanced delivered offered stretched" },
+  { id: 'y111_ext_002', sectionId: 'sec01_vocab', qNum: 3, word: 'opera', syllables: 'op-er-a', pos: 'n.', cefr: 'Lv. 4', zh: '歌劇、戲劇', collocations: ["Taiwanese opera (歌仔戲)", "opera house (歌劇院)"], context: "The temple celebrated the Mazu Festival by hosting ten days of lion dances, Taiwanese operas, and traditional hand puppet shows. chat quiz puppet variety" },
+  { id: 'y111_ext_003', sectionId: 'sec01_vocab', qNum: 3, word: 'chat', syllables: 'chat', pos: 'v./n.', cefr: 'Lv. 3', zh: '聊天、閒談', collocations: ["chat with neighbors comfortably (自在地與鄰居聊天)"], context: "The temple celebrated the Mazu Festival by hosting ten days of lion dances, Taiwanese operas, and traditional hand puppet shows. chat quiz puppet variety" },
+  { id: 'y111_ext_004', sectionId: 'sec01_vocab', qNum: 3, word: 'variety', syllables: 'variety', pos: 'n./v./adj.', cefr: 'Lv. 3', zh: '（大考中心第 3 級詞彙）', collocations: ["variety (核心用法)"], context: "The temple celebrated the Mazu Festival by hosting ten days of lion dances, Taiwanese operas, and traditional hand puppet shows. chat quiz puppet variety" },
+  { id: 'y111_ext_005', sectionId: 'sec01_vocab', qNum: 4, word: 'vaccine', syllables: 'vac-cine', pos: 'n.', cefr: 'Lv. 6', zh: '疫苗', collocations: ["develop a vaccine (研發疫苗)", "vaccine side effects (疫苗副作用)"], context: "The new vaccine was banned by the Food and Drug Administration due to its potentially fatal side effects. potentially delicately ambiguously optionally" },
+  { id: 'y111_ext_006', sectionId: 'sec01_vocab', qNum: 4, word: 'ban', syllables: 'ban', pos: 'v./n.', cefr: 'Lv. 5', zh: '禁止、查禁；禁令', collocations: ["ban sth due to... (因…而禁止某物)", "a ban on smoking (禁菸令)"], context: "The new vaccine was banned by the Food and Drug Administration due to its potentially fatal side effects. potentially delicately ambiguously optionally" },
+  { id: 'y111_ext_007', sectionId: 'sec01_vocab', qNum: 4, word: 'administration', syllables: 'ad-min-is-tra-tion', pos: 'n.', cefr: 'Lv. 5', zh: '行政管理、政府機構', collocations: ["Food and Drug Administration (食品藥物管理局)", "business administration (企業管理)"], context: "The new vaccine was banned by the Food and Drug Administration due to its potentially fatal side effects. potentially delicately ambiguously optionally" },
+  { id: 'y111_ext_008', sectionId: 'sec01_vocab', qNum: 7, word: 'alley', syllables: 'al-ley', pos: 'n.', cefr: 'Lv. 3', zh: '小巷、弄堂', collocations: ["hidden in a small alley (深藏在小巷裡)", "blind alley (死胡同)"], context: "Hidden deep in a small alley among various tiny shops, the entrance of the Michelin star restaurant is barely visible to passersby. identical visible available remarkable" },
+  { id: 'y111_ext_009', sectionId: 'sec01_vocab', qNum: 7, word: 'various', syllables: 'var-i-ous', pos: 'adj.', cefr: 'Lv. 3', zh: '各式各樣的、不同的', collocations: ["for various reasons (出於各種原因)", "various types of (各種類型的)"], context: "Hidden deep in a small alley among various tiny shops, the entrance of the Michelin star restaurant is barely visible to passersby. identical visible available remarkable" },
+  { id: 'y111_ext_010', sectionId: 'sec01_vocab', qNum: 7, word: 'barely', syllables: 'bare-ly', pos: 'adv.', cefr: 'Lv. 3', zh: '幾乎不、僅僅', collocations: ["barely visible (幾乎看不見)", "barely enough (勉強足夠)"], context: "Hidden deep in a small alley among various tiny shops, the entrance of the Michelin star restaurant is barely visible to passersby. identical visible available remarkable" },
+  { id: 'y111_ext_011', sectionId: 'sec01_vocab', qNum: 8, word: 'original', syllables: 'o-rig-i-nal', pos: 'adj./n.', cefr: 'Lv. 3', zh: '原本的、最初的；原作', collocations: ["original budget / plan (原本的預算／計畫)"], context: "The original budget for my round-island trip was NT$5,000, but the eventual cost is likely to be 50 percent higher. moderate absolute promising eventual" },
+  { id: 'y111_ext_012', sectionId: 'sec01_vocab', qNum: 8, word: 'budget', syllables: 'budg-et', pos: 'n./v.', cefr: 'Lv. 3', zh: '預算', collocations: ["within / over budget (在預算內／超出預算)", "round-island trip budget (環島旅行預算)"], context: "The original budget for my round-island trip was NT$5,000, but the eventual cost is likely to be 50 percent higher. moderate absolute promising eventual" },
+  { id: 'y111_ext_013', sectionId: 'sec01_vocab', qNum: 8, word: 'percent', syllables: 'per-cent', pos: 'n./adv.', cefr: 'Lv. 4', zh: '百分之…', collocations: ["50 percent higher (高出百分之五十)", "70 percent of the genes (百分之七十的基因)"], context: "The original budget for my round-island trip was NT$5,000, but the eventual cost is likely to be 50 percent higher. moderate absolute promising eventual" },
+  { id: 'y111_ext_014', sectionId: 'sec01_vocab', qNum: 9, word: 'dinosaur', syllables: 'di-no-saur', pos: 'n.', cefr: 'Lv. 3', zh: '恐龍', collocations: ["dinosaur fossils (恐龍化石)", "extinct dinosaurs (滅絕的恐龍)"], context: "After watching a TV program on natural history, Adam decided to go on a quest for dinosaur fossils in South Dakota. trial route strike quest" },
+  { id: 'y111_ext_015', sectionId: 'sec01_vocab', qNum: 9, word: 'route', syllables: 'route', pos: 'n./v./adj.', cefr: 'Lv. 4', zh: '（大考中心第 4 級詞彙）', collocations: ["route (核心用法)"], context: "After watching a TV program on natural history, Adam decided to go on a quest for dinosaur fossils in South Dakota. trial route strike quest" },
+  { id: 'y111_ext_016', sectionId: 'sec01_vocab', qNum: 10, word: 'cherry', syllables: 'cher-ry', pos: 'n.', cefr: 'Lv. 3', zh: '櫻桃；櫻花樹', collocations: ["cherry blossoms (櫻花)"], context: "With pink cherry blossoms blooming everywhere, the valley blushes like a young bride under the bright spring sunshine. bounces blushes polishes transfers" },
+  { id: 'y111_ext_017', sectionId: 'sec01_vocab', qNum: 10, word: 'blossom', syllables: 'blos-som', pos: 'n./v.', cefr: 'Lv. 4', zh: '花朵、花簇；開花', collocations: ["cherry blossoms (櫻花)", "in full blossom (盛開)"], context: "With pink cherry blossoms blooming everywhere, the valley blushes like a young bride under the bright spring sunshine. bounces blushes polishes transfers" },
+  { id: 'y111_ext_018', sectionId: 'sec01_vocab', qNum: 10, word: 'bloom', syllables: 'bloom', pos: 'v./n.', cefr: 'Lv. 4', zh: '開花、綻放；花期', collocations: ["blossoms blooming everywhere (花朵處處盛開)", "in bloom (正在開花)"], context: "With pink cherry blossoms blooming everywhere, the valley blushes like a young bride under the bright spring sunshine. bounces blushes polishes transfers" },
+  { id: 'y111_ext_019', sectionId: 'sec01_vocab', qNum: 10, word: 'bride', syllables: 'bride', pos: 'n.', cefr: 'Lv. 3', zh: '新娘', collocations: ["a young bride (年輕新娘)", "bride and groom (新娘與新郎)"], context: "With pink cherry blossoms blooming everywhere, the valley blushes like a young bride under the bright spring sunshine. bounces blushes polishes transfers" },
 
-  { id: 'y111_v02_1', sectionId: 'sec01_vocab', qNum: 2, word: 'assistant', syllables: 'as-sis-tant', pos: 'n.', cefr: 'B1', zh: '助理、助手', collocations: ['personal assistant (私人助理)', 'shop assistant (店員)'], context: "Jane is the best assistant I have ever had in my office." },
-  { id: 'y111_v02_2', sectionId: 'sec01_vocab', qNum: 2, word: 'influence', syllables: 'in-flu-ence', pos: 'n./v.', cefr: 'B1', zh: '影響（力）', collocations: ['have a positive influence on (對…有正面影響)', 'under the influence of (受…影響)'], context: "Parents have a strong influence on their children's reading habits." },
-  { id: 'y111_v02_3', sectionId: 'sec01_vocab', qNum: 2, word: 'contribution', syllables: 'con-tri-bu-tion', pos: 'n.', cefr: 'B2', zh: '貢獻；捐獻', collocations: ['make a contribution to + N/V-ing (對…做出貢獻)'], context: "She made a significant contribution to medical research." },
-  { id: 'y111_v02_4', sectionId: 'sec01_vocab', qNum: 2, word: 'politician', syllables: 'pol-i-ti-cian', pos: 'n.', cefr: 'B1', zh: '政治人物、政客', collocations: ['local politician (地方政要)'], context: "The politician promised to improve public transportation." },
+  // -------------------- ②綜合測驗(一) (共 25 字，大考中心 Lv. 3 ～ Lv. 6) --------------------
+  { id: 'y111_vc1_02', sectionId: 'sec02_cloze1', qNum: 11, word: 'concentrate', syllables: 'con-cen-trate', pos: 'v.', cefr: 'Lv. 4', zh: '集中、聚集；專注於', collocations: ['be concentrated in + 地點 (集中在某地)', 'concentrate on + N/V-ing (專心於…)'], context: "Most of the city's tech companies are concentrated in this science park." },
+  { id: 'y111_vc1_03', sectionId: 'sec02_cloze1', qNum: 11, word: 'initiate', syllables: 'i-ni-ti-ate', pos: 'v.', cefr: 'Lv. 5', zh: '發起、創始、啟動', collocations: ['initiate a concept / project (發起一個概念／計畫)'], context: "The concept of book towns was initiated by Richard Booth in 1961." },
+  { id: 'y111_vc1_04', sectionId: 'sec02_cloze1', qNum: 11, word: 'acknowledge', syllables: 'ac-knowl-edge', pos: 'v.', cefr: 'Lv. 5', zh: '承認、認可；致謝', collocations: ['acknowledge the importance of (認可…的重要性)'], context: "The author acknowledged the support of her family in the preface." },
+  { id: 'y111_vc1_05', sectionId: 'sec02_cloze1', qNum: 11, word: 'manipulate', syllables: 'ma-nip-u-late', pos: 'v.', cefr: 'Lv. 5', zh: '操縱、控制；熟練操作', collocations: ['manipulate public opinion (操縱輿論)'], context: "The media should report facts fairly rather than manipulate readers." },
+  { id: 'y111_vc1_06', sectionId: 'sec02_cloze1', qNum: 11, word: 'sustainable', syllables: 'sus-tain-a-ble', pos: 'adj.', cefr: 'Lv. 5', zh: '永續的、可持續發展的', collocations: ['sustainable rural development (永續鄉村發展)', 'sustainable energy (永續能源)'], context: "The small town soon became a model of sustainable rural development." },
+  { id: 'y111_vc1_08', sectionId: 'sec02_cloze1', qNum: 13, word: 'steer', syllables: 'steer', pos: 'v.', cefr: 'Lv. 5', zh: '引導、掌舵、管理', collocations: ['organizations steered by volunteers (由志工帶領營運的組織)'], context: "Others have non-profit organizations steered by dedicated local volunteers." },
+  { id: 'y111_vc1_09', sectionId: 'sec02_cloze1', qNum: 14, word: 'release', syllables: 're-lease', pos: 'n./v.', cefr: 'Lv. 3', zh: '新發行作品（新書／專輯）；釋放', collocations: ['discuss their latest releases (討論他們最新出版的作品)', 'press release (新聞稿)'], context: "Clunes holds a monthly book talk that hosts authors to discuss their latest releases." },
+  { id: 'y111_vc1_10', sectionId: 'sec02_cloze1', qNum: 14, word: 'agenda', syllables: 'a-gen-da', pos: 'n.', cefr: 'Lv. 5', zh: '議程、待辦事項', collocations: ['on the agenda (在議程上、計畫中)'], context: "Environmental protection is high on the government's agenda this year." },
+  { id: 'y111_vc1_11', sectionId: 'sec02_cloze1', qNum: 15, word: 'conform', syllables: 'con-form', pos: 'v.', cefr: 'Lv. 5', zh: '遵從、順應、符合', collocations: ['conform to rules / standards (遵守規範／符合標準)'], context: "All buildings in the historic district must conform to strict design rules." },
+  { id: 'y111_vc1_12', sectionId: 'sec02_cloze1', qNum: 15, word: 'preserve', syllables: 'pre-serve', pos: 'v.', cefr: 'Lv. 4', zh: '保存、保護、維護', collocations: ['preserve the physical book (保存實體書)', 'preserve cultural heritage (保存文化遺產)'], context: "These towns highlight the importance of preserving the physical book." },
+  { id: 'y111_vc1_13', sectionId: 'sec02_cloze1', qNum: 15, word: 'complement', syllables: 'com-ple-ment', pos: 'n./v.', cefr: 'Lv. 6', zh: '補充物、相輔相成之物（注意勿與 compliment 讚美混淆）', collocations: ['as a complement to + N (作為…的互補／補充)'], context: "Physical books serve as a wonderful complement to digital technology." },
+  { id: 'y111_ext_020', sectionId: 'sec02_cloze1', qNum: 11, word: 'rural', syllables: 'ru-ral', pos: 'adj.', cefr: 'Lv. 4', zh: '鄉村的、農村的', collocations: ["a rural town (鄉村小鎮)", "rural development (鄉村發展)"], context: "A book town is a rural town in which second-hand and antiquarian bookshops are concentrated." },
+  { id: 'y111_ext_021', sectionId: 'sec02_cloze1', qNum: 11, word: 'concept', syllables: 'con-cept', pos: 'n.', cefr: 'Lv. 4', zh: '概念、觀念', collocations: ["initiate a concept (發起一個概念)", "basic concept (基本概念)"], context: "The concept was initiated by Richard Booth, who opened the first second-hand bookshop in Hay-on-Wye, UK in 1961." },
+  { id: 'y111_ext_022', sectionId: 'sec02_cloze1', qNum: 11, word: 'booth', syllables: 'booth', pos: 'n.', cefr: 'Lv. 5', zh: '攤位、亭子；（人名）布斯', collocations: ["information booth (服務台)", "phone booth (電話亭)"], context: "The concept was initiated by Richard Booth, who opened the first second-hand bookshop in Hay-on-Wye, UK in 1961." },
+  { id: 'y111_ext_023', sectionId: 'sec02_cloze1', qNum: 11, word: 'hay', syllables: 'hay', pos: 'n.', cefr: 'Lv. 3', zh: '乾草', collocations: ["make hay (曬乾草)", "Hay-on-Wye (英國海伊書鎮)"], context: "The concept was initiated by Richard Booth, who opened the first second-hand bookshop in Hay-on-Wye, UK in 1961." },
+  { id: 'y111_ext_024', sectionId: 'sec02_cloze1', qNum: 11, word: 'tourism', syllables: 'tour-ism', pos: 'n.', cefr: 'Lv. 3', zh: '觀光業、旅遊業', collocations: ["rural development and tourism (鄉村發展與觀光)", "ecotourism (生態旅遊)"], context: "Following him, many local people opened their own bookshops, and the small town soon became a model of sustainable rural development and tourism." },
+  { id: 'y111_ext_025', sectionId: 'sec02_cloze1', qNum: 11, word: 'similarity', syllables: 'sim-i-lar-i-ty', pos: 'n.', cefr: 'Lv. 3', zh: '相似之處、類似性', collocations: ["where the similarities end (相似之處到此為止)"], context: "Although all book towns have a great number of bookshops, that's where the similarities end." },
+  { id: 'y111_ext_026', sectionId: 'sec02_cloze1', qNum: 11, word: 'unique', syllables: 'u-nique', pos: 'adj.', cefr: 'Lv. 3', zh: '獨特的、獨一無二的', collocations: ["unique features / charms (獨特風貌／魅力)"], context: "Each of these towns shows unique features of its own." },
+  { id: 'y111_ext_027', sectionId: 'sec02_cloze1', qNum: 11, word: 'volunteer', syllables: 'vol-un-teer', pos: 'n./v.', cefr: 'Lv. 4', zh: '志工、義工；自願做', collocations: ["steered by volunteers (由志工帶領營運)", "volunteer to help (自願幫忙)"], context: "Some have many small private shops, while others have organizations steered by volunteers." },
+  { id: 'y111_ext_028', sectionId: 'sec02_cloze1', qNum: 11, word: 'attract', syllables: 'at-tract', pos: 'v.', cefr: 'Lv. 3', zh: '吸引、引起…的注意', collocations: ["attract visitors / tourists (吸引遊客)"], context: "Some even run regular activities to attract visitors. For example, an annual book festival is held in Hay-on-Wye. Clunes, in Australia, holds a monthly book talk that hosts authors to discuss their latest releases." },
+  { id: 'y111_ext_029', sectionId: 'sec02_cloze1', qNum: 11, word: 'annual', syllables: 'an-nu-al', pos: 'adj.', cefr: 'Lv. 4', zh: '每年的、年度的', collocations: ["an annual book festival (年度書展)", "annual event (年度盛事)"], context: "Some even run regular activities to attract visitors. For example, an annual book festival is held in Hay-on-Wye. Clunes, in Australia, holds a monthly book talk that hosts authors to discuss their latest releases." },
+  { id: 'y111_ext_030', sectionId: 'sec02_cloze1', qNum: 11, word: 'monthly', syllables: 'month-ly', pos: 'adj./adv.', cefr: 'Lv. 3', zh: '每月的、按月地', collocations: ["a monthly book talk (每月讀書座談會)"], context: "Some even run regular activities to attract visitors. For example, an annual book festival is held in Hay-on-Wye. Clunes, in Australia, holds a monthly book talk that hosts authors to discuss their latest releases." },
+  { id: 'y111_ext_031', sectionId: 'sec02_cloze1', qNum: 11, word: 'digital', syllables: 'dig-i-tal', pos: 'adj.', cefr: 'Lv. 4', zh: '數位的、數字的', collocations: ["digital reading (數位閱讀)", "digital technology (數位科技)"], context: "As digital reading is changing our traditional way of reading, book towns like Hay-on-Wye are particularly important to keep the printed word alive." },
+  { id: 'y111_ext_032', sectionId: 'sec02_cloze1', qNum: 11, word: 'highlight', syllables: 'high-light', pos: 'v./n.', cefr: 'Lv. 5', zh: '凸顯、強調；最精彩部分', collocations: ["highlight the importance of (凸顯…的重要性)"], context: "The feel of a book, the smell, the weight, and the knowledge that a particular book might be more than a hundred years old — all these highlight the importance of preserving the physical book as a complement to technology." },
+  { id: 'y111_ext_033', sectionId: 'sec02_cloze1', qNum: 11, word: 'physical', syllables: 'phys-i-cal', pos: 'adj.', cefr: 'Lv. 4', zh: '實體的、物質的；身體的', collocations: ["the physical book (實體書)", "physical health / skills (身體健康／體能技巧)"], context: "The feel of a book, the smell, the weight, and the knowledge that a particular book might be more than a hundred years old — all these highlight the importance of preserving the physical book as a complement to technology." },
 
-  { id: 'y111_v03_1', sectionId: 'sec01_vocab', qNum: 3, word: 'puppet', syllables: 'pup-pet', pos: 'n.', cefr: 'B1', zh: '木偶、布袋戲偶', collocations: ['hand puppet show (布袋戲)', 'puppet theater (木偶劇團)'], context: "The temple hosted traditional Taiwanese operas and hand puppet shows." },
-  { id: 'y111_v03_2', sectionId: 'sec01_vocab', qNum: 3, word: 'celebrate', syllables: 'cel-e-brate', pos: 'v.', cefr: 'B1', zh: '慶祝、頌揚', collocations: ['celebrate the festival by + V-ing (藉由…慶祝節日)'], context: "The temple celebrated the Mazu Festival by hosting ten days of shows." },
+  // -------------------- ③綜合測驗(二) (共 24 字，大考中心 Lv. 3 ～ Lv. 6) --------------------
+  { id: 'y111_vc2_01', sectionId: 'sec03_cloze2', qNum: 16, word: 'aesthetics', syllables: 'aes-thet-ics', pos: 'n.', cefr: 'Lv. 6', zh: '美學、審美觀', collocations: ['for reasons other than aesthetics (出於美學以外的原因)', 'modern aesthetics (現代美學)'], context: "Round windows are pleasant to the eye, but they were designed for reasons other than aesthetics." },
+  { id: 'y111_vc2_03', sectionId: 'sec03_cloze2', qNum: 17, word: 'aviation', syllables: 'a-vi-a-tion', pos: 'n.', cefr: 'Lv. 6', zh: '航空、飛行', collocations: ['commercial aviation (民航／商業航空)', 'aviation safety (飛航安全)'], context: "In the early days of aviation, plane windows used to be square in shape." },
+  { id: 'y111_vc2_05', sectionId: 'sec03_cloze2', qNum: 18, word: 'concentrate', syllables: 'con-cen-trate', pos: 'v.', cefr: 'Lv. 4', zh: '集中、聚集', collocations: ['where stress concentrates (應力集中的地方)'], context: "Scientists found that sharp corners are weak spots where stress concentrates." },
+  { id: 'y111_vc2_06', sectionId: 'sec03_cloze2', qNum: 18, word: 'altitude', syllables: 'al-ti-tude', pos: 'n.', cefr: 'Lv. 6', zh: '高度、海拔', collocations: ['at high altitudes (在高海拔／高空處)', 'fly at higher altitudes (飛得更高)'], context: "The problem intensifies when airplanes fly at higher altitudes." },
+  { id: 'y111_vc2_07', sectionId: 'sec03_cloze2', qNum: 18, word: 'intensify', syllables: 'in-ten-si-fy', pos: 'v.', cefr: 'Lv. 5', zh: '加劇、增強、強化', collocations: ['intensify the problem / pressure (加劇問題／壓力)'], context: "When the storm hit, the wind and rain quickly intensified." },
+  { id: 'y111_vc2_10', sectionId: 'sec03_cloze2', qNum: 20, word: 'distribute', syllables: 'dis-trib-ute', pos: 'v.', cefr: 'Lv. 4', zh: '分配、分佈', collocations: ['distribute stress evenly (均勻分散應力)', 'distribute resources (分配資源)'], context: "Curved windows distribute stress around more evenly than sharp corners." },
+  { id: 'y111_vc2_12', sectionId: 'sec03_cloze2', qNum: 20, word: 'tolerate', syllables: 'tol-er-ate', pos: 'v.', cefr: 'Lv. 4', zh: '承受、忍受、容忍', collocations: ['tolerate extreme pressure / differences (承受極端壓力／差異)'], context: "Materials used in aircraft must tolerate extreme pressure changes." },
+  { id: 'y111_ext_034', sectionId: 'sec03_cloze2', qNum: 16, word: 'airline', syllables: 'air-line', pos: 'n.', cefr: 'Lv. 3', zh: '航空公司', collocations: ["airline passengers (搭機乘客)"], context: "Airline passengers may have noticed that all plane windows have rounded edges, instead of the hard corners commonly found in our house." },
+  { id: 'y111_ext_035', sectionId: 'sec03_cloze2', qNum: 16, word: 'passenger', syllables: 'pas-sen-ger', pos: 'n.', cefr: 'Lv. 3', zh: '乘客、旅客', collocations: ["airline passengers (搭機乘客)"], context: "Airline passengers may have noticed that all plane windows have rounded edges, instead of the hard corners commonly found in our house." },
+  { id: 'y111_ext_036', sectionId: 'sec03_cloze2', qNum: 16, word: 'mysterious', syllables: 'mys-te-ri-ous', pos: 'adj.', cefr: 'Lv. 4', zh: '神秘的、難以解釋的', collocations: ["mysteriously broke apart (神秘地解體)"], context: "Then as commercial air travel became popular in the 1950s and airplanes began flying higher and faster, three planes mysteriously broke apart in midair." },
+  { id: 'y111_ext_037', sectionId: 'sec03_cloze2', qNum: 16, word: 'apart', syllables: 'a-part', pos: 'adv./adj.', cefr: 'Lv. 3', zh: '分開、成碎片', collocations: ["break apart in midair (在半空中解體)", "tell A and B apart (區分 A 與 B)"], context: "Then as commercial air travel became popular in the 1950s and airplanes began flying higher and faster, three planes mysteriously broke apart in midair." },
+  { id: 'y111_ext_038', sectionId: 'sec03_cloze2', qNum: 16, word: 'scientist', syllables: 'sci-en-tist', pos: 'n.', cefr: 'Lv. 3', zh: '科學家', collocations: ["scientists found that... (科學家發現…)"], context: "The cause? Square windows. Scientists found that sharp corners are natural weak spots where stress concentrates." },
+  { id: 'y111_ext_039', sectionId: 'sec03_cloze2', qNum: 16, word: 'disaster', syllables: 'dis-as-ter', pos: 'n.', cefr: 'Lv. 4', zh: '災難、禍患', collocations: ["spell disaster (招致災難)", "natural disaster (天災)"], context: "When subjected to repeated pressurization high in the sky, the four corners on a square window may spell disaster." },
+  { id: 'y111_ext_040', sectionId: 'sec03_cloze2', qNum: 16, word: 'curve', syllables: 'curve', pos: 'v./n.', cefr: 'Lv. 4', zh: '彎曲；曲線、弧形', collocations: ["curved windows (弧形窗戶)"], context: "Curved windows, on the other hand, distribute stress around more evenly, reducing the likelihood of cracks or breaks." },
+  { id: 'y111_ext_041', sectionId: 'sec03_cloze2', qNum: 16, word: 'reduce', syllables: 're-duce', pos: 'v.', cefr: 'Lv. 3', zh: '減少、降低', collocations: ["reduce the likelihood of (降低…的可能性)", "reduce impact / activity (降低衝擊／活性)"], context: "Curved windows, on the other hand, distribute stress around more evenly, reducing the likelihood of cracks or breaks." },
+  { id: 'y111_ext_042', sectionId: 'sec03_cloze2', qNum: 16, word: 'likelihood', syllables: 'like-li-hood', pos: 'n.', cefr: 'Lv. 5', zh: '可能性、機率', collocations: ["reduce the likelihood of cracks (降低產生裂縫的機率)"], context: "Curved windows, on the other hand, distribute stress around more evenly, reducing the likelihood of cracks or breaks." },
+  { id: 'y111_ext_043', sectionId: 'sec03_cloze2', qNum: 16, word: 'crack', syllables: 'crack', pos: 'n./v.', cefr: 'Lv. 4', zh: '裂縫、裂痕；破裂', collocations: ["cracks or breaks (裂縫或斷裂)"], context: "Curved windows, on the other hand, distribute stress around more evenly, reducing the likelihood of cracks or breaks." },
+  { id: 'y111_ext_044', sectionId: 'sec03_cloze2', qNum: 16, word: 'circular', syllables: 'cir-cu-lar', pos: 'adj.', cefr: 'Lv. 4', zh: '圓形的、環形的', collocations: ["circular shapes (圓形結構)"], context: "Circular shapes are also stronger and resist deformation, and therefore can tolerate extreme differences in pressure inside and outside of an aircraft." },
+  { id: 'y111_ext_045', sectionId: 'sec03_cloze2', qNum: 16, word: 'resist', syllables: 're-sist', pos: 'v.', cefr: 'Lv. 3', zh: '抵抗、抗拒、耐得住', collocations: ["resist deformation (抗變形)", "resist the urging of (抗拒…的敦促)"], context: "Circular shapes are also stronger and resist deformation, and therefore can tolerate extreme differences in pressure inside and outside of an aircraft." },
+  { id: 'y111_ext_046', sectionId: 'sec03_cloze2', qNum: 16, word: 'extreme', syllables: 'ex-treme', pos: 'adj./n.', cefr: 'Lv. 3', zh: '極端的、極度的', collocations: ["extreme differences in pressure (極端氣壓差)"], context: "Circular shapes are also stronger and resist deformation, and therefore can tolerate extreme differences in pressure inside and outside of an aircraft." },
+  { id: 'y111_ext_047', sectionId: 'sec03_cloze2', qNum: 16, word: 'innovation', syllables: 'in-no-va-tion', pos: 'n.', cefr: 'Lv. 5', zh: '創新、革新', collocations: ["a major safety innovation (重大的安全創新)"], context: "Thus, round windows are a major safety innovation that keeps planes from disintegrating mid-flight. They are also used on ships and spacecraft for their greater structural integrity." },
+  { id: 'y111_ext_048', sectionId: 'sec03_cloze2', qNum: 16, word: 'spacecraft', syllables: 'space-craft', pos: 'n.', cefr: 'Lv. 6', zh: '太空船、宇宙飛船', collocations: ["ships and spacecraft (船艦與太空船)"], context: "Thus, round windows are a major safety innovation that keeps planes from disintegrating mid-flight. They are also used on ships and spacecraft for their greater structural integrity." },
+  { id: 'y111_ext_049', sectionId: 'sec03_cloze2', qNum: 16, word: 'structural', syllables: 'struc-tur-al', pos: 'adj.', cefr: 'Lv. 5', zh: '結構上的、建築的', collocations: ["structural integrity (結構完整性)"], context: "Thus, round windows are a major safety innovation that keeps planes from disintegrating mid-flight. They are also used on ships and spacecraft for their greater structural integrity." },
+  { id: 'y111_ext_050', sectionId: 'sec03_cloze2', qNum: 16, word: 'integrity', syllables: 'in-teg-ri-ty', pos: 'n.', cefr: 'Lv. 5', zh: '完整性、健全性；正直', collocations: ["structural integrity (結構完整性)"], context: "Thus, round windows are a major safety innovation that keeps planes from disintegrating mid-flight. They are also used on ships and spacecraft for their greater structural integrity." },
 
-  { id: 'y111_v04_1', sectionId: 'sec01_vocab', qNum: 4, word: 'potentially', syllables: 'po-ten-tial-ly', pos: 'adv.', cefr: 'B2', zh: '潛在地、可能地', collocations: ['potentially fatal / dangerous (可能致命的／危險的)'], context: "The new vaccine was banned due to its potentially fatal side effects." },
-  { id: 'y111_v04_2', sectionId: 'sec01_vocab', qNum: 4, word: 'fatal', syllables: 'fa-tal', pos: 'adj.', cefr: 'B2', zh: '致命的、毀滅性的', collocations: ['fatal side effects (致命副作用)', 'a fatal mistake (致命錯誤)'], context: "Ignoring safety rules on a construction site can be fatal." },
-  { id: 'y111_v04_3', sectionId: 'sec01_vocab', qNum: 4, word: 'delicately', syllables: 'del-i-cate-ly', pos: 'adv.', cefr: 'B2', zh: '精緻地、微妙謹慎地', collocations: ['handle the issue delicately (謹慎處理問題)'], context: "The glass ornament was delicately carved by hand." },
-  { id: 'y111_v04_4', sectionId: 'sec01_vocab', qNum: 4, word: 'ambiguously', syllables: 'am-big-u-ous-ly', pos: 'adv.', cefr: 'C1', zh: '模稜兩可地、含糊不清地', collocations: ['worded ambiguously (措辭含糊)'], context: "The contract was written so ambiguously that nobody understood it." },
-  { id: 'y111_v04_5', sectionId: 'sec01_vocab', qNum: 4, word: 'optionally', syllables: 'op-tion-al-ly', pos: 'adv.', cefr: 'B2', zh: '可自由選擇地、非強制地', collocations: ['available optionally (可選配的)'], context: "Students may optionally submit an extra report for bonus points." },
+  // -------------------- ④文意選填 (共 31 字，大考中心 Lv. 3 ～ Lv. 6) --------------------
+  { id: 'y111_vb1_02', sectionId: 'sec04_banked', qNum: 21, word: 'daring', syllables: 'dar-ing', pos: 'adj.', cefr: 'Lv. 3', zh: '大膽的、勇敢無畏的', collocations: ['daring actions / rescue (大膽的行動／救援)'], context: "The stunt performer is paid to do daring actions too risky for regular actors." },
+  { id: 'y111_vb1_03', sectionId: 'sec04_banked', qNum: 21, word: 'deem', syllables: 'deem', pos: 'v.', cefr: 'Lv. 6', zh: '認為、視為（常用被動 be deemed + adj.）', collocations: ['be deemed too risky (被認為太過冒險)', 'deem it necessary to + V (認為有必要做…)'], context: "Those scenes were deemed too risky for the lead actor to perform." },
+  { id: 'y111_vb1_04', sectionId: 'sec04_banked', qNum: 21, word: 'risky', syllables: 'risk-y', pos: 'adj.', cefr: 'Lv. 5', zh: '冒險的、有風險的', collocations: ['too risky to perform (太危險而不適合親自演出)'], context: "Jumping from tall buildings is far too risky without proper safety gear." },
+  { id: 'y111_vb1_05', sectionId: 'sec04_banked', qNum: 22, word: 'emerge', syllables: 'e-merge', pos: 'v.', cefr: 'Lv. 4', zh: '出現、浮現、興起', collocations: ['emerge out of necessity (出於必要而誕生)', 'emerge from the shadows (從暗處現身)'], context: "Stunt work emerged out of necessity over time as films became more action-packed." },
+  { id: 'y111_vb1_06', sectionId: 'sec04_banked', qNum: 22, word: 'necessity', syllables: 'ne-ces-si-ty', pos: 'n.', cefr: 'Lv. 3', zh: '必要性、必需品', collocations: ['out of necessity (出於必要、迫於無奈)', 'basic necessities (基本生活必需品)'], context: "Many great inventions were created out of necessity." },
+  { id: 'y111_vb1_08', sectionId: 'sec04_banked', qNum: 23, word: 'desperate', syllables: 'des-per-ate', pos: 'adj.', cefr: 'Lv. 4', zh: '不顧一切的、走投無路的；極度渴望的', collocations: ['desperate enough to do sth (走投無路而甘願做某事)', 'be desperate for + N (極度渴望…)'], context: "Producers would hire anyone crazy or desperate enough to take the dangerous job." },
+  { id: 'y111_vb1_10', sectionId: 'sec04_banked', qNum: 25, word: 'severe', syllables: 'se-vere', pos: 'adj.', cefr: 'Lv. 4', zh: '嚴重的、劇烈的；嚴厲的', collocations: ['suffer light or severe injuries (受到輕傷或重傷)', 'severe weather (惡劣天氣)'], context: "Almost all early stunt performers suffered light or severe injuries." },
+  { id: 'y111_vb1_12', sectionId: 'sec04_banked', qNum: 26, word: 'dedicated', syllables: 'ded-i-cat-ed', pos: 'adj.', cefr: 'Lv. 5', zh: '專職的、專用的；全心投入的', collocations: ['dedicated stunt people (專職特技演員)', 'be dedicated to + N/V-ing (致力於…)'], context: "Action films required dedicated professionals trained specifically for dangerous scenes." },
+  { id: 'y111_vb1_14', sectionId: 'sec04_banked', qNum: 28, word: 'witness', syllables: 'wit-ness', pos: 'v./n.', cefr: 'Lv. 4', zh: '見證、目擊；目擊者', collocations: ['witness the development of (見證…的發展)'], context: "The 1960s and '70s witnessed the development of most modern stunt technology." },
+  { id: 'y111_vb1_15', sectionId: 'sec04_banked', qNum: 28, word: 'evolve', syllables: 'e-volve', pos: 'v.', cefr: 'Lv. 5', zh: '演變、進化、逐步發展', collocations: ['evolve into + N (演變成…)', 'continue to evolve (持續演進)'], context: "Stunt technology has continued to evolve into the present day." },
+  { id: 'y111_vb1_17', sectionId: 'sec04_banked', qNum: 30, word: 'realism', syllables: 're-al-ism', pos: 'n.', cefr: 'Lv. 5', zh: '真實感、寫實主義', collocations: ['demand for realism (對真實感的需求)'], context: "Audiences still appreciate the realism of an actual stunt over computer graphics." },
+  { id: 'y111_vb1_18', sectionId: 'sec04_banked', qNum: 30, word: 'sensation', syllables: 'sen-sa-tion', pos: 'n.', cefr: 'Lv. 5', zh: '感覺、刺激感；轟動', collocations: ['thrilling sensation (令人腎上腺素飆升的刺激感)', 'cause a sensation (引起轟動)'], context: "Nothing beats the thrilling sensation of watching a real stunt performed live." },
+  { id: 'y111_ext_051', sectionId: 'sec04_banked', qNum: 21, word: 'perform', syllables: 'per-form', pos: 'v.', cefr: 'Lv. 3', zh: '執行、表演、演出', collocations: ["perform dangerous acts / stunts (執行危險動作／表演特技)"], context: "A stunt person is a man or a woman who performs dangerous acts, usually in the television or movie industry." },
+  { id: 'y111_ext_052', sectionId: 'sec04_banked', qNum: 21, word: 'including', syllables: 'in-clud-ing', pos: 'prep.', cefr: 'Lv. 4', zh: '包括、包含', collocations: ["including jumping from heights (包括從高處跳下)"], context: "In this line of work, the person is paid to do daring actions that are deemed too risky for the regular actor to perform, including jumping from heights, crashing cars, or fighting with weapons." },
+  { id: 'y111_ext_053', sectionId: 'sec04_banked', qNum: 21, word: 'crash', syllables: 'crash', pos: 'v./n.', cefr: 'Lv. 3', zh: '撞擊、墜毀；車禍', collocations: ["crashing cars (撞車)"], context: "In this line of work, the person is paid to do daring actions that are deemed too risky for the regular actor to perform, including jumping from heights, crashing cars, or fighting with weapons." },
+  { id: 'y111_ext_054', sectionId: 'sec04_banked', qNum: 21, word: 'weapon', syllables: 'weap-on', pos: 'n.', cefr: 'Lv. 3', zh: '武器、兵器', collocations: ["fighting with weapons (持武器打鬥)", "weapons and finery (武器與華服)"], context: "In this line of work, the person is paid to do daring actions that are deemed too risky for the regular actor to perform, including jumping from heights, crashing cars, or fighting with weapons." },
+  { id: 'y111_ext_055', sectionId: 'sec04_banked', qNum: 21, word: 'injure', syllables: 'in-jure', pos: 'v.', cefr: 'Lv. 4', zh: '使受傷、損害', collocations: ["begin to get injured (開始受傷)"], context: "Stunt work emerged out of necessity over time. In the early days of the film industry, actors themselves shot acrobatic acts and dangerous scenes, until they began to get injured." },
+  { id: 'y111_ext_056', sectionId: 'sec04_banked', qNum: 21, word: 'professional', syllables: 'pro-fes-sion-al', pos: 'adj./n.', cefr: 'Lv. 4', zh: '專業的、職業的；專業人士', collocations: ["professional crew members / judoka (專業工作人員／職業柔道選手)"], context: "There were, however, no professional crew members to perform impressive stunts at that time. If something dangerous needed to be done for a scene, the producers would hire anyone crazy or desperate enough to do it." },
+  { id: 'y111_ext_057', sectionId: 'sec04_banked', qNum: 21, word: 'crew', syllables: 'crew', pos: 'n.', cefr: 'Lv. 3', zh: '全體工作人員、機組人員', collocations: ["crew members (工作人員)"], context: "There were, however, no professional crew members to perform impressive stunts at that time. If something dangerous needed to be done for a scene, the producers would hire anyone crazy or desperate enough to do it." },
+  { id: 'y111_ext_058', sectionId: 'sec04_banked', qNum: 21, word: 'producer', syllables: 'pro-duc-er', pos: 'n.', cefr: 'Lv. 3', zh: '製片人、生產者', collocations: ["movie producers (電影製片人)"], context: "There were, however, no professional crew members to perform impressive stunts at that time. If something dangerous needed to be done for a scene, the producers would hire anyone crazy or desperate enough to do it." },
+  { id: 'y111_ext_059', sectionId: 'sec04_banked', qNum: 21, word: 'hire', syllables: 'hire', pos: 'v./n.', cefr: 'Lv. 3', zh: '雇用、聘請；租用', collocations: ["hire anyone crazy enough to do it (雇用任何夠瘋狂的人來做)"], context: "There were, however, no professional crew members to perform impressive stunts at that time. If something dangerous needed to be done for a scene, the producers would hire anyone crazy or desperate enough to do it." },
+  { id: 'y111_ext_060', sectionId: 'sec04_banked', qNum: 21, word: 'suffer', syllables: 'suf-fer', pos: 'v.', cefr: 'Lv. 3', zh: '遭受、蒙受、受苦', collocations: ["suffer light or severe injuries (受到輕傷或重傷)"], context: "These people were not trained to perform stunts, so they often tried out things for the first time during the actual shooting. They had to learn from their own mistakes, which cost some their lives, and almost all suffered light or severe injuries." },
+  { id: 'y111_ext_061', sectionId: 'sec04_banked', qNum: 21, word: 'injury', syllables: 'in-ju-ry', pos: 'n.', cefr: 'Lv. 3', zh: '傷害、受傷', collocations: ["light or severe injuries (輕傷或重傷)", "injuries due to falling objects (掉落物造成的傷害)"], context: "These people were not trained to perform stunts, so they often tried out things for the first time during the actual shooting. They had to learn from their own mistakes, which cost some their lives, and almost all suffered light or severe injuries." },
+  { id: 'y111_ext_062', sectionId: 'sec04_banked', qNum: 21, word: 'audience', syllables: 'au-di-ence', pos: 'n.', cefr: 'Lv. 3', zh: '觀眾、聽眾', collocations: ["audiences developed a taste for... (觀眾培養出對…的喜愛)"], context: "Beginning around 1910, audiences developed a taste for serial action movies, which called for the use of dedicated stunt people to perform in dangerous scenes." },
+  { id: 'y111_ext_063', sectionId: 'sec04_banked', qNum: 21, word: 'serial', syllables: 'se-ri-al', pos: 'adj./n.', cefr: 'Lv. 6', zh: '系列的、連續的；連續劇', collocations: ["serial action movies (系列動作電影)"], context: "Beginning around 1910, audiences developed a taste for serial action movies, which called for the use of dedicated stunt people to perform in dangerous scenes." },
+  { id: 'y111_ext_064', sectionId: 'sec04_banked', qNum: 21, word: 'demand', syllables: 'de-mand', pos: 'n./v.', cefr: 'Lv. 4', zh: '需求、要求', collocations: ["a demand for realism (對真實感的需求)", "such demand increased (這樣的需求增加)"], context: "Such demand increased with the rise of western movies, and many cowboys with masterful skills on horseback found a new career as a stunt person. Tom Mix and Yakima Canutt were among the most famous." },
+  { id: 'y111_ext_065', sectionId: 'sec04_banked', qNum: 21, word: 'career', syllables: 'ca-reer', pos: 'n.', cefr: 'Lv. 3', zh: '職業生涯、事業', collocations: ["find a new career as... (找到作為…的新職業生涯)"], context: "Such demand increased with the rise of western movies, and many cowboys with masterful skills on horseback found a new career as a stunt person. Tom Mix and Yakima Canutt were among the most famous." },
+  { id: 'y111_ext_066', sectionId: 'sec04_banked', qNum: 21, word: 'bullet', syllables: 'bul-let', pos: 'n.', cefr: 'Lv. 3', zh: '子彈', collocations: ["bullet squibs (子彈爆破裝置)"], context: "The 1960s and '70s witnessed the development of most modern stunt technology, like air rams and bullet squibs. That technology has continued to evolve into the present." },
+  { id: 'y111_ext_067', sectionId: 'sec04_banked', qNum: 21, word: 'generate', syllables: 'gen-er-ate', pos: 'v.', cefr: 'Lv. 5', zh: '產生、生成', collocations: ["computer generated imagery (電腦合成影像)"], context: "Today, CGI (computer generated imagery) is widely used in filmmaking, and it is now possible to create very lifelike scenes without using real stunt people." },
+  { id: 'y111_ext_068', sectionId: 'sec04_banked', qNum: 21, word: 'thrill', syllables: 'thrill', pos: 'v./n.', cefr: 'Lv. 5', zh: '使激動、使興奮；刺激感', collocations: ["thrilling sensation (驚險刺激感)"], context: "However, CGI has difficulties of its own, and there will always be a demand for the realism and thrilling sensation of an actual stunt. So the stunt industry is probably in no immediate danger of dying off." },
+  { id: 'y111_ext_069', sectionId: 'sec04_banked', qNum: 21, word: 'immediate', syllables: 'im-me-di-ate', pos: 'adj.', cefr: 'Lv. 3', zh: '立即的、眼前的', collocations: ["in no immediate danger of (短期內沒有…的危險)"], context: "However, CGI has difficulties of its own, and there will always be a demand for the realism and thrilling sensation of an actual stunt. So the stunt industry is probably in no immediate danger of dying off." },
 
-  { id: 'y111_v05_1', sectionId: 'sec01_vocab', qNum: 5, word: 'tag', syllables: 'tag', pos: 'v./n.', cefr: 'B1', zh: '加標籤於、標記', collocations: ['tag photos with dates (為照片標註日期)', 'price tag (價格標籤)'], context: "Tagging the photos with dates and keywords helps you sort them easily." },
-  { id: 'y111_v05_2', sectionId: 'sec01_vocab', qNum: 5, word: 'flock', syllables: 'flock', pos: 'v./n.', cefr: 'B2', zh: '群集、蜂擁而至；一群（鳥／羊）', collocations: ['flock to + 地點 (蜂擁前往…)', 'a flock of birds (一群鳥)'], context: "Tourists flock to the valley every spring to see cherry blossoms." },
-  { id: 'y111_v05_3', sectionId: 'sec01_vocab', qNum: 5, word: 'snap', syllables: 'snap', pos: 'v.', cefr: 'B2', zh: '快速拍攝；啪地折斷', collocations: ['snap a photo (快拍一張照)', 'snap at sb (對某人厲聲說話)'], context: "She took out her phone and snapped a quick photo of the sunset." },
+  // -------------------- ⑤篇章結構 (共 24 字，大考中心 Lv. 3 ～ Lv. 6) --------------------
+  { id: 'y111_vd1_02', sectionId: 'sec05_discourse', qNum: 31, word: 'originate', syllables: 'o-rig-i-nate', pos: 'v.', cefr: 'Lv. 6', zh: '起源於、發源於', collocations: ['originate from + N (起源於…)', 'originate in + 地點/時間 (發源於…)'], context: "Originating from the Chinese Ghost Festival, Obon has become a time of family reunion." },
+  { id: 'y111_vd1_03', sectionId: 'sec05_discourse', qNum: 31, word: 'reunion', syllables: 're-un-ion', pos: 'n.', cefr: 'Lv. 4', zh: '團聚、重逢', collocations: ['family reunion (家庭團聚)', 'class reunion (同學會)'], context: "During Obon, many people travel back to their hometowns for a family reunion." },
+  { id: 'y111_vd1_05', sectionId: 'sec05_discourse', qNum: 32, word: 'cemetery', syllables: 'cem-e-ter-y', pos: 'n.', cefr: 'Lv. 5', zh: '墓地、公墓', collocations: ['visit the cemetery (掃墓、前往墓園)'], context: "Some people also visit the cemetery to clean up the family graves." },
+  { id: 'y111_vd1_06', sectionId: 'sec05_discourse', qNum: 32, word: 'ancestor', syllables: 'an-ces-tor', pos: 'n.', cefr: 'Lv. 4', zh: '祖先、先人', collocations: ['pray for their ancestors (為祖先祈福)'], context: "Families gather to clean the graves and pray for their ancestors." },
+  { id: 'y111_vd1_08', sectionId: 'sec05_discourse', qNum: 32, word: 'offering', syllables: 'of-fer-ing', pos: 'n.', cefr: 'Lv. 5', zh: '祭品、供品；提供物', collocations: ['food offerings (食物供品)', 'make an offering (獻上供品)'], context: "Paper lanterns and offerings are sent floating down rivers." },
+  { id: 'y111_vd1_10', sectionId: 'sec05_discourse', qNum: 33, word: 'rhythm', syllables: 'rhyth-m', pos: 'n.', cefr: 'Lv. 4', zh: '節奏、韻律', collocations: ['based on the rhythms of taiko drums (以太鼓的節奏為基礎)'], context: "The style of the dances is normally based on the rhythms of taiko drums." },
+  { id: 'y111_vd1_11', sectionId: 'sec05_discourse', qNum: 33, word: 'banner', syllables: 'ban-ner', pos: 'n.', cefr: 'Lv. 5', zh: '橫幅、旗幟、布條', collocations: ['lanterns and banners strung all around (四周掛滿燈籠與旗幟)'], context: "Performers usually play on a tall stage with lanterns and banners strung all around." },
+  { id: 'y111_vd1_12', sectionId: 'sec05_discourse', qNum: 33, word: 'participant', syllables: 'par-tic-i-pant', pos: 'n.', cefr: 'Lv. 5', zh: '參與者、參加人員', collocations: ['participants dressed in kimonos (身穿和服的參與者)'], context: "Participants are encouraged to dance to the music around the stage." },
+  { id: 'y111_ext_070', sectionId: 'sec05_discourse', qNum: 31, word: 'honor', syllables: 'hon-or', pos: 'v./n.', cefr: 'Lv. 3', zh: '緬懷、向…致敬；榮譽', collocations: ["honor the spirits of the dead (緬懷亡靈)"], context: "Obon, or the Bon Festival, is a Japanese holiday that honors the spirits of the dead. Originating from the Chinese Ghost Festival, this annual event has evolved into a time of family reunion." },
+  { id: 'y111_ext_071', sectionId: 'sec05_discourse', qNum: 31, word: 'annual', syllables: 'an-nu-al', pos: 'adj.', cefr: 'Lv. 4', zh: '每年的、年度的', collocations: ["an annual book festival (年度書展)", "annual event (年度盛事)"], context: "Obon, or the Bon Festival, is a Japanese holiday that honors the spirits of the dead. Originating from the Chinese Ghost Festival, this annual event has evolved into a time of family reunion." },
+  { id: 'y111_ext_072', sectionId: 'sec05_discourse', qNum: 31, word: 'evolve', syllables: 'e-volve', pos: 'v.', cefr: 'Lv. 5', zh: '演變、進化、發展', collocations: ["evolve into + N (演變成…)", "evolve from A to B (從 A 演變到 B)"], context: "Obon, or the Bon Festival, is a Japanese holiday that honors the spirits of the dead. Originating from the Chinese Ghost Festival, this annual event has evolved into a time of family reunion." },
+  { id: 'y111_ext_073', sectionId: 'sec05_discourse', qNum: 31, word: 'hometown', syllables: 'home-town', pos: 'n.', cefr: 'Lv. 3', zh: '家鄉、故鄉', collocations: ["travel back to their hometowns (返回家鄉)"], context: "The festival usually lasts for four to five days in August. During this period, many people travel back to their hometowns and spend time with loved ones, both past and present." },
+  { id: 'y111_ext_074', sectionId: 'sec05_discourse', qNum: 31, word: 'celebration', syllables: 'cel-e-bra-tion', pos: 'n.', cefr: 'Lv. 4', zh: '慶祝活動、慶典', collocations: ["celebration begins with... (慶祝活動以…揭開序幕)"], context: "Though not a national holiday, Obon is surely one of the most traditional events of the year. Celebration often begins with mukaebi (welcoming fire), during which people make a small bonfire in front of their house to guide spirits upon their return back home." },
+  { id: 'y111_ext_075', sectionId: 'sec05_discourse', qNum: 31, word: 'grave', syllables: 'grave', pos: 'n./adj.', cefr: 'Lv. 4', zh: '墳墓；嚴肅的', collocations: ["clean up the family graves (打掃家族墳墓)"], context: "Some people also visit the cemetery to clean up the family graves and pray for their ancestors. Food offerings are presented at house altars and temples." },
+  { id: 'y111_ext_076', sectionId: 'sec05_discourse', qNum: 31, word: 'cucumber', syllables: 'cu-cum-ber', pos: 'n.', cefr: 'Lv. 6', zh: '小黃瓜、黃瓜', collocations: ["horses made of cucumbers (小黃瓜做成的馬)"], context: "Some regions prepare horses made of cucumbers and cows made of eggplants, hoping that the spirits will come back to Earth quickly, on a horse, and leave slowly, riding the cow." },
+  { id: 'y111_ext_077', sectionId: 'sec05_discourse', qNum: 31, word: 'float', syllables: 'float', pos: 'v./n.', cefr: 'Lv. 3', zh: '漂浮、飄動', collocations: ["send lanterns floating down rivers (放水燈順河漂流)"], context: "Obon concludes with another bonfire, okuribi, lighting up the sky to see the ancestors' spirits off. Paper lanterns and offerings are sent floating down rivers to accompany the ancestors back to their resting place." },
+  { id: 'y111_ext_078', sectionId: 'sec05_discourse', qNum: 31, word: 'accompany', syllables: 'ac-com-pa-ny', pos: 'v.', cefr: 'Lv. 4', zh: '陪伴、伴隨', collocations: ["accompany the ancestors back (陪伴祖先回去)"], context: "Obon concludes with another bonfire, okuribi, lighting up the sky to see the ancestors' spirits off. Paper lanterns and offerings are sent floating down rivers to accompany the ancestors back to their resting place." },
+  { id: 'y111_ext_079', sectionId: 'sec05_discourse', qNum: 31, word: 'organize', syllables: 'or-ga-nize', pos: 'v.', cefr: 'Lv. 3', zh: '舉辦、組織、籌備', collocations: ["organize bon-odori dances (舉辦盆踊舞活動)"], context: "Many areas will also organize bon-odori dances. The style of the dances varies from region to region but is normally based on the rhythms of taiko drums." },
+  { id: 'y111_ext_080', sectionId: 'sec05_discourse', qNum: 31, word: 'vary', syllables: 'var-y', pos: 'v.', cefr: 'Lv. 3', zh: '變化、有所不同', collocations: ["vary from region to region (因地區而異)", "vary with age and gender (隨年齡與性別變化)"], context: "Many areas will also organize bon-odori dances. The style of the dances varies from region to region but is normally based on the rhythms of taiko drums." },
+  { id: 'y111_ext_081', sectionId: 'sec05_discourse', qNum: 31, word: 'normal', syllables: 'nor-mal', pos: 'adj./n.', cefr: 'Lv. 3', zh: '正常的、通常的', collocations: ["normally based on... (通常是以…為基礎)"], context: "Many areas will also organize bon-odori dances. The style of the dances varies from region to region but is normally based on the rhythms of taiko drums." },
+  { id: 'y111_ext_082', sectionId: 'sec05_discourse', qNum: 31, word: 'performer', syllables: 'per-form-er', pos: 'n.', cefr: 'Lv. 5', zh: '表演者、演出人員', collocations: ["performers play on a tall stage (表演者在高台上演奏)"], context: "Performers usually play on a tall stage with lanterns and banners strung all around. Participants, often dressed in light cotton kimonos, are encouraged to dance to the music around the stage." },
+  { id: 'y111_ext_083', sectionId: 'sec05_discourse', qNum: 31, word: 'cotton', syllables: 'cot-ton', pos: 'n./adj.', cefr: 'Lv. 3', zh: '棉花、棉布；棉質的', collocations: ["light cotton kimonos (輕便棉質和服)"], context: "Performers usually play on a tall stage with lanterns and banners strung all around. Participants, often dressed in light cotton kimonos, are encouraged to dance to the music around the stage." },
+  { id: 'y111_ext_084', sectionId: 'sec05_discourse', qNum: 31, word: 'original', syllables: 'o-rig-i-nal', pos: 'adj./n.', cefr: 'Lv. 3', zh: '原本的、最初的；原作', collocations: ["original budget / plan (原本的預算／計畫)"], context: "Such festive activities are usually held in parks, temples, and other public places around Japan. Originally dedicated to the deceased, the dances have now become a symbol of the summer festival themselves." },
+  { id: 'y111_ext_085', sectionId: 'sec05_discourse', qNum: 31, word: 'dedicate', syllables: 'ded-i-cate', pos: 'v.', cefr: 'Lv. 5', zh: '奉獻、獻給、致力於', collocations: ["dedicated to the deceased (獻給亡者的)"], context: "Such festive activities are usually held in parks, temples, and other public places around Japan. Originally dedicated to the deceased, the dances have now become a symbol of the summer festival themselves." },
 
-  { id: 'y111_v06_1', sectionId: 'sec01_vocab', qNum: 6, word: 'agreeable', syllables: 'a-gree-a-ble', pos: 'adj.', cefr: 'B2', zh: '隨和的、令人愉快的；同意的', collocations: ['an agreeable person (隨和好相處的人)', 'be agreeable to a plan (同意某計畫)'], context: "An agreeable person is usually pleasant and easy to get along with." },
-  { id: 'y111_v06_2', sectionId: 'sec01_vocab', qNum: 6, word: 'enormous', syllables: 'e-nor-mous', pos: 'adj.', cefr: 'B1', zh: '巨大的、龐大的', collocations: ['enormous amount of time (大量的時間)'], context: "The project required an enormous amount of effort and patience." },
-  { id: 'y111_v06_3', sectionId: 'sec01_vocab', qNum: 6, word: 'intimate', syllables: 'in-ti-mate', pos: 'adj.', cefr: 'B2', zh: '親密的、私人的；詳盡的', collocations: ['intimate friends (摯友)', 'intimate atmosphere (溫馨私密的氛圍)'], context: "They shared an intimate dinner with just a few close friends." },
-  { id: 'y111_v06_4', sectionId: 'sec01_vocab', qNum: 6, word: 'ultimate', syllables: 'ul-ti-mate', pos: 'adj.', cefr: 'B2', zh: '最終的、極致的', collocations: ['ultimate goal (最終目標)'], context: "Our ultimate goal is to help students become independent learners." },
+  // -------------------- ⑥閱讀測驗(一) (共 35 字，大考中心 Lv. 3 ～ Lv. 6) --------------------
+  { id: 'y111_vr1_02', sectionId: 'sec06_reading1', qNum: 35, word: 'shield', syllables: 'shield', pos: 'n./v.', cefr: 'Lv. 5', zh: '盾牌；保護、遮蔽', collocations: ['spear and shield (長矛與盾牌)', 'painted shields (彩繪盾牌)'], context: "A Maasai warrior is rarely seen without his spear and shield." },
+  { id: 'y111_vr1_03', sectionId: 'sec06_reading1', qNum: 35, word: 'remark', syllables: 're-mark', pos: 'v./n.', cefr: 'Lv. 4', zh: '評論、說道；言論', collocations: ['as remarked by + 人名 (正如…所評論的)'], context: "Their unique style, as remarked by Karen Blixen, has grown from the inside." },
+  { id: 'y111_vr1_05', sectionId: 'sec06_reading1', qNum: 36, word: 'herd', syllables: 'herd', pos: 'n./v.', cefr: 'Lv. 4', zh: '獸群、牧群；放牧', collocations: ['the meat, blood, and milk of their herds (牲畜群的肉、血與奶)'], context: "They wander in bands and live almost entirely on the meat, blood, and milk of their herds." },
+  { id: 'y111_vr1_06', sectionId: 'sec06_reading1', qNum: 36, word: 'slavery', syllables: 'slav-er-y', pos: 'n.', cefr: 'Lv. 5', zh: '奴隸制度、奴役', collocations: ['stand strong against slavery (堅定抵禦奴隸制度)'], context: "Over the years, the fearless tribesmen have stood strong against slavery." },
+  { id: 'y111_vr1_07', sectionId: 'sec06_reading1', qNum: 36, word: 'urge', syllables: 'urge', pos: 'v./n.', cefr: 'Lv. 4', zh: '敦促、力勸；強烈衝動', collocations: ['resist the urging of (抗拒…的敦促／勸說)', 'urge sb to + V (敦促某人做…)'], context: "They resisted the urging of the Kenyan and Tanzanian governments to adopt a modern lifestyle." },
+  { id: 'y111_vr1_08', sectionId: 'sec06_reading1', qNum: 36, word: 'retain', syllables: 're-tain', pos: 'v.', cefr: 'Lv. 4', zh: '保留、保持、留存', collocations: ['retain most of their traditions (保留了大部分傳統)'], context: "In fact, they are one of the few tribes that have retained most of their traditions." },
+  { id: 'y111_vr1_10', sectionId: 'sec06_reading1', qNum: 35, word: 'spear', syllables: 'spear', pos: 'n.', cefr: 'Lv. 4', zh: '長矛、標槍', collocations: ['kill a lion with his spear (用長矛獵殺獅子)'], context: "A Maasai warrior is rarely seen without his spear and shield." },
+  { id: 'y111_vr1_11', sectionId: 'sec06_reading1', qNum: 37, word: 'recognizable', syllables: 'rec-og-niz-a-ble', pos: 'adj.', cefr: 'Lv. 3', zh: '容易辨認的、可識別的', collocations: ['the most recognizable piece of clothing (最具辨識度的服飾)'], context: "The most recognizable piece of clothing is the shúkà, a sheet of fabric worn wrapped around the body." },
+  { id: 'y111_vr1_12', sectionId: 'sec06_reading1', qNum: 37, word: 'fabric', syllables: 'fab-ric', pos: 'n.', cefr: 'Lv. 5', zh: '布料、織物', collocations: ['a sheet of fabric (一塊布料)'], context: "The shúkà is a colorful sheet of fabric worn wrapped around the body." },
+  { id: 'y111_vr1_13', sectionId: 'sec06_reading1', qNum: 37, word: 'striped', syllables: 'striped', pos: 'adj.', cefr: 'Lv. 4', zh: '有條紋的', collocations: ['checked, striped, or patterned cloth (格紋、條紋或圖案布料)'], context: "Women generally opt for checked, striped, or patterned pieces of cloth." },
+  { id: 'y111_vr1_14', sectionId: 'sec06_reading1', qNum: 37, word: 'ritual', syllables: 'rit-u-al', pos: 'n./adj.', cefr: 'Lv. 5', zh: '儀式、典禮；例行公事', collocations: ['a ritual signifying their coming of age (象徵成年的儀式)'], context: "Young men wear black for several months after a ritual signifying their coming of age." },
+  { id: 'y111_vr1_15', sectionId: 'sec06_reading1', qNum: 37, word: 'signify', syllables: 'sig-ni-fy', pos: 'v.', cefr: 'Lv. 3', zh: '象徵、表示、意味著', collocations: ['signify one’s coming of age (象徵某人成年)'], context: "This traditional ritual signifies a young man's coming of age in the tribe." },
+  { id: 'y111_vr1_19', sectionId: 'sec06_reading1', qNum: 37, word: 'complexity', syllables: 'com-plex-i-ty', pos: 'n.', cefr: 'Lv. 5', zh: '複雜性、精巧繁複', collocations: ['famous for its complexity (以其精巧繁複聞名)'], context: "Beaded jewelry is made by women and is famous for its complexity." },
+  { id: 'y111_vr1_20', sectionId: 'sec06_reading1', qNum: 37, word: 'ivory', syllables: 'i-vo-ry', pos: 'n.', cefr: 'Lv. 3', zh: '象牙；象牙色', collocations: ['clay, shells, and ivory (黏土、貝殼與象牙)'], context: "Natural materials such as clay, shells, and ivory were used before the 19th century." },
+  { id: 'y111_vr1_21', sectionId: 'sec06_reading1', qNum: 37, word: 'unity', syllables: 'u-ni-ty', pos: 'n.', cefr: 'Lv. 3', zh: '團結、統一', collocations: ['the symbol of unity and bravery (團結與勇敢的象徵)'], context: "Red, the most favored color among the Maasai, is the symbol of unity and bravery." },
+  { id: 'y111_ext_086', sectionId: 'sec06_reading1', qNum: 35, word: 'unique', syllables: 'u-nique', pos: 'adj.', cefr: 'Lv. 3', zh: '獨特的、獨一無二的', collocations: ["unique features / charms (獨特風貌／魅力)"], context: "Their unique style, as remarked by Karen Blixen, author of Out of Africa, 'has grown from the inside, and is an expression of the race and its history.'" },
+  { id: 'y111_ext_087', sectionId: 'sec06_reading1', qNum: 35, word: 'wander', syllables: 'wan-der', pos: 'v./n.', cefr: 'Lv. 3', zh: '漫遊、遷徙、流浪', collocations: ["wandering in bands (成群結隊遷徙)", "wander alone in a rainforest (獨自在雨林中流浪)"], context: "The Maasai are a semi-nomadic group in Kenya and northern Tanzania, wandering in bands and living almost entirely on the meat, blood, and milk of their herds." },
+  { id: 'y111_ext_088', sectionId: 'sec06_reading1', qNum: 35, word: 'resist', syllables: 're-sist', pos: 'v.', cefr: 'Lv. 3', zh: '抵抗、抗拒、耐得住', collocations: ["resist deformation (抗變形)", "resist the urging of (抗拒…的敦促)"], context: "Over the years, the fearless tribesmen have stood strong against slavery, and resisted the urging of the Kenyan and Tanzanian governments to adopt a more modern lifestyle." },
+  { id: 'y111_ext_089', sectionId: 'sec06_reading1', qNum: 35, word: 'adopt', syllables: 'a-dopt', pos: 'v.', cefr: 'Lv. 4', zh: '採行、採用；領養', collocations: ["adopt a more modern lifestyle (採行更現代的生活方式)"], context: "Over the years, the fearless tribesmen have stood strong against slavery, and resisted the urging of the Kenyan and Tanzanian governments to adopt a more modern lifestyle." },
+  { id: 'y111_ext_090', sectionId: 'sec06_reading1', qNum: 35, word: 'tribe', syllables: 'tribe', pos: 'n.', cefr: 'Lv. 3', zh: '部落、部族', collocations: ["one of the few tribes (少數部落之一)", "tribesmen (部落族人)"], context: "In fact, they are one of the few tribes that have retained most of their traditions. Up until recently, the only way for a Maasai boy to achieve warrior status was to single-handedly kill a lion with his spear." },
+  { id: 'y111_ext_091', sectionId: 'sec06_reading1', qNum: 35, word: 'achieve', syllables: 'a-chieve', pos: 'v.', cefr: 'Lv. 3', zh: '達成、取得、實現', collocations: ["achieve warrior status (取得戰士地位)"], context: "In fact, they are one of the few tribes that have retained most of their traditions. Up until recently, the only way for a Maasai boy to achieve warrior status was to single-handedly kill a lion with his spear." },
+  { id: 'y111_ext_092', sectionId: 'sec06_reading1', qNum: 35, word: 'warrior', syllables: 'war-ri-or', pos: 'n.', cefr: 'Lv. 5', zh: '戰士、勇士', collocations: ["a Maasai warrior (馬賽戰士)", "warrior status (戰士地位)"], context: "In fact, they are one of the few tribes that have retained most of their traditions. Up until recently, the only way for a Maasai boy to achieve warrior status was to single-handedly kill a lion with his spear." },
+  { id: 'y111_ext_093', sectionId: 'sec06_reading1', qNum: 35, word: 'status', syllables: 'sta-tus', pos: 'n.', cefr: 'Lv. 4', zh: '地位、身分、狀態', collocations: ["achieve warrior status (取得戰士地位)"], context: "In fact, they are one of the few tribes that have retained most of their traditions. Up until recently, the only way for a Maasai boy to achieve warrior status was to single-handedly kill a lion with his spear." },
+  { id: 'y111_ext_094', sectionId: 'sec06_reading1', qNum: 35, word: 'vary', syllables: 'var-y', pos: 'v.', cefr: 'Lv. 3', zh: '變化、有所不同', collocations: ["vary from region to region (因地區而異)", "vary with age and gender (隨年齡與性別變化)"], context: "Maasai clothing varies with age, gender, and place. The most recognizable piece of clothing is the shúkà, a sheet of fabric worn wrapped around the body." },
+  { id: 'y111_ext_095', sectionId: 'sec06_reading1', qNum: 35, word: 'gender', syllables: 'gen-der', pos: 'n.', cefr: 'Lv. 4', zh: '性別', collocations: ["varies with age, gender, and place (隨年齡、性別與地區而異)"], context: "Maasai clothing varies with age, gender, and place. The most recognizable piece of clothing is the shúkà, a sheet of fabric worn wrapped around the body." },
+  { id: 'y111_ext_096', sectionId: 'sec06_reading1', qNum: 35, word: 'wrap', syllables: 'wrap', pos: 'v./n.', cefr: 'Lv. 3', zh: '包裹、纏繞', collocations: ["worn wrapped around the body (包裹在身上穿著)"], context: "Maasai clothing varies with age, gender, and place. The most recognizable piece of clothing is the shúkà, a sheet of fabric worn wrapped around the body." },
+  { id: 'y111_ext_097', sectionId: 'sec06_reading1', qNum: 35, word: 'opt', syllables: 'opt', pos: 'v.', cefr: 'Lv. 5', zh: '選擇、挑選', collocations: ["opt for checked or striped cloth (選擇格紋或條紋布料)"], context: "Red is a popular color, and women generally opt for checked, striped, or patterned pieces of cloth. Young men wear black for several months after their circumcision, a ritual signifying their coming of age." },
+  { id: 'y111_ext_098', sectionId: 'sec06_reading1', qNum: 35, word: 'weapon', syllables: 'weap-on', pos: 'n.', cefr: 'Lv. 3', zh: '武器、兵器', collocations: ["fighting with weapons (持武器打鬥)", "weapons and finery (武器與華服)"], context: "A Maasai warrior is rarely seen without his spear and shield. In Blixen's words, 'their weapons and finery are as much a part of their being as are a stag's antlers' (a male deer's horns)." },
+  { id: 'y111_ext_099', sectionId: 'sec06_reading1', qNum: 35, word: 'horn', syllables: 'horn', pos: 'n.', cefr: 'Lv. 3', zh: '（動物的）角；號角', collocations: ["a male deer's horns (雄鹿的角)"], context: "A Maasai warrior is rarely seen without his spear and shield. In Blixen's words, 'their weapons and finery are as much a part of their being as are a stag's antlers' (a male deer's horns)." },
+  { id: 'y111_ext_100', sectionId: 'sec06_reading1', qNum: 35, word: 'bead', syllables: 'bead', pos: 'n.', cefr: 'Lv. 3', zh: '珠子、串珠', collocations: ["colorful glass beads (彩色玻璃珠)", "beaded jewelry (串珠首飾)"], context: "Beadwork is an important part of Maasai culture. Beaded jewelry is made by women, and is famous for its complexity. Natural materials such as clay, shells, and ivory were used before trading with the Europeans in the 19th century." },
+  { id: 'y111_ext_101', sectionId: 'sec06_reading1', qNum: 35, word: 'jewelry', syllables: 'jew-el-ry', pos: 'n.', cefr: 'Lv. 3', zh: '珠寶、首飾（不可數）', collocations: ["beaded jewelry (串珠首飾)"], context: "Beadwork is an important part of Maasai culture. Beaded jewelry is made by women, and is famous for its complexity. Natural materials such as clay, shells, and ivory were used before trading with the Europeans in the 19th century." },
+  { id: 'y111_ext_102', sectionId: 'sec06_reading1', qNum: 35, word: 'clay', syllables: 'clay', pos: 'n.', cefr: 'Lv. 3', zh: '黏土、陶土', collocations: ["clay, shells, and ivory (黏土、貝殼與象牙)"], context: "Beadwork is an important part of Maasai culture. Beaded jewelry is made by women, and is famous for its complexity. Natural materials such as clay, shells, and ivory were used before trading with the Europeans in the 19th century." },
+  { id: 'y111_ext_103', sectionId: 'sec06_reading1', qNum: 35, word: 'replace', syllables: 're-place', pos: 'v.', cefr: 'Lv. 3', zh: '取代、替換', collocations: ["be replaced by colorful glass beads (被彩色玻璃珠取代)"], context: "They were then replaced by colorful glass beads, allowing for more detailed beadwork and color patterns. Multicolored beadwork is popular among both men and women." },
+  { id: 'y111_ext_104', sectionId: 'sec06_reading1', qNum: 35, word: 'colorful', syllables: 'col-or-ful', pos: 'adj.', cefr: 'Lv. 3', zh: '色彩繽紛的、豐富多彩的', collocations: ["colorful glass beads / playground structures (彩色玻璃珠／色彩豐富的遊樂設施)"], context: "They were then replaced by colorful glass beads, allowing for more detailed beadwork and color patterns. Multicolored beadwork is popular among both men and women." },
+  { id: 'y111_ext_105', sectionId: 'sec06_reading1', qNum: 35, word: 'bravery', syllables: 'brav-er-y', pos: 'n.', cefr: 'Lv. 3', zh: '勇敢、英勇', collocations: ["symbol of unity and bravery (團結與勇敢的象徵)"], context: "Each color holds a special meaning: White stands for peace, green for land and production, while red — the most favored color among the Maasai — is the symbol of unity and bravery." },
 
-  { id: 'y111_v07_1', sectionId: 'sec01_vocab', qNum: 7, word: 'visible', syllables: 'vis-i-ble', pos: 'adj.', cefr: 'B1', zh: '看得見的、明顯的', collocations: ['barely visible to + 對象 (對…而言幾乎看不見)', 'visible to the naked eye (肉眼可見)'], context: "The entrance of the restaurant is barely visible to passersby." },
-  { id: 'y111_v07_2', sectionId: 'sec01_vocab', qNum: 7, word: 'identical', syllables: 'i-den-ti-cal', pos: 'adj.', cefr: 'B2', zh: '完全相同的、一模一樣的', collocations: ['be identical to + N (與…完全相同)', 'identical twins (同卵雙胞胎)'], context: "The two dresses look almost identical in color and style." },
-  { id: 'y111_v07_3', sectionId: 'sec01_vocab', qNum: 7, word: 'remarkable', syllables: 're-mark-a-ble', pos: 'adj.', cefr: 'B2', zh: '非凡的、引人注目的', collocations: ['a remarkable achievement (非凡的成就)'], context: "She has made remarkable progress in English over the past month." },
+  // -------------------- ⑦閱讀測驗(二) (共 38 字，大考中心 Lv. 3 ～ Lv. 6) --------------------
+  { id: 'y111_vr2_01', sectionId: 'sec07_reading2', qNum: 39, word: 'helmet', syllables: 'hel-met', pos: 'n.', cefr: 'Lv. 3', zh: '頭盔、安全帽', collocations: ['wear a helmet at worksites (在工地戴安全帽)', 'metal helmet (金屬頭盔)'], context: "A hard hat is a helmet used mostly at worksites to protect the head from falling objects." },
+  { id: 'y111_vr2_05', sectionId: 'sec07_reading2', qNum: 41, word: 'affordable', syllables: 'af-ford-a-ble', pos: 'adj.', cefr: 'Lv. 3', zh: '負擔得起的、價格實惠的', collocations: ['affordable for every worker (每位工人都負擔得起)'], context: "Bullard decided to produce a head protection device that was affordable for every worker." },
+  { id: 'y111_vr2_06', sectionId: 'sec07_reading2', qNum: 40, word: 'canvas', syllables: 'can-vas', pos: 'n.', cefr: 'Lv. 5', zh: '帆布；畫布', collocations: ['steamed canvas and leather (蒸氣處理過的帆布與皮革)'], context: "The Hard Boiled Hat was born, using steamed canvas and leather covered with black paint." },
+  { id: 'y111_vr2_07', sectionId: 'sec07_reading2', qNum: 39, word: 'suspension', syllables: 'sus-pen-sion', pos: 'n.', cefr: 'Lv. 6', zh: '懸吊系統、減震內襯；暫停', collocations: ['suspension system (懸吊減震系統)'], context: "The helmet featured an internal suspension system to reduce impact." },
+  { id: 'y111_vr2_09', sectionId: 'sec07_reading2', qNum: 40, word: 'considerably', syllables: 'con-sid-er-a-bly', pos: 'adv.', cefr: 'Lv. 3', zh: '相當大地、顯著地', collocations: ['advance considerably (大幅進步)'], context: "Over the past century, hard hats have advanced considerably in design and materials." },
+  { id: 'y111_vr2_11', sectionId: 'sec07_reading2', qNum: 42, word: 'accessory', syllables: 'ac-ces-so-ry', pos: 'n.', cefr: 'Lv. 6', zh: '配件、附件', collocations: ['accessories added to hard hats (加裝在安全帽上的配件)'], context: "New models have been introduced and accessories added to meet workers' needs." },
+  { id: 'y111_vr2_13', sectionId: 'sec07_reading2', qNum: 40, word: 'hazard', syllables: 'haz-ard', pos: 'n.', cefr: 'Lv. 5', zh: '危險、危害、隱患', collocations: ['hazards lurking above (潛伏在頭頂上方的危險)'], context: "See-through face shields were attached to better see the hazards lurking above." },
+  { id: 'y111_vr2_15', sectionId: 'sec07_reading2', qNum: 41, word: 'contractor', syllables: 'con-trac-tor', pos: 'n.', cefr: 'Lv. 5', zh: '承包商、包商', collocations: ['general laborers and contractors (一般勞工與承包商)'], context: "Yellow hard hats are used for general laborers and contractors on site." },
+  { id: 'y111_vr2_16', sectionId: 'sec07_reading2', qNum: 41, word: 'supervisor', syllables: 'su-per-vi-sor', pos: 'n.', cefr: 'Lv. 5', zh: '主管、監督者、工地主任', collocations: ['supervisors and managers (主管與經理)'], context: "White hard hats are typically worn by supervisors and managers." },
+  { id: 'y111_vr2_17', sectionId: 'sec07_reading2', qNum: 41, word: 'inspector', syllables: 'in-spec-tor', pos: 'n.', cefr: 'Lv. 3', zh: '檢查員、稽查員', collocations: ['safety inspectors (安全檢查員)'], context: "Green is used for safety inspectors and newly hired workers." },
+  { id: 'y111_ext_106', sectionId: 'sec07_reading2', qNum: 39, word: 'mostly', syllables: 'most-ly', pos: 'adv.', cefr: 'Lv. 3', zh: '主要地、多半', collocations: ["used mostly at worksites (主要在工地使用)"], context: "A hard hat is a helmet used mostly at worksites to protect the head from injuries due to falling objects." },
+  { id: 'y111_ext_107', sectionId: 'sec07_reading2', qNum: 39, word: 'injury', syllables: 'in-ju-ry', pos: 'n.', cefr: 'Lv. 3', zh: '傷害、受傷', collocations: ["light or severe injuries (輕傷或重傷)", "injuries due to falling objects (掉落物造成的傷害)"], context: "A hard hat is a helmet used mostly at worksites to protect the head from injuries due to falling objects." },
+  { id: 'y111_ext_108', sectionId: 'sec07_reading2', qNum: 39, word: 'construction', syllables: 'con-struc-tion', pos: 'n.', cefr: 'Lv. 4', zh: '建築、建造、工程', collocations: ["construction workers / sites (建築工人／工地)"], context: "Since its introduction in the early 20th century, the headgear has saved countless lives and is considered the number one safety tool for construction workers." },
+  { id: 'y111_ext_109', sectionId: 'sec07_reading2', qNum: 39, word: 'invent', syllables: 'in-vent', pos: 'v.', cefr: 'Lv. 3', zh: '發明、創造', collocations: ["be invented in 1919 by... (於 1919 年由…發明)"], context: "The hard hat was invented in 1919 by Edward W. Bullard, who had just returned from World War I. Before the war, workers used to smear their hats with coal tar for protection of their head." },
+  { id: 'y111_ext_110', sectionId: 'sec07_reading2', qNum: 39, word: 'protection', syllables: 'pro-tec-tion', pos: 'n.', cefr: 'Lv. 3', zh: '保護、防護、庇護', collocations: ["for protection of their head (為了保護頭部)", "seek protection (尋求庇護)"], context: "The hard hat was invented in 1919 by Edward W. Bullard, who had just returned from World War I. Before the war, workers used to smear their hats with coal tar for protection of their head." },
+  { id: 'y111_ext_111', sectionId: 'sec07_reading2', qNum: 39, word: 'witness', syllables: 'wit-ness', pos: 'v./n.', cefr: 'Lv. 4', zh: '見證、目擊；目擊者', collocations: ["having witnessed the life-saving power (親眼見證了救命威力)"], context: "Bullard, having witnessed the life-saving power of the metal helmet in the War, decided to produce a head protection device that was affordable for every worker and lightweight enough to be worn all day long." },
+  { id: 'y111_ext_112', sectionId: 'sec07_reading2', qNum: 39, word: 'saving', syllables: 'sav-ing', pos: 'adj./n.', cefr: 'Lv. 3', zh: '救命的、節省的；存款', collocations: ["life-saving power (救命威力)"], context: "Bullard, having witnessed the life-saving power of the metal helmet in the War, decided to produce a head protection device that was affordable for every worker and lightweight enough to be worn all day long." },
+  { id: 'y111_ext_113', sectionId: 'sec07_reading2', qNum: 39, word: 'device', syllables: 'de-vice', pos: 'n.', cefr: 'Lv. 4', zh: '裝置、設備、儀器', collocations: ["a head protection device (頭部防護裝置)"], context: "Bullard, having witnessed the life-saving power of the metal helmet in the War, decided to produce a head protection device that was affordable for every worker and lightweight enough to be worn all day long." },
+  { id: 'y111_ext_114', sectionId: 'sec07_reading2', qNum: 39, word: 'steam', syllables: 'steam', pos: 'v./n.', cefr: 'Lv. 3', zh: '用蒸氣處理、蒸；蒸氣', collocations: ["steamed canvas and leather (蒸氣處理過的帆布與皮革)"], context: "The Hard Boiled Hat was thus born, using steamed canvas and leather, covered with black paint, and featuring a suspension system to reduce impact." },
+  { id: 'y111_ext_115', sectionId: 'sec07_reading2', qNum: 39, word: 'leather', syllables: 'leath-er', pos: 'n.', cefr: 'Lv. 3', zh: '皮革、皮製品', collocations: ["canvas and leather (帆布與皮革)"], context: "The Hard Boiled Hat was thus born, using steamed canvas and leather, covered with black paint, and featuring a suspension system to reduce impact." },
+  { id: 'y111_ext_116', sectionId: 'sec07_reading2', qNum: 39, word: 'reduce', syllables: 're-duce', pos: 'v.', cefr: 'Lv. 3', zh: '減少、降低', collocations: ["reduce the likelihood of (降低…的可能性)", "reduce impact / activity (降低衝擊／活性)"], context: "The Hard Boiled Hat was thus born, using steamed canvas and leather, covered with black paint, and featuring a suspension system to reduce impact." },
+  { id: 'y111_ext_117', sectionId: 'sec07_reading2', qNum: 39, word: 'impact', syllables: 'im-pact', pos: 'n./v.', cefr: 'Lv. 4', zh: '衝擊力、撞擊；影響', collocations: ["reduce impact (降低衝擊力)"], context: "The Hard Boiled Hat was thus born, using steamed canvas and leather, covered with black paint, and featuring a suspension system to reduce impact." },
+  { id: 'y111_ext_118', sectionId: 'sec07_reading2', qNum: 39, word: 'dam', syllables: 'dam', pos: 'n./v.', cefr: 'Lv. 3', zh: '水壩、堤防', collocations: ["the Hoover Dam (胡佛水壩)"], context: "Soon, hard hats became widely used. The headgear was later made mandatory at construction sites in major construction projects, such as the Hoover Dam in 1931 and the Golden Gate Bridge in 1933." },
+  { id: 'y111_ext_119', sectionId: 'sec07_reading2', qNum: 39, word: 'advanced', syllables: 'ad-vanced', pos: 'adj.', cefr: 'Lv. 3', zh: '先進的、進步的', collocations: ["have advanced considerably (已大幅進步演進)"], context: "Over the past century, hard hats have advanced considerably, evolving from canvas and leather to aluminum, fiberglass, and, eventually, to thermoplastic." },
+  { id: 'y111_ext_120', sectionId: 'sec07_reading2', qNum: 39, word: 'evolve', syllables: 'e-volve', pos: 'v.', cefr: 'Lv. 5', zh: '演變、進化、發展', collocations: ["evolve into + N (演變成…)", "evolve from A to B (從 A 演變到 B)"], context: "Over the past century, hard hats have advanced considerably, evolving from canvas and leather to aluminum, fiberglass, and, eventually, to thermoplastic." },
+  { id: 'y111_ext_121', sectionId: 'sec07_reading2', qNum: 39, word: 'aluminum', syllables: 'a-lu-mi-num', pos: 'n.', cefr: 'Lv. 6', zh: '鋁', collocations: ["evolve from canvas to aluminum (從帆布演進到鋁)"], context: "Over the past century, hard hats have advanced considerably, evolving from canvas and leather to aluminum, fiberglass, and, eventually, to thermoplastic." },
+  { id: 'y111_ext_122', sectionId: 'sec07_reading2', qNum: 39, word: 'eventual', syllables: 'e-ven-tu-al', pos: 'adj.', cefr: 'Lv. 4', zh: '最終的、最後的', collocations: ["eventually to thermoplastic (最終發展為熱塑性塑膠)"], context: "Over the past century, hard hats have advanced considerably, evolving from canvas and leather to aluminum, fiberglass, and, eventually, to thermoplastic." },
+  { id: 'y111_ext_123', sectionId: 'sec07_reading2', qNum: 39, word: 'various', syllables: 'var-i-ous', pos: 'adj.', cefr: 'Lv. 3', zh: '各式各樣的、不同的', collocations: ["for various reasons (出於各種原因)", "various types of (各種類型的)"], context: "Recently, new models have been introduced and accessories added to meet the needs of laborers working on various job sites." },
+  { id: 'y111_ext_124', sectionId: 'sec07_reading2', qNum: 39, word: 'shield', syllables: 'shield', pos: 'n./v.', cefr: 'Lv. 5', zh: '面罩、盾牌；防護', collocations: ["see-through face shields (透明面罩)", "painted shields (彩繪盾牌)"], context: "For instance, a ventilated hard hat was developed to keep wearers cooler, and see-through face shields were attached to better see the hazards lurking above. Today, attachments include radios, sensors, cameras, and a lot more." },
+  { id: 'y111_ext_125', sectionId: 'sec07_reading2', qNum: 39, word: 'attach', syllables: 'at-tach', pos: 'v.', cefr: 'Lv. 4', zh: '加裝、附上、連接', collocations: ["face shields were attached (加裝了面罩)"], context: "For instance, a ventilated hard hat was developed to keep wearers cooler, and see-through face shields were attached to better see the hazards lurking above. Today, attachments include radios, sensors, cameras, and a lot more." },
+  { id: 'y111_ext_126', sectionId: 'sec07_reading2', qNum: 39, word: 'attachment', syllables: 'at-tach-ment', pos: 'n.', cefr: 'Lv. 4', zh: '外加配件、附件', collocations: ["attachments include radios and sensors (配件包括無線電與感測器)"], context: "For instance, a ventilated hard hat was developed to keep wearers cooler, and see-through face shields were attached to better see the hazards lurking above. Today, attachments include radios, sensors, cameras, and a lot more." },
+  { id: 'y111_ext_127', sectionId: 'sec07_reading2', qNum: 39, word: 'sensor', syllables: 'sen-sor', pos: 'n.', cefr: 'Lv. 5', zh: '感測器、感應器', collocations: ["radios, sensors, and cameras (無線電、感測器與攝影機)"], context: "For instance, a ventilated hard hat was developed to keep wearers cooler, and see-through face shields were attached to better see the hazards lurking above. Today, attachments include radios, sensors, cameras, and a lot more." },
+  { id: 'y111_ext_128', sectionId: 'sec07_reading2', qNum: 39, word: 'code', syllables: 'code', pos: 'n./v.', cefr: 'Lv. 4', zh: '編碼、規範、密碼', collocations: ["a common color code (通用的顏色編碼)"], context: "A common color code has also been developed for recognizing people and their roles on site. Yellow is used for general laborers and contractors, white (or sometimes black) for supervisors and managers, and green for inspectors and new workers." },
+  { id: 'y111_ext_129', sectionId: 'sec07_reading2', qNum: 39, word: 'recognize', syllables: 'rec-og-nize', pos: 'v.', cefr: 'Lv. 3', zh: '辨識、認出、認可', collocations: ["for recognizing people and their roles (用來辨識人員及其職務角色)"], context: "A common color code has also been developed for recognizing people and their roles on site. Yellow is used for general laborers and contractors, white (or sometimes black) for supervisors and managers, and green for inspectors and new workers." },
+  { id: 'y111_ext_130', sectionId: 'sec07_reading2', qNum: 39, word: 'site', syllables: 'site', pos: 'n./v.', cefr: 'Lv. 4', zh: '工地、場所、地點', collocations: ["on site / job sites (在現場／工地)"], context: "A common color code has also been developed for recognizing people and their roles on site. Yellow is used for general laborers and contractors, white (or sometimes black) for supervisors and managers, and green for inspectors and new workers." },
+  { id: 'y111_ext_131', sectionId: 'sec07_reading2', qNum: 39, word: 'product', syllables: 'prod-uct', pos: 'n.', cefr: 'Lv. 3', zh: '產品、產物', collocations: ["new products expand the market (新產品擴大市場)"], context: "New products continue to expand the market. Global sales of hard hats totaled USD 2.1 billion in 2016, and are expected to reach USD 3.19 billion in 2025." },
+  { id: 'y111_ext_132', sectionId: 'sec07_reading2', qNum: 39, word: 'expand', syllables: 'ex-pand', pos: 'v.', cefr: 'Lv. 4', zh: '擴大、擴張、擴展', collocations: ["expand the market (擴大市場規模)"], context: "New products continue to expand the market. Global sales of hard hats totaled USD 2.1 billion in 2016, and are expected to reach USD 3.19 billion in 2025." },
+  { id: 'y111_ext_133', sectionId: 'sec07_reading2', qNum: 39, word: 'global', syllables: 'glob-al', pos: 'adj.', cefr: 'Lv. 3', zh: '全球的、全世界的', collocations: ["global sales (全球銷售額)"], context: "New products continue to expand the market. Global sales of hard hats totaled USD 2.1 billion in 2016, and are expected to reach USD 3.19 billion in 2025." },
 
-  { id: 'y111_v08_1', sectionId: 'sec01_vocab', qNum: 8, word: 'eventual', syllables: 'e-ven-tu-al', pos: 'adj.', cefr: 'B2', zh: '最終的、結果的', collocations: ['the eventual cost / outcome (最終花費／結果)'], context: "The original budget was NT$5,000, but the eventual cost was higher." },
-  { id: 'y111_v08_2', sectionId: 'sec01_vocab', qNum: 8, word: 'moderate', syllables: 'mod-er-ate', pos: 'adj.', cefr: 'B2', zh: '適度的、溫和的、中等的', collocations: ['moderate exercise (適度運動)', 'at a moderate price (以公道的價格)'], context: "Doctors recommend thirty minutes of moderate exercise every day." },
-  { id: 'y111_v08_3', sectionId: 'sec01_vocab', qNum: 8, word: 'absolute', syllables: 'ab-so-lute', pos: 'adj.', cefr: 'B2', zh: '絕對的、完全的', collocations: ['absolute silence (鴉雀無聲)', 'have absolute confidence in (對…有絕對信心)'], context: "The teacher demanded absolute silence during the mock exam." },
-  { id: 'y111_v08_4', sectionId: 'sec01_vocab', qNum: 8, word: 'promising', syllables: 'prom-is-ing', pos: 'adj.', cefr: 'B2', zh: '有希望的、有前途的', collocations: ['a promising young scientist (前途看好的年輕科學家)'], context: "The initial results of the medical trial look very promising." },
+  // -------------------- ⑧閱讀測驗(三) (共 32 字，大考中心 Lv. 3 ～ Lv. 6) --------------------
+  { id: 'y111_vr3_01', sectionId: 'sec08_reading3', qNum: 43, word: 'characteristic', syllables: 'char-ac-ter-is-tic', pos: 'adj./n.', cefr: 'Lv. 4', zh: '特有的、典型的；特徵', collocations: ['characteristic stripes (特有的條紋)'], context: "Zebrafish, named for their characteristic stripes, have been a popular test subject." },
+  { id: 'y111_vr3_02', sectionId: 'sec08_reading3', qNum: 43, word: 'captivity', syllables: 'cap-tiv-i-ty', pos: 'n.', cefr: 'Lv. 6', zh: '圈養、囚禁', collocations: ['breed easily in captivity (在人工飼養／圈養環境下容易繁殖)'], context: "Only a few centimeters in length, the fish breed easily in captivity." },
+  { id: 'y111_vr3_03', sectionId: 'sec08_reading3', qNum: 43, word: 'transparent', syllables: 'trans-par-ent', pos: 'adj.', cefr: 'Lv. 5', zh: '透明的；顯而易見的', collocations: ['transparent body (透明的身體)'], context: "Their transparent body makes it easy to study their internal organs." },
+  { id: 'y111_vr3_04', sectionId: 'sec08_reading3', qNum: 43, word: 'possess', syllables: 'pos-sess', pos: 'v.', cefr: 'Lv. 4', zh: '擁有、具備', collocations: ['possess amazing self-healing power (擁有驚人的自癒能力)'], context: "Above all, zebrafish possess some amazing self-healing power." },
+  { id: 'y111_vr3_06', sectionId: 'sec08_reading3', qNum: 46, word: 'counterpart', syllables: 'coun-ter-part', pos: 'n.', cefr: 'Lv. 6', zh: '對應物、相對應的人或事物', collocations: ['find a counterpart in + N (在…之中找到對應的基因／對象)'], context: "84 percent of human genes associated with disease find a counterpart in zebrafish." },
+  { id: 'y111_vr3_09', sectionId: 'sec08_reading3', qNum: 46, word: 'restore', syllables: 're-store', pos: 'v.', cefr: 'Lv. 4', zh: '恢復、修復、歸還', collocations: ['vision is restored (視力獲得恢復)'], context: "It only takes about three to four weeks before vision is restored." },
+  { id: 'y111_vr3_13', sectionId: 'sec08_reading3', qNum: 44, word: 'trigger', syllables: 'trig-ger', pos: 'v./n.', cefr: 'Lv. 5', zh: '觸發、引發；扳機', collocations: ['trigger retina regeneration (觸發視網膜再生)'], context: "Lowering GABA levels in zebrafish can trigger retina regeneration." },
+  { id: 'y111_vr3_14', sectionId: 'sec08_reading3', qNum: 44, word: 'concentration', syllables: 'con-cen-tra-tion', pos: 'n.', cefr: 'Lv. 4', zh: '濃度；專注、集中', collocations: ['a high level of GABA concentration (高濃度的 GABA)'], context: "A high level of GABA concentration will suppress the regeneration process." },
+  { id: 'y111_vr3_15', sectionId: 'sec08_reading3', qNum: 44, word: 'suppress', syllables: 'sup-press', pos: 'v.', cefr: 'Lv. 6', zh: '抑制、壓制、遏止', collocations: ['suppress the regeneration process (抑制再生過程)'], context: "High GABA concentration will suppress the regeneration process in the eye." },
+  { id: 'y111_ext_134', sectionId: 'sec08_reading3', qNum: 43, word: 'stripe', syllables: 'stripe', pos: 'n.', cefr: 'Lv. 4', zh: '條紋、斑紋', collocations: ["characteristic stripes (特有的條紋)", "a tiny, striped fish (小小的條紋魚)"], context: "Zebrafish, named for their characteristic stripes, have been a popular test subject for researchers." },
+  { id: 'y111_ext_135', sectionId: 'sec08_reading3', qNum: 43, word: 'researcher', syllables: 're-search-er', pos: 'n.', cefr: 'Lv. 4', zh: '研究人員、研究員', collocations: ["a popular test subject for researchers (研究人員喜愛的實驗對象)"], context: "Zebrafish, named for their characteristic stripes, have been a popular test subject for researchers." },
+  { id: 'y111_ext_136', sectionId: 'sec08_reading3', qNum: 43, word: 'breed', syllables: 'breed', pos: 'v./n.', cefr: 'Lv. 4', zh: '繁殖、飼養；品種', collocations: ["breed easily in captivity (在圈養環境下容易繁殖)"], context: "Only a few centimeters in length, the fish breed easily in captivity, grow quickly, and their transparent body makes it easy to study their organs." },
+  { id: 'y111_ext_137', sectionId: 'sec08_reading3', qNum: 43, word: 'amaze', syllables: 'a-maze', pos: 'v.', cefr: 'Lv. 3', zh: '使驚奇、使驚嘆', collocations: ["amazing self-healing power (驚人的自癒能力)"], context: "Above all, they possess some amazing 'self-healing' power. When part of their heart is removed, they can grow it back in a matter of weeks. When blinded, they can quickly regain the ability to see." },
+  { id: 'y111_ext_138', sectionId: 'sec08_reading3', qNum: 43, word: 'heal', syllables: 'heal', pos: 'v.', cefr: 'Lv. 3', zh: '癒合、治癒', collocations: ["self-healing power (自癒能力)"], context: "Above all, they possess some amazing 'self-healing' power. When part of their heart is removed, they can grow it back in a matter of weeks. When blinded, they can quickly regain the ability to see." },
+  { id: 'y111_ext_139', sectionId: 'sec08_reading3', qNum: 43, word: 'percent', syllables: 'per-cent', pos: 'n./adv.', cefr: 'Lv. 4', zh: '百分之…', collocations: ["50 percent higher (高出百分之五十)", "70 percent of the genes (百分之七十的基因)"], context: "Recent studies show that humans and zebrafish have the same major organs and share 70 percent of the genes. Moreover, 84 percent of human genes associated with disease find a counterpart in zebrafish." },
+  { id: 'y111_ext_140', sectionId: 'sec08_reading3', qNum: 43, word: 'gene', syllables: 'gene', pos: 'n.', cefr: 'Lv. 4', zh: '基因', collocations: ["share 70 percent of the genes (共享 70% 的基因)"], context: "Recent studies show that humans and zebrafish have the same major organs and share 70 percent of the genes. Moreover, 84 percent of human genes associated with disease find a counterpart in zebrafish." },
+  { id: 'y111_ext_141', sectionId: 'sec08_reading3', qNum: 43, word: 'moreover', syllables: 'more-o-ver', pos: 'adv.', cefr: 'Lv. 4', zh: '此外、而且', collocations: ["Moreover, 84 percent of human genes... (此外，84% 的人類基因…)"], context: "Recent studies show that humans and zebrafish have the same major organs and share 70 percent of the genes. Moreover, 84 percent of human genes associated with disease find a counterpart in zebrafish." },
+  { id: 'y111_ext_142', sectionId: 'sec08_reading3', qNum: 43, word: 'associate', syllables: 'as-so-ci-ate', pos: 'v./adj.', cefr: 'Lv. 4', zh: '關聯、聯繫', collocations: ["genes associated with disease (與疾病相關的基因)"], context: "Recent studies show that humans and zebrafish have the same major organs and share 70 percent of the genes. Moreover, 84 percent of human genes associated with disease find a counterpart in zebrafish." },
+  { id: 'y111_ext_143', sectionId: 'sec08_reading3', qNum: 43, word: 'scientist', syllables: 'sci-en-tist', pos: 'n.', cefr: 'Lv. 3', zh: '科學家', collocations: ["scientists found that... (科學家發現…)"], context: "Scientists thus hope that understanding the self-healing mystery of the fish may one day allow humans to regenerate such organs as eyes, hearts, and spines." },
+  { id: 'y111_ext_144', sectionId: 'sec08_reading3', qNum: 43, word: 'mystery', syllables: 'mys-ter-y', pos: 'n.', cefr: 'Lv. 3', zh: '奧秘、神秘事物', collocations: ["the self-healing mystery (自癒奧秘)"], context: "Scientists thus hope that understanding the self-healing mystery of the fish may one day allow humans to regenerate such organs as eyes, hearts, and spines." },
+  { id: 'y111_ext_145', sectionId: 'sec08_reading3', qNum: 43, word: 'spine', syllables: 'spine', pos: 'n.', cefr: 'Lv. 5', zh: '脊椎、脊柱', collocations: ["eyes, hearts, and spines (眼睛、心臟與脊椎)"], context: "Scientists thus hope that understanding the self-healing mystery of the fish may one day allow humans to regenerate such organs as eyes, hearts, and spines." },
+  { id: 'y111_ext_146', sectionId: 'sec08_reading3', qNum: 43, word: 'learned', syllables: 'learn-ed', pos: 'adj./v.', cefr: 'Lv. 4', zh: '得知的、博學的', collocations: ["have learned that... (已經發現／得知…)"], context: "Researchers at Vanderbilt University are particularly interested in zebrafish retina regeneration. They have learned that damage of retina can cause blindness in zebrafish, yet it only takes about three to four weeks before vision is restored." },
+  { id: 'y111_ext_147', sectionId: 'sec08_reading3', qNum: 43, word: 'vision', syllables: 'vi-sion', pos: 'n.', cefr: 'Lv. 3', zh: '視力、視覺；願景', collocations: ["vision is restored (視力獲得恢復)"], context: "Researchers at Vanderbilt University are particularly interested in zebrafish retina regeneration. They have learned that damage of retina can cause blindness in zebrafish, yet it only takes about three to four weeks before vision is restored." },
+  { id: 'y111_ext_148', sectionId: 'sec08_reading3', qNum: 43, word: 'structure', syllables: 'struc-ture', pos: 'n./v.', cefr: 'Lv. 3', zh: '結構、構造、建築物', collocations: ["structure and cell types (結構與細胞類型)", "playground structures (遊樂設施)"], context: "The structure and cell types of zebrafish retinas are almost identical to those of humans. If the process can be replicated in humans, it may give rise to new treatments for blindness caused by retinal damage." },
+  { id: 'y111_ext_149', sectionId: 'sec08_reading3', qNum: 43, word: 'identical', syllables: 'i-den-ti-cal', pos: 'adj.', cefr: 'Lv. 4', zh: '完全相同的', collocations: ["almost identical to those of humans (幾乎與人類完全相同)"], context: "The structure and cell types of zebrafish retinas are almost identical to those of humans. If the process can be replicated in humans, it may give rise to new treatments for blindness caused by retinal damage." },
+  { id: 'y111_ext_150', sectionId: 'sec08_reading3', qNum: 43, word: 'process', syllables: 'proc-ess', pos: 'n./v.', cefr: 'Lv. 3', zh: '過程、程序；處理', collocations: ["replicate the process in humans (在人體中重現此過程)"], context: "The structure and cell types of zebrafish retinas are almost identical to those of humans. If the process can be replicated in humans, it may give rise to new treatments for blindness caused by retinal damage." },
+  { id: 'y111_ext_151', sectionId: 'sec08_reading3', qNum: 43, word: 'acid', syllables: 'ac-id', pos: 'n./adj.', cefr: 'Lv. 4', zh: '酸；酸性的', collocations: ["gamma-aminobutyric acid (γ-胺基丁酸)"], context: "In order to know exactly how zebrafish retina is regenerated, the team looked at the neurotransmitter gamma-aminobutyric acid (GABA), a chemical messenger in the brain that reduces the activity of neurons." },
+  { id: 'y111_ext_152', sectionId: 'sec08_reading3', qNum: 43, word: 'messenger', syllables: 'mes-sen-ger', pos: 'n.', cefr: 'Lv. 4', zh: '信使、傳訊者', collocations: ["a chemical messenger in the brain (大腦中的化學信使)"], context: "In order to know exactly how zebrafish retina is regenerated, the team looked at the neurotransmitter gamma-aminobutyric acid (GABA), a chemical messenger in the brain that reduces the activity of neurons." },
+  { id: 'y111_ext_153', sectionId: 'sec08_reading3', qNum: 43, word: 'reduce', syllables: 're-duce', pos: 'v.', cefr: 'Lv. 3', zh: '減少、降低', collocations: ["reduce the likelihood of (降低…的可能性)", "reduce impact / activity (降低衝擊／活性)"], context: "In order to know exactly how zebrafish retina is regenerated, the team looked at the neurotransmitter gamma-aminobutyric acid (GABA), a chemical messenger in the brain that reduces the activity of neurons." },
+  { id: 'y111_ext_154', sectionId: 'sec08_reading3', qNum: 43, word: 'theory', syllables: 'the-o-ry', pos: 'n.', cefr: 'Lv. 3', zh: '理論、學說', collocations: ["test the GABA theory on mice (在老鼠身上測試 GABA 理論)"], context: "The team is beginning to test the GABA theory on mice. If that works, human trials will be next on the agenda. If the research proves successful in humans, some of the nearly 40 million blind people worldwide may one day have a tiny, striped fish to thank." },
+  { id: 'y111_ext_155', sectionId: 'sec08_reading3', qNum: 43, word: 'agenda', syllables: 'a-gen-da', pos: 'n.', cefr: 'Lv. 5', zh: '議程、待辦事項、計畫', collocations: ["next on the agenda (接下來排入議程)"], context: "The team is beginning to test the GABA theory on mice. If that works, human trials will be next on the agenda. If the research proves successful in humans, some of the nearly 40 million blind people worldwide may one day have a tiny, striped fish to thank." },
+  { id: 'y111_ext_156', sectionId: 'sec08_reading3', qNum: 43, word: 'research', syllables: 're-search', pos: 'n./v.', cefr: 'Lv. 4', zh: '研究、調查', collocations: ["if the research proves successful (倘若這項研究證實成功)"], context: "The team is beginning to test the GABA theory on mice. If that works, human trials will be next on the agenda. If the research proves successful in humans, some of the nearly 40 million blind people worldwide may one day have a tiny, striped fish to thank." },
 
-  { id: 'y111_v09_1', sectionId: 'sec01_vocab', qNum: 9, word: 'quest', syllables: 'quest', pos: 'n.', cefr: 'B2', zh: '探索、追求、尋覓', collocations: ['go on a quest for + N (踏上尋找…的旅程)', 'in quest of (尋求…)'], context: "Adam decided to go on a quest for dinosaur fossils in South Dakota." },
-  { id: 'y111_v09_2', sectionId: 'sec01_vocab', qNum: 9, word: 'fossil', syllables: 'fos-sil', pos: 'n.', cefr: 'B2', zh: '化石', collocations: ['dinosaur fossils (恐龍化石)', 'fossil fuels (化石燃料)'], context: "Scientists discovered well-preserved dinosaur fossils in the desert." },
-  { id: 'y111_v09_3', sectionId: 'sec01_vocab', qNum: 9, word: 'trial', syllables: 'tri-al', pos: 'n.', cefr: 'B2', zh: '試驗、試用；審判', collocations: ['trial and error (反覆試驗)', 'clinical trial (臨床試驗)'], context: "We learned how to solve the problem through trial and error." },
+  // -------------------- ⑨混合題 (共 40 字，大考中心 Lv. 3 ～ Lv. 6) --------------------
+  { id: 'y111_vh1_01', sectionId: 'sec09_hybrid', qNum: 47, word: 'refugee', syllables: 'ref-u-gee', pos: 'n.', cefr: 'Lv. 4', zh: '難民、流亡者', collocations: ['refugee athletes (難民運動員)', 'the Refugee Olympic Team (難民奧運代表隊)'], context: "To support refugees and people facing crises around the world, the International Olympic Committee created the Refugee Olympic Team." },
+  { id: 'y111_vh1_04', sectionId: 'sec09_hybrid', qNum: 47, word: 'flee', syllables: 'flee', pos: 'v.', cefr: 'Lv. 4', zh: '逃離、逃避', collocations: ['flee one’s home country (逃離祖國)'], context: "Her house was destroyed in the civil war, so she decided to flee her home country." },
+  { id: 'y111_vh1_05', sectionId: 'sec09_hybrid', qNum: 47, word: 'superior', syllables: 'su-pe-ri-or', pos: 'adj.', cefr: 'Lv. 3', zh: '優越的、卓越的、高超的', collocations: ['superior swimming skills (高超的泳技)', 'be superior to + N (優於…)'], context: "Her incredible story and superior swimming skills won her the opportunity to participate in the Olympic Games." },
+  { id: 'y111_vh1_08', sectionId: 'sec09_hybrid', qNum: 47, word: 'discipline', syllables: 'dis-ci-pline', pos: 'n.', cefr: 'Lv. 4', zh: '紀律、自律；學科', collocations: ['self-discipline / discipline (自律／紀律)'], context: "Judo gave him serenity, discipline, and commitment in body and mind." },
+  { id: 'y111_vh1_09', sectionId: 'sec09_hybrid', qNum: 47, word: 'commitment', syllables: 'com-mit-ment', pos: 'n.', cefr: 'Lv. 5', zh: '投入、奉獻、承諾', collocations: ['commitment to training (對訓練的投入與承諾)'], context: "He gained strength, serenity, discipline, and commitment through judo." },
+  { id: 'y111_vh1_10', sectionId: 'sec09_hybrid', qNum: 47, word: 'cruelly', syllables: 'cru-el-ly', pos: 'adv.', cefr: 'Lv. 3', zh: '殘酷地、殘忍地', collocations: ['be cruelly abused (遭到殘酷虐待)'], context: "He was cruelly abused for not winning medals at the 2013 World Championships." },
+  { id: 'y111_vh1_12', sectionId: 'sec09_hybrid', qNum: 49, word: 'debut', syllables: 'de-but', pos: 'n.', cefr: 'Lv. 5', zh: '初次登場、首秀', collocations: ['make one’s Olympic debut (完成奧運首秀／初次登上奧運)'], context: "He made his Olympic debut at Rio 2016." },
+  { id: 'y111_ext_157', sectionId: 'sec09_hybrid', qNum: 47, word: 'committee', syllables: 'com-mit-tee', pos: 'n.', cefr: 'Lv. 3', zh: '委員會', collocations: ["International Olympic Committee (國際奧林匹克委員會)"], context: "To support refugees and people facing crises around the world, the International Olympic Committee created the Refugee Olympic Team. Refugee athletes have been invited to compete in the Olympic Games since 2016." },
+  { id: 'y111_ext_158', sectionId: 'sec09_hybrid', qNum: 47, word: 'athlete', syllables: 'ath-lete', pos: 'n.', cefr: 'Lv. 3', zh: '運動員、選手', collocations: ["refugee athletes (難民運動員)"], context: "To support refugees and people facing crises around the world, the International Olympic Committee created the Refugee Olympic Team. Refugee athletes have been invited to compete in the Olympic Games since 2016." },
+  { id: 'y111_ext_159', sectionId: 'sec09_hybrid', qNum: 47, word: 'compete', syllables: 'com-pete', pos: 'v.', cefr: 'Lv. 3', zh: '比賽、競爭', collocations: ["compete in the Olympic Games (參加奧運會競賽)"], context: "To support refugees and people facing crises around the world, the International Olympic Committee created the Refugee Olympic Team. Refugee athletes have been invited to compete in the Olympic Games since 2016." },
+  { id: 'y111_ext_160', sectionId: 'sec09_hybrid', qNum: 47, word: 'political', syllables: 'po-lit-i-cal', pos: 'adj.', cefr: 'Lv. 3', zh: '政治的、政局的', collocations: ["unstable political situation (不穩定的政治局勢)"], context: "Yusra Mardini is a swimmer who grew up in the war-torn country of Syria. Due to the unstable political situation there, Yusra sometimes had to train in pools under roofs that had been blown open by bombings." },
+  { id: 'y111_ext_161', sectionId: 'sec09_hybrid', qNum: 47, word: 'situation', syllables: 'sit-u-a-tion', pos: 'n.', cefr: 'Lv. 3', zh: '局勢、情況、處境', collocations: ["unstable political situation (不穩定的政治局勢)"], context: "Yusra Mardini is a swimmer who grew up in the war-torn country of Syria. Due to the unstable political situation there, Yusra sometimes had to train in pools under roofs that had been blown open by bombings." },
+  { id: 'y111_ext_162', sectionId: 'sec09_hybrid', qNum: 47, word: 'destroy', syllables: 'de-stroy', pos: 'v.', cefr: 'Lv. 3', zh: '摧毀、破壞', collocations: ["her house was destroyed in the civil war (她的住家在內戰中被摧毀)"], context: "In 2015 when she was just a 17-year-old, her house was destroyed in the civil war, so she decided to flee her home country. She managed to reach Turkey through Lebanon." },
+  { id: 'y111_ext_163', sectionId: 'sec09_hybrid', qNum: 47, word: 'civil', syllables: 'civ-il', pos: 'adj.', cefr: 'Lv. 3', zh: '內戰的、公民的、民事的', collocations: ["civil war (內戰)"], context: "In 2015 when she was just a 17-year-old, her house was destroyed in the civil war, so she decided to flee her home country. She managed to reach Turkey through Lebanon." },
+  { id: 'y111_ext_164', sectionId: 'sec09_hybrid', qNum: 47, word: 'sink', syllables: 'sink', pos: 'v./n.', cefr: 'Lv. 3', zh: '下沉、沉沒', collocations: ["the boat began to sink (船開始下沉)"], context: "From Turkey, she boarded a small boat that held 20 people and set sail into the deep waters of the Aegean Sea. But 30 minutes later, the engine stopped and the boat began to sink." },
+  { id: 'y111_ext_165', sectionId: 'sec09_hybrid', qNum: 47, word: 'dive', syllables: 'dive', pos: 'v./n.', cefr: 'Lv. 3', zh: '跳水、潛水、俯衝', collocations: ["dove into the cold water (跳入冰冷的海水中)"], context: "Yusra dove into the cold water, and—with the help of her sister and two men—swam and pushed the boat for over three hours to reach the Greek island of Lesbos. They saved everyone aboard." },
+  { id: 'y111_ext_166', sectionId: 'sec09_hybrid', qNum: 47, word: 'aboard', syllables: 'a-board', pos: 'adv./prep.', cefr: 'Lv. 3', zh: '在船上、在飛機上', collocations: ["saved everyone aboard (救了船上的每一個人)"], context: "Yusra dove into the cold water, and—with the help of her sister and two men—swam and pushed the boat for over three hours to reach the Greek island of Lesbos. They saved everyone aboard." },
+  { id: 'y111_ext_167', sectionId: 'sec09_hybrid', qNum: 47, word: 'eventual', syllables: 'e-ven-tu-al', pos: 'adj.', cefr: 'Lv. 4', zh: '最終的、最後的', collocations: ["eventually to thermoplastic (最終發展為熱塑性塑膠)"], context: "Yusra eventually settled in Germany and has since worked to inspire others to pursue their dreams. Her incredible story and superior swimming skills won her the opportunity to participate in the Olympic Games. She was a member of the Refugee Olympic Team for both the 2016 Rio Games and 2021 Tokyo Games." },
+  { id: 'y111_ext_168', sectionId: 'sec09_hybrid', qNum: 47, word: 'inspire', syllables: 'in-spire', pos: 'v.', cefr: 'Lv. 4', zh: '激勵、鼓舞、啟發', collocations: ["inspire others to pursue their dreams (激勵他人追逐夢想)"], context: "Yusra eventually settled in Germany and has since worked to inspire others to pursue their dreams. Her incredible story and superior swimming skills won her the opportunity to participate in the Olympic Games. She was a member of the Refugee Olympic Team for both the 2016 Rio Games and 2021 Tokyo Games." },
+  { id: 'y111_ext_169', sectionId: 'sec09_hybrid', qNum: 47, word: 'pursue', syllables: 'pur-sue', pos: 'v.', cefr: 'Lv. 4', zh: '追求、追逐、從事', collocations: ["pursue their dreams (追逐他們的夢想)"], context: "Yusra eventually settled in Germany and has since worked to inspire others to pursue their dreams. Her incredible story and superior swimming skills won her the opportunity to participate in the Olympic Games. She was a member of the Refugee Olympic Team for both the 2016 Rio Games and 2021 Tokyo Games." },
+  { id: 'y111_ext_170', sectionId: 'sec09_hybrid', qNum: 47, word: 'incredible', syllables: 'in-cred-i-ble', pos: 'adj.', cefr: 'Lv. 4', zh: '難以置信的、驚人的', collocations: ["her incredible story (她令人難以置信的故事)"], context: "Yusra eventually settled in Germany and has since worked to inspire others to pursue their dreams. Her incredible story and superior swimming skills won her the opportunity to participate in the Olympic Games. She was a member of the Refugee Olympic Team for both the 2016 Rio Games and 2021 Tokyo Games." },
+  { id: 'y111_ext_171', sectionId: 'sec09_hybrid', qNum: 47, word: 'opportunity', syllables: 'op-por-tu-ni-ty', pos: 'n.', cefr: 'Lv. 3', zh: '機會、時機', collocations: ["won her the opportunity to participate (為她贏得參加的機會)"], context: "Yusra eventually settled in Germany and has since worked to inspire others to pursue their dreams. Her incredible story and superior swimming skills won her the opportunity to participate in the Olympic Games. She was a member of the Refugee Olympic Team for both the 2016 Rio Games and 2021 Tokyo Games." },
+  { id: 'y111_ext_172', sectionId: 'sec09_hybrid', qNum: 47, word: 'democratic', syllables: 'dem-o-crat-ic', pos: 'adj.', cefr: 'Lv. 3', zh: '民主的', collocations: ["Democratic Republic of the Congo (剛果民主共和國)"], context: "Popole Misenga was born in the Democratic Republic of the Congo. When he was nine, the country's civil war claimed the life of his mother and left him homeless. Escaping from the war zone, he wandered alone for a week in a rainforest before being rescued and taken to a center for displaced children in the capital, Kinshasa." },
+  { id: 'y111_ext_173', sectionId: 'sec09_hybrid', qNum: 47, word: 'republic', syllables: 're-pub-lic', pos: 'n.', cefr: 'Lv. 3', zh: '共和國', collocations: ["Democratic Republic of the Congo (剛果民主共和國)"], context: "Popole Misenga was born in the Democratic Republic of the Congo. When he was nine, the country's civil war claimed the life of his mother and left him homeless. Escaping from the war zone, he wandered alone for a week in a rainforest before being rescued and taken to a center for displaced children in the capital, Kinshasa." },
+  { id: 'y111_ext_174', sectionId: 'sec09_hybrid', qNum: 47, word: 'zone', syllables: 'zone', pos: 'n./v.', cefr: 'Lv. 3', zh: '區域、地帶', collocations: ["escaping from the war zone (逃離戰區)", "an active zone (活力活動區)"], context: "Popole Misenga was born in the Democratic Republic of the Congo. When he was nine, the country's civil war claimed the life of his mother and left him homeless. Escaping from the war zone, he wandered alone for a week in a rainforest before being rescued and taken to a center for displaced children in the capital, Kinshasa." },
+  { id: 'y111_ext_175', sectionId: 'sec09_hybrid', qNum: 47, word: 'wander', syllables: 'wan-der', pos: 'v./n.', cefr: 'Lv. 3', zh: '漫遊、遷徙、流浪', collocations: ["wandering in bands (成群結隊遷徙)", "wander alone in a rainforest (獨自在雨林中流浪)"], context: "Popole Misenga was born in the Democratic Republic of the Congo. When he was nine, the country's civil war claimed the life of his mother and left him homeless. Escaping from the war zone, he wandered alone for a week in a rainforest before being rescued and taken to a center for displaced children in the capital, Kinshasa." },
+  { id: 'y111_ext_176', sectionId: 'sec09_hybrid', qNum: 47, word: 'rescue', syllables: 'res-cue', pos: 'v./n.', cefr: 'Lv. 4', zh: '救援、營救', collocations: ["before being rescued and taken to... (在獲救並被送到…之前)"], context: "Popole Misenga was born in the Democratic Republic of the Congo. When he was nine, the country's civil war claimed the life of his mother and left him homeless. Escaping from the war zone, he wandered alone for a week in a rainforest before being rescued and taken to a center for displaced children in the capital, Kinshasa." },
+  { id: 'y111_ext_177', sectionId: 'sec09_hybrid', qNum: 47, word: 'capital', syllables: 'cap-i-tal', pos: 'n./adj.', cefr: 'Lv. 4', zh: '首都；資本；大寫字母', collocations: ["in the capital, Kinshasa (在首都金夏沙)"], context: "Popole Misenga was born in the Democratic Republic of the Congo. When he was nine, the country's civil war claimed the life of his mother and left him homeless. Escaping from the war zone, he wandered alone for a week in a rainforest before being rescued and taken to a center for displaced children in the capital, Kinshasa." },
+  { id: 'y111_ext_178', sectionId: 'sec09_hybrid', qNum: 47, word: 'strength', syllables: 'strength', pos: 'n.', cefr: 'Lv. 3', zh: '力量、實力、優勢', collocations: ["gained strength in body and mind (獲得了身心的力量)"], context: "There, Popole discovered judo, from which he gained strength in body and mind. 'Judo helped me by giving me serenity, discipline, commitment—everything,' he said. He trained hard and became a professional judoka." },
+  { id: 'y111_ext_179', sectionId: 'sec09_hybrid', qNum: 47, word: 'professional', syllables: 'pro-fes-sion-al', pos: 'adj./n.', cefr: 'Lv. 4', zh: '專業的、職業的；專業人士', collocations: ["professional crew members / judoka (專業工作人員／職業柔道選手)"], context: "There, Popole discovered judo, from which he gained strength in body and mind. 'Judo helped me by giving me serenity, discipline, commitment—everything,' he said. He trained hard and became a professional judoka." },
+  { id: 'y111_ext_180', sectionId: 'sec09_hybrid', qNum: 47, word: 'competition', syllables: 'com-pe-ti-tion', pos: 'n.', cefr: 'Lv. 4', zh: '比賽、競賽', collocations: ["each time he lost a competition (每當他輸掉比賽)"], context: "However, each time he lost a competition, his coaches would lock him in a cage for days, feeding him only coffee and bread. Finally, when he was cruelly abused for not winning medals at the 2013 World Championships in Brazil, he decided to seek protection." },
+  { id: 'y111_ext_181', sectionId: 'sec09_hybrid', qNum: 47, word: 'coach', syllables: 'coach', pos: 'n./v.', cefr: 'Lv. 3', zh: '教練；指導', collocations: ["his coaches would lock him in a cage (他的教練會把他關在籠子裡)"], context: "However, each time he lost a competition, his coaches would lock him in a cage for days, feeding him only coffee and bread. Finally, when he was cruelly abused for not winning medals at the 2013 World Championships in Brazil, he decided to seek protection." },
+  { id: 'y111_ext_182', sectionId: 'sec09_hybrid', qNum: 47, word: 'lock', syllables: 'lock', pos: 'v./n.', cefr: 'Lv. 3', zh: '鎖上、關進；鎖', collocations: ["lock him in a cage (把他關在籠子裡)"], context: "However, each time he lost a competition, his coaches would lock him in a cage for days, feeding him only coffee and bread. Finally, when he was cruelly abused for not winning medals at the 2013 World Championships in Brazil, he decided to seek protection." },
+  { id: 'y111_ext_183', sectionId: 'sec09_hybrid', qNum: 47, word: 'abuse', syllables: 'a-buse', pos: 'v./n.', cefr: 'Lv. 5', zh: '虐待、濫用', collocations: ["was cruelly abused (遭到殘酷虐待)"], context: "However, each time he lost a competition, his coaches would lock him in a cage for days, feeding him only coffee and bread. Finally, when he was cruelly abused for not winning medals at the 2013 World Championships in Brazil, he decided to seek protection." },
+  { id: 'y111_ext_184', sectionId: 'sec09_hybrid', qNum: 47, word: 'medal', syllables: 'med-al', pos: 'n.', cefr: 'Lv. 3', zh: '獎牌、勳章', collocations: ["winning medals (贏得獎牌)"], context: "However, each time he lost a competition, his coaches would lock him in a cage for days, feeding him only coffee and bread. Finally, when he was cruelly abused for not winning medals at the 2013 World Championships in Brazil, he decided to seek protection." },
+  { id: 'y111_ext_185', sectionId: 'sec09_hybrid', qNum: 47, word: 'championship', syllables: 'cham-pi-on-ship', pos: 'n.', cefr: 'Lv. 4', zh: '錦標賽、冠軍賽', collocations: ["World Championships (世界錦標賽)"], context: "However, each time he lost a competition, his coaches would lock him in a cage for days, feeding him only coffee and bread. Finally, when he was cruelly abused for not winning medals at the 2013 World Championships in Brazil, he decided to seek protection." },
+  { id: 'y111_ext_186', sectionId: 'sec09_hybrid', qNum: 47, word: 'protection', syllables: 'pro-tec-tion', pos: 'n.', cefr: 'Lv. 3', zh: '保護、防護、庇護', collocations: ["for protection of their head (為了保護頭部)", "seek protection (尋求庇護)"], context: "However, each time he lost a competition, his coaches would lock him in a cage for days, feeding him only coffee and bread. Finally, when he was cruelly abused for not winning medals at the 2013 World Championships in Brazil, he decided to seek protection." },
+  { id: 'y111_ext_187', sectionId: 'sec09_hybrid', qNum: 47, word: 'grant', syllables: 'grant', pos: 'v./n.', cefr: 'Lv. 5', zh: '授予、給予；補助金', collocations: ["was granted asylum (獲得給予政治庇護)"], context: "Popole was granted asylum in 2014 by Brazilian government and later continued judo training at a youth facility. He made his Olympic debut at Rio 2016. He also represented the Refugee Olympic Team in 2021 Tokyo Games." },
+  { id: 'y111_ext_188', sectionId: 'sec09_hybrid', qNum: 47, word: 'facility', syllables: 'fa-cil-i-ty', pos: 'n.', cefr: 'Lv. 4', zh: '設施、場所、機構', collocations: ["at a youth facility (在青年訓練設施／中心)"], context: "Popole was granted asylum in 2014 by Brazilian government and later continued judo training at a youth facility. He made his Olympic debut at Rio 2016. He also represented the Refugee Olympic Team in 2021 Tokyo Games." },
+  { id: 'y111_ext_189', sectionId: 'sec09_hybrid', qNum: 47, word: 'represent', syllables: 'rep-re-sent', pos: 'v.', cefr: 'Lv. 3', zh: '代表、象徵', collocations: ["represented the Refugee Olympic Team (代表難民奧運代表隊)"], context: "Popole was granted asylum in 2014 by Brazilian government and later continued judo training at a youth facility. He made his Olympic debut at Rio 2016. He also represented the Refugee Olympic Team in 2021 Tokyo Games." },
 
-  { id: 'y111_v10_1', sectionId: 'sec01_vocab', qNum: 10, word: 'blush', syllables: 'blush', pos: 'v./n.', cefr: 'B2', zh: '臉紅、泛紅', collocations: ['blush with embarrassment (羞紅了臉)', 'blush like a young bride (像年輕新娘般泛紅)'], context: "With pink cherry blossoms blooming, the valley blushes like a young bride." },
-  { id: 'y111_v10_2', sectionId: 'sec01_vocab', qNum: 10, word: 'bounce', syllables: 'bounce', pos: 'v.', cefr: 'B1', zh: '彈跳、反彈', collocations: ['bounce back (迅速恢復、反彈)'], context: "The rubber ball bounced off the wall and rolled under the desk." },
-  { id: 'y111_v10_3', sectionId: 'sec01_vocab', qNum: 10, word: 'polish', syllables: 'pol-ish', pos: 'v./n.', cefr: 'B2', zh: '擦亮、潤飾（文章）', collocations: ['polish one’s writing skills (潤飾寫作技巧)'], context: "Make sure to polish your English essay before handing it in." },
-  { id: 'y111_v10_4', sectionId: 'sec01_vocab', qNum: 10, word: 'transfer', syllables: 'trans-fer', pos: 'v./n.', cefr: 'B2', zh: '轉移、轉學、轉乘', collocations: ['transfer data from A to B (將資料從A傳輸到B)'], context: "You can transfer the photos from your camera to your laptop." },
+  // -------------------- ⑩中譯英 (共 7 字，大考中心 Lv. 3 ～ Lv. 6) --------------------
+  { id: 'y111_vt1_01', sectionId: 'sec10_trans', qNum: 1, word: 'temporary', syllables: 'tem-po-rar-y', pos: 'adj.', cefr: 'Lv. 3', zh: '短暫的、暫時的、臨時的', collocations: ['a temporary life experience (短暫的人生體驗)', 'temporary shelter (臨時庇護所)'], context: "Keeping a pet is not a temporary life experience, but a lifelong commitment to the animal." },
+  { id: 'y111_vt1_02', sectionId: 'sec10_trans', qNum: 1, word: 'lifelong', syllables: 'life-long', pos: 'adj.', cefr: 'Lv. 6', zh: '終生的、畢生的', collocations: ['a lifelong commitment to + N (對…的終生承諾)', 'lifelong learning (終身學習)'], context: "Adopting a dog is a lifelong commitment that requires patience and love." },
+  { id: 'y111_vt1_03', sectionId: 'sec10_trans', qNum: 1, word: 'commitment', syllables: 'com-mit-ment', pos: 'n.', cefr: 'Lv. 5', zh: '承諾、奉獻、責任', collocations: ['a lifelong commitment to + N/V-ing (對…的終生承諾)'], context: "Keeping a pet is a lifelong commitment to the animal." },
+  { id: 'y111_vt1_04', sectionId: 'sec10_trans', qNum: 2, word: 'neglect', syllables: 'ne-glect', pos: 'v./n.', cefr: 'Lv. 4', zh: '忽略、疏忽、疏於照顧', collocations: ['neglect the responsibility to + V (忽略…的責任)', 'neglect one’s duties (玩忽職守)'], context: "While enjoying the joy that pets bring us, we should not neglect the responsibility to take good care of them." },
+  { id: 'y111_vt1_05', sectionId: 'sec10_trans', qNum: 2, word: 'overlook', syllables: 'o-ver-look', pos: 'v.', cefr: 'Lv. 4', zh: '忽略、漏看；俯瞰', collocations: ['overlook our responsibility (忽略我們的責任)'], context: "We should never overlook our responsibility to care for our pets properly." },
+  { id: 'y111_vt1_06', sectionId: 'sec10_trans', qNum: 2, word: 'fulfill', syllables: 'ful-fill', pos: 'v.', cefr: 'Lv. 4', zh: '履行、善盡、實現', collocations: ['fulfill the responsibility of + V-ing / to + V (善盡…的責任)', 'fulfill one’s dream (實現夢想)'], context: "We must fulfill our responsibility to take good care of our pets." },
+  { id: 'y111_vt1_07', sectionId: 'sec10_trans', qNum: 2, word: 'responsibility', syllables: 're-spon-si-bil-i-ty', pos: 'n.', cefr: 'Lv. 3', zh: '責任、職責', collocations: ['take / fulfill the responsibility of + V-ing (負起／善盡…的責任)'], context: "Pet owners have the responsibility to provide food, shelter, and medical care." },
 
-  // -------------------- (2) 綜合測驗一：Hay-on-Wye 書鎮 (第 11~15 題) --------------------
-  { id: 'y111_vc1_01', sectionId: 'sec02_cloze1', qNum: 11, word: 'antiquarian', syllables: 'an-ti-quar-i-an', pos: 'adj./n.', cefr: 'C1', zh: '古書的、古董的；古書商', collocations: ['antiquarian bookshops (古董二手書店)'], context: "A book town is a rural town in which second-hand and antiquarian bookshops are concentrated." },
-  { id: 'y111_vc1_02', sectionId: 'sec02_cloze1', qNum: 11, word: 'concentrate', syllables: 'con-cen-trate', pos: 'v.', cefr: 'B1', zh: '集中、聚集；專注於', collocations: ['be concentrated in + 地點 (集中在某地)', 'concentrate on + N/V-ing (專心於…)'], context: "Most of the city's tech companies are concentrated in this science park." },
-  { id: 'y111_vc1_03', sectionId: 'sec02_cloze1', qNum: 11, word: 'initiate', syllables: 'i-ni-ti-ate', pos: 'v.', cefr: 'B2', zh: '發起、創始、啟動', collocations: ['initiate a concept / project (發起一個概念／計畫)'], context: "The concept of book towns was initiated by Richard Booth in 1961." },
-  { id: 'y111_vc1_04', sectionId: 'sec02_cloze1', qNum: 11, word: 'acknowledge', syllables: 'ac-knowl-edge', pos: 'v.', cefr: 'B2', zh: '承認、認可；致謝', collocations: ['acknowledge the importance of (認可…的重要性)'], context: "The author acknowledged the support of her family in the preface." },
-  { id: 'y111_vc1_05', sectionId: 'sec02_cloze1', qNum: 11, word: 'manipulate', syllables: 'ma-nip-u-late', pos: 'v.', cefr: 'C1', zh: '操縱、控制；熟練操作', collocations: ['manipulate public opinion (操縱輿論)'], context: "The media should report facts fairly rather than manipulate readers." },
-  { id: 'y111_vc1_06', sectionId: 'sec02_cloze1', qNum: 11, word: 'sustainable', syllables: 'sus-tain-a-ble', pos: 'adj.', cefr: 'B2', zh: '永續的、可持續發展的', collocations: ['sustainable rural development (永續鄉村發展)', 'sustainable energy (永續能源)'], context: "The small town soon became a model of sustainable rural development." },
-  { id: 'y111_vc1_07', sectionId: 'sec02_cloze1', qNum: 12, word: 'spring up', syllables: 'spring up', pos: 'phr. v.', cefr: 'B2', zh: '突然出現、如雨後春筍般湧現', collocations: ['spring up all over the world (在世界各地湧現)'], context: "Since the 1970s, book towns like Hay-on-Wye have been springing up all over the world." },
-  { id: 'y111_vc1_08', sectionId: 'sec02_cloze1', qNum: 13, word: 'steer', syllables: 'steer', pos: 'v.', cefr: 'B2', zh: '引導、掌舵、管理', collocations: ['organizations steered by volunteers (由志工帶領營運的組織)'], context: "Others have non-profit organizations steered by dedicated local volunteers." },
-  { id: 'y111_vc1_09', sectionId: 'sec02_cloze1', qNum: 14, word: 'release', syllables: 're-lease', pos: 'n./v.', cefr: 'B2', zh: '新發行作品（新書／專輯）；釋放', collocations: ['discuss their latest releases (討論他們最新出版的作品)', 'press release (新聞稿)'], context: "Clunes holds a monthly book talk that hosts authors to discuss their latest releases." },
-  { id: 'y111_vc1_10', sectionId: 'sec02_cloze1', qNum: 14, word: 'agenda', syllables: 'a-gen-da', pos: 'n.', cefr: 'B2', zh: '議程、待辦事項', collocations: ['on the agenda (在議程上、計畫中)'], context: "Environmental protection is high on the government's agenda this year." },
-  { id: 'y111_vc1_11', sectionId: 'sec02_cloze1', qNum: 15, word: 'conform', syllables: 'con-form', pos: 'v.', cefr: 'C1', zh: '遵從、順應、符合', collocations: ['conform to rules / standards (遵守規範／符合標準)'], context: "All buildings in the historic district must conform to strict design rules." },
-  { id: 'y111_vc1_12', sectionId: 'sec02_cloze1', qNum: 15, word: 'preserve', syllables: 'pre-serve', pos: 'v.', cefr: 'B2', zh: '保存、保護、維護', collocations: ['preserve the physical book (保存實體書)', 'preserve cultural heritage (保存文化遺產)'], context: "These towns highlight the importance of preserving the physical book." },
-  { id: 'y111_vc1_13', sectionId: 'sec02_cloze1', qNum: 15, word: 'complement', syllables: 'com-ple-ment', pos: 'n./v.', cefr: 'C1', zh: '補充物、相輔相成之物（注意勿與 compliment 讚美混淆）', collocations: ['as a complement to + N (作為…的互補／補充)'], context: "Physical books serve as a wonderful complement to digital technology." },
+  // -------------------- ⑪英文作文 (共 38 字，大考中心 Lv. 3 ～ Lv. 6) --------------------
+  { id: 'y111_ve1_01', sectionId: 'sec11_essay', qNum: 1, word: 'recreational', syllables: 'rec-re-a-tion-al', pos: 'adj.', cefr: 'Lv. 6', zh: '消遣的、娛樂的、休閒的', collocations: ['recreational facilities / space (休閒設施／休閒空間)'], context: "Modern parks should offer diverse recreational facilities for people of all ages." },
+  { id: 'y111_ve1_02', sectionId: 'sec11_essay', qNum: 1, word: 'accessible', syllables: 'ac-ces-si-ble', pos: 'adj.', cefr: 'Lv. 5', zh: '可到達的、易接近的、無障礙的', collocations: ['easily accessible to + 對象 (對…而言易於前往／無障礙)', 'wheelchair-accessible (輪椅可通行的)'], context: "An ideal park should be easily accessible to the elderly, children, and wheelchair users." },
+  { id: 'y111_ve1_04', sectionId: 'sec11_essay', qNum: 1, word: 'shade', syllables: 'shade', pos: 'n./v.', cefr: 'Lv. 4', zh: '樹蔭、陰涼處；遮蔭', collocations: ['under the shade of trees (在樹蔭下)', 'provide shade from the sun (提供遮陽樹蔭)'], context: "Wide-crowned trees provide essential shade during hot summer afternoons." },
+  { id: 'y111_ve1_08', sectionId: 'sec11_essay', qNum: 1, word: 'sustainable', syllables: 'sus-tain-a-ble', pos: 'adj.', cefr: 'Lv. 5', zh: '永續的、環保可持續的', collocations: ['eco-friendly and sustainable design (環保且永續的設計)'], context: "Permeable pavements and rainwater harvesting support sustainable park management." },
+  { id: 'y111_ext_190', sectionId: 'sec11_essay', qNum: 1, word: 'locate', syllables: 'lo-cate', pos: 'v.', cefr: 'Lv. 3', zh: '位於、坐落於；找出位置', collocations: ["is located in a sunny open space (位於陽光充足的開闊空間)"], context: "First, Park A is located in a sunny open space under a bright sky. It features fun playground equipment, slides, climbing bars, and soft ground mats." },
+  { id: 'y111_ext_191', sectionId: 'sec11_essay', qNum: 1, word: 'equipment', syllables: 'e-quip-ment', pos: 'n.', cefr: 'Lv. 4', zh: '設備、器材（不可數）', collocations: ["fun playground equipment (好玩的遊樂器材)"], context: "First, Park A is located in a sunny open space under a bright sky. It features fun playground equipment, slides, climbing bars, and soft ground mats." },
+  { id: 'y111_ext_192', sectionId: 'sec11_essay', qNum: 1, word: 'characterize', syllables: 'char-ac-ter-ize', pos: 'v.', cefr: 'Lv. 5', zh: '以…為特色、刻畫', collocations: ["is characterized by many tall trees (以許多高大樹木為特色)"], context: "On the other hand, Park B is characterized by many tall trees, green plants, and a big grass area. In this quiet place, people can take a walk, fly a kite, or walk the dog in the fresh air. In short, both parks are great places to visit for different kinds of fun." },
+  { id: 'y111_ext_193', sectionId: 'sec11_essay', qNum: 1, word: 'meanwhile', syllables: 'mean-while', pos: 'adv.', cefr: 'Lv. 3', zh: '同時、在此期間', collocations: ["Meanwhile, parents and older people can rest... (同時，父母與長輩可以休息…)"], context: "For example, kids can play frisbee, run around, or play on the slide in the sunny area. Meanwhile, parents and older people can sit on benches, rest under the tall trees, and enjoy the cool air. In addition, families can have a nice picnic on the soft grass together on weekends. All in all, a park with both exciting games and green nature is truly the best place for families to spend happy time together." },
+  { id: 'y111_ext_194', sectionId: 'sec11_essay', qNum: 1, word: 'unique', syllables: 'u-nique', pos: 'adj.', cefr: 'Lv. 3', zh: '獨特的、獨一無二的', collocations: ["unique features / charms (獨特風貌／魅力)"], context: "Stepping into different parks is like entering different worlds with unique charms." },
+  { id: 'y111_ext_195', sectionId: 'sec11_essay', qNum: 1, word: 'charm', syllables: 'charm', pos: 'n./v.', cefr: 'Lv. 3', zh: '魅力、吸引力', collocations: ["with unique charms (擁有獨特魅力)"], context: "Stepping into different parks is like entering different worlds with unique charms." },
+  { id: 'y111_ext_196', sectionId: 'sec11_essay', qNum: 1, word: 'colorful', syllables: 'col-or-ful', pos: 'adj.', cefr: 'Lv. 3', zh: '色彩繽紛的、豐富多彩的', collocations: ["colorful glass beads / playground structures (彩色玻璃珠／色彩豐富的遊樂設施)"], context: "To begin with, Park A is located in a bright, wide area with very few trees. It features colorful playground structures, twin slides, and metal climbing frames over dark safety mats. Because of these facilities, it is a wonderful place for children to have fun on the playground and build physical skills safely." },
+  { id: 'y111_ext_197', sectionId: 'sec11_essay', qNum: 1, word: 'structure', syllables: 'struc-ture', pos: 'n./v.', cefr: 'Lv. 3', zh: '結構、構造、建築物', collocations: ["structure and cell types (結構與細胞類型)", "playground structures (遊樂設施)"], context: "To begin with, Park A is located in a bright, wide area with very few trees. It features colorful playground structures, twin slides, and metal climbing frames over dark safety mats. Because of these facilities, it is a wonderful place for children to have fun on the playground and build physical skills safely." },
+  { id: 'y111_ext_198', sectionId: 'sec11_essay', qNum: 1, word: 'twin', syllables: 'twin', pos: 'adj./n.', cefr: 'Lv. 3', zh: '雙的、成對的；雙胞胎', collocations: ["twin slides (雙滑梯)"], context: "To begin with, Park A is located in a bright, wide area with very few trees. It features colorful playground structures, twin slides, and metal climbing frames over dark safety mats. Because of these facilities, it is a wonderful place for children to have fun on the playground and build physical skills safely." },
+  { id: 'y111_ext_199', sectionId: 'sec11_essay', qNum: 1, word: 'frame', syllables: 'frame', pos: 'n./v.', cefr: 'Lv. 4', zh: '框架、攀爬架', collocations: ["metal climbing frames (金屬攀爬架)"], context: "To begin with, Park A is located in a bright, wide area with very few trees. It features colorful playground structures, twin slides, and metal climbing frames over dark safety mats. Because of these facilities, it is a wonderful place for children to have fun on the playground and build physical skills safely." },
+  { id: 'y111_ext_200', sectionId: 'sec11_essay', qNum: 1, word: 'facility', syllables: 'fa-cil-i-ty', pos: 'n.', cefr: 'Lv. 4', zh: '設施、場所、機構', collocations: ["at a youth facility (在青年訓練設施／中心)"], context: "To begin with, Park A is located in a bright, wide area with very few trees. It features colorful playground structures, twin slides, and metal climbing frames over dark safety mats. Because of these facilities, it is a wonderful place for children to have fun on the playground and build physical skills safely." },
+  { id: 'y111_ext_201', sectionId: 'sec11_essay', qNum: 1, word: 'physical', syllables: 'phys-i-cal', pos: 'adj.', cefr: 'Lv. 4', zh: '實體的、物質的；身體的', collocations: ["the physical book (實體書)", "physical health / skills (身體健康／體能技巧)"], context: "To begin with, Park A is located in a bright, wide area with very few trees. It features colorful playground structures, twin slides, and metal climbing frames over dark safety mats. Because of these facilities, it is a wonderful place for children to have fun on the playground and build physical skills safely." },
+  { id: 'y111_ext_202', sectionId: 'sec11_essay', qNum: 1, word: 'contrast', syllables: 'con-trast', pos: 'n./v.', cefr: 'Lv. 4', zh: '對比、對照', collocations: ["In contrast, Park B... (相對地，公園 B…)"], context: "In contrast, Park B is characterized by lush trees, neat leafy bushes, and winding paths across an open lawn. The park boasts rich greenery and fresh air, which makes it ideal for local residents to walk the dog, fly a kite, or play frisbee peacefully. Clearly, Park A and Park B offer very different experiences for visitors." },
+  { id: 'y111_ext_203', sectionId: 'sec11_essay', qNum: 1, word: 'lush', syllables: 'lush', pos: 'adj.', cefr: 'Lv. 6', zh: '茂密的、蔥鬱的', collocations: ["lush trees (茂密的樹木)"], context: "In contrast, Park B is characterized by lush trees, neat leafy bushes, and winding paths across an open lawn. The park boasts rich greenery and fresh air, which makes it ideal for local residents to walk the dog, fly a kite, or play frisbee peacefully. Clearly, Park A and Park B offer very different experiences for visitors." },
+  { id: 'y111_ext_204', sectionId: 'sec11_essay', qNum: 1, word: 'neat', syllables: 'neat', pos: 'adj.', cefr: 'Lv. 3', zh: '整齊的、俐落的', collocations: ["neat leafy bushes (整齊的枝葉灌木)"], context: "In contrast, Park B is characterized by lush trees, neat leafy bushes, and winding paths across an open lawn. The park boasts rich greenery and fresh air, which makes it ideal for local residents to walk the dog, fly a kite, or play frisbee peacefully. Clearly, Park A and Park B offer very different experiences for visitors." },
+  { id: 'y111_ext_205', sectionId: 'sec11_essay', qNum: 1, word: 'bush', syllables: 'bush', pos: 'n.', cefr: 'Lv. 3', zh: '灌木、矮樹叢', collocations: ["neat leafy bushes (整齊的枝葉灌木)"], context: "In contrast, Park B is characterized by lush trees, neat leafy bushes, and winding paths across an open lawn. The park boasts rich greenery and fresh air, which makes it ideal for local residents to walk the dog, fly a kite, or play frisbee peacefully. Clearly, Park A and Park B offer very different experiences for visitors." },
+  { id: 'y111_ext_206', sectionId: 'sec11_essay', qNum: 1, word: 'lawn', syllables: 'lawn', pos: 'n.', cefr: 'Lv. 3', zh: '草坪、草地', collocations: ["across an open lawn (橫跨開闊草坪)"], context: "In contrast, Park B is characterized by lush trees, neat leafy bushes, and winding paths across an open lawn. The park boasts rich greenery and fresh air, which makes it ideal for local residents to walk the dog, fly a kite, or play frisbee peacefully. Clearly, Park A and Park B offer very different experiences for visitors." },
+  { id: 'y111_ext_207', sectionId: 'sec11_essay', qNum: 1, word: 'boast', syllables: 'boast', pos: 'v./n.', cefr: 'Lv. 4', zh: '擁有（自豪的特色）；誇耀', collocations: ["boasts rich greenery and fresh air (擁有豐富的綠意與新鮮空氣)"], context: "In contrast, Park B is characterized by lush trees, neat leafy bushes, and winding paths across an open lawn. The park boasts rich greenery and fresh air, which makes it ideal for local residents to walk the dog, fly a kite, or play frisbee peacefully. Clearly, Park A and Park B offer very different experiences for visitors." },
+  { id: 'y111_ext_208', sectionId: 'sec11_essay', qNum: 1, word: 'resident', syllables: 'res-i-dent', pos: 'n./adj.', cefr: 'Lv. 5', zh: '居民、住戶', collocations: ["for local residents to walk the dog (讓當地居民遛狗)"], context: "In contrast, Park B is characterized by lush trees, neat leafy bushes, and winding paths across an open lawn. The park boasts rich greenery and fresh air, which makes it ideal for local residents to walk the dog, fly a kite, or play frisbee peacefully. Clearly, Park A and Park B offer very different experiences for visitors." },
+  { id: 'y111_ext_209', sectionId: 'sec11_essay', qNum: 1, word: 'perspective', syllables: 'per-spec-tive', pos: 'n.', cefr: 'Lv. 5', zh: '觀點、角度、視野', collocations: ["From my perspective (從我的觀點來看)"], context: "From my perspective, an ideal park should combine lively play areas with spacious, shaded green space. The main reason is that a well-balanced park supports both physical health and emotional well-being for the whole community." },
+  { id: 'y111_ext_210', sectionId: 'sec11_essay', qNum: 1, word: 'lively', syllables: 'live-ly', pos: 'adj.', cefr: 'Lv. 3', zh: '充滿活力的、生氣勃勃的', collocations: ["lively play areas (充滿活力的遊樂區)"], context: "From my perspective, an ideal park should combine lively play areas with spacious, shaded green space. The main reason is that a well-balanced park supports both physical health and emotional well-being for the whole community." },
+  { id: 'y111_ext_211', sectionId: 'sec11_essay', qNum: 1, word: 'spacious', syllables: 'spa-cious', pos: 'adj.', cefr: 'Lv. 5', zh: '寬敞的、開闊的', collocations: ["spacious, shaded green space (寬敞遮蔭的綠地)"], context: "From my perspective, an ideal park should combine lively play areas with spacious, shaded green space. The main reason is that a well-balanced park supports both physical health and emotional well-being for the whole community." },
+  { id: 'y111_ext_212', sectionId: 'sec11_essay', qNum: 1, word: 'emotional', syllables: 'e-mo-tion-al', pos: 'adj.', cefr: 'Lv. 3', zh: '情緒的、情感的、心理的', collocations: ["emotional well-being (心理／情緒福祉)"], context: "From my perspective, an ideal park should combine lively play areas with spacious, shaded green space. The main reason is that a well-balanced park supports both physical health and emotional well-being for the whole community." },
+  { id: 'y111_ext_213', sectionId: 'sec11_essay', qNum: 1, word: 'community', syllables: 'com-mu-ni-ty', pos: 'n.', cefr: 'Lv. 4', zh: '社區、社群、社會', collocations: ["for the whole community (為整個社區)"], context: "From my perspective, an ideal park should combine lively play areas with spacious, shaded green space. The main reason is that a well-balanced park supports both physical health and emotional well-being for the whole community." },
+  { id: 'y111_ext_214', sectionId: 'sec11_essay', qNum: 1, word: 'zone', syllables: 'zone', pos: 'n./v.', cefr: 'Lv. 3', zh: '區域、地帶', collocations: ["escaping from the war zone (逃離戰區)", "an active zone (活力活動區)"], context: "Specifically, when families visit together, children can play on the slide, climb frames, or play frisbee in an active zone, while grandparents and parents relax on benches in the cool shade of tall trees. Moreover, wide and safe paths allow people to walk the dog, jog, or chat with neighbors comfortably. Furthermore, an open grassy field would be great for weekend picnics. Ultimately, such a thoughtful park would become a favorite gathering spot where everyone feels welcome and refreshed." },
+  { id: 'y111_ext_215', sectionId: 'sec11_essay', qNum: 1, word: 'relax', syllables: 're-lax', pos: 'v.', cefr: 'Lv. 3', zh: '放鬆、休息', collocations: ["relax on benches in the cool shade (在涼爽樹蔭下的長椅放鬆)"], context: "Specifically, when families visit together, children can play on the slide, climb frames, or play frisbee in an active zone, while grandparents and parents relax on benches in the cool shade of tall trees. Moreover, wide and safe paths allow people to walk the dog, jog, or chat with neighbors comfortably. Furthermore, an open grassy field would be great for weekend picnics. Ultimately, such a thoughtful park would become a favorite gathering spot where everyone feels welcome and refreshed." },
+  { id: 'y111_ext_216', sectionId: 'sec11_essay', qNum: 1, word: 'moreover', syllables: 'more-o-ver', pos: 'adv.', cefr: 'Lv. 4', zh: '此外、而且', collocations: ["Moreover, 84 percent of human genes... (此外，84% 的人類基因…)"], context: "Specifically, when families visit together, children can play on the slide, climb frames, or play frisbee in an active zone, while grandparents and parents relax on benches in the cool shade of tall trees. Moreover, wide and safe paths allow people to walk the dog, jog, or chat with neighbors comfortably. Furthermore, an open grassy field would be great for weekend picnics. Ultimately, such a thoughtful park would become a favorite gathering spot where everyone feels welcome and refreshed." },
+  { id: 'y111_ext_217', sectionId: 'sec11_essay', qNum: 1, word: 'chat', syllables: 'chat', pos: 'v./n.', cefr: 'Lv. 3', zh: '聊天、閒談', collocations: ["chat with neighbors comfortably (自在地與鄰居聊天)"], context: "Specifically, when families visit together, children can play on the slide, climb frames, or play frisbee in an active zone, while grandparents and parents relax on benches in the cool shade of tall trees. Moreover, wide and safe paths allow people to walk the dog, jog, or chat with neighbors comfortably. Furthermore, an open grassy field would be great for weekend picnics. Ultimately, such a thoughtful park would become a favorite gathering spot where everyone feels welcome and refreshed." },
+  { id: 'y111_ext_218', sectionId: 'sec11_essay', qNum: 1, word: 'furthermore', syllables: 'fur-ther-more', pos: 'adv.', cefr: 'Lv. 4', zh: '再者、此外', collocations: ["Furthermore, an open grassy field... (再者，開闊的草地…)"], context: "Specifically, when families visit together, children can play on the slide, climb frames, or play frisbee in an active zone, while grandparents and parents relax on benches in the cool shade of tall trees. Moreover, wide and safe paths allow people to walk the dog, jog, or chat with neighbors comfortably. Furthermore, an open grassy field would be great for weekend picnics. Ultimately, such a thoughtful park would become a favorite gathering spot where everyone feels welcome and refreshed." },
+  { id: 'y111_ext_219', sectionId: 'sec11_essay', qNum: 1, word: 'grassy', syllables: 'grass-y', pos: 'adj.', cefr: 'Lv. 3', zh: '長滿草的、草地的', collocations: ["an open grassy field (開闊的草地)"], context: "Specifically, when families visit together, children can play on the slide, climb frames, or play frisbee in an active zone, while grandparents and parents relax on benches in the cool shade of tall trees. Moreover, wide and safe paths allow people to walk the dog, jog, or chat with neighbors comfortably. Furthermore, an open grassy field would be great for weekend picnics. Ultimately, such a thoughtful park would become a favorite gathering spot where everyone feels welcome and refreshed." },
+  { id: 'y111_ext_220', sectionId: 'sec11_essay', qNum: 1, word: 'ultimate', syllables: 'ul-ti-mate', pos: 'adj.', cefr: 'Lv. 5', zh: '最終的、極致的', collocations: ["Ultimately, such a thoughtful park... (最終，這樣用心規劃的公園…)"], context: "Specifically, when families visit together, children can play on the slide, climb frames, or play frisbee in an active zone, while grandparents and parents relax on benches in the cool shade of tall trees. Moreover, wide and safe paths allow people to walk the dog, jog, or chat with neighbors comfortably. Furthermore, an open grassy field would be great for weekend picnics. Ultimately, such a thoughtful park would become a favorite gathering spot where everyone feels welcome and refreshed." },
+  { id: 'y111_ext_221', sectionId: 'sec11_essay', qNum: 1, word: 'thoughtful', syllables: 'thought-ful', pos: 'adj.', cefr: 'Lv. 4', zh: '體貼的、用心周到的', collocations: ["such a thoughtful park (這樣用心規劃的公園)"], context: "Specifically, when families visit together, children can play on the slide, climb frames, or play frisbee in an active zone, while grandparents and parents relax on benches in the cool shade of tall trees. Moreover, wide and safe paths allow people to walk the dog, jog, or chat with neighbors comfortably. Furthermore, an open grassy field would be great for weekend picnics. Ultimately, such a thoughtful park would become a favorite gathering spot where everyone feels welcome and refreshed." },
+  { id: 'y111_ext_222', sectionId: 'sec11_essay', qNum: 1, word: 'gathering', syllables: 'gath-er-ing', pos: 'n.', cefr: 'Lv. 5', zh: '聚會、聚集', collocations: ["a favorite gathering spot (最愛的聚會場所)"], context: "Specifically, when families visit together, children can play on the slide, climb frames, or play frisbee in an active zone, while grandparents and parents relax on benches in the cool shade of tall trees. Moreover, wide and safe paths allow people to walk the dog, jog, or chat with neighbors comfortably. Furthermore, an open grassy field would be great for weekend picnics. Ultimately, such a thoughtful park would become a favorite gathering spot where everyone feels welcome and refreshed." },
+  { id: 'y111_ext_223', sectionId: 'sec11_essay', qNum: 1, word: 'refresh', syllables: 're-fresh', pos: 'v.', cefr: 'Lv. 6', zh: '使精神振作、使神清氣爽', collocations: ["feels welcome and refreshed (感到受歡迎且神清氣爽)"], context: "Specifically, when families visit together, children can play on the slide, climb frames, or play frisbee in an active zone, while grandparents and parents relax on benches in the cool shade of tall trees. Moreover, wide and safe paths allow people to walk the dog, jog, or chat with neighbors comfortably. Furthermore, an open grassy field would be great for weekend picnics. Ultimately, such a thoughtful park would become a favorite gathering spot where everyone feels welcome and refreshed." }
 
-  // -------------------- (3) 綜合測驗二：飛機圓角窗戶 (第 16~20 題) --------------------
-  { id: 'y111_vc2_01', sectionId: 'sec03_cloze2', qNum: 16, word: 'aesthetics', syllables: 'aes-thet-ics', pos: 'n.', cefr: 'C1', zh: '美學、審美觀', collocations: ['for reasons other than aesthetics (出於美學以外的原因)', 'modern aesthetics (現代美學)'], context: "Round windows are pleasant to the eye, but they were designed for reasons other than aesthetics." },
-  { id: 'y111_vc2_02', sectionId: 'sec03_cloze2', qNum: 16, word: 'contrary to', syllables: 'con-trar-y to', pos: 'phr.', cefr: 'B2', zh: '與…相反、違反', collocations: ['contrary to popular belief (與大眾看法相反)'], context: "Contrary to what many people think, plane windows are round for safety reasons." },
-  { id: 'y111_vc2_03', sectionId: 'sec03_cloze2', qNum: 17, word: 'aviation', syllables: 'a-vi-a-tion', pos: 'n.', cefr: 'C1', zh: '航空、飛行', collocations: ['commercial aviation (民航／商業航空)', 'aviation safety (飛航安全)'], context: "In the early days of aviation, plane windows used to be square in shape." },
-  { id: 'y111_vc2_04', sectionId: 'sec03_cloze2', qNum: 17, word: 'midair', syllables: 'mid-air', pos: 'n./adv.', cefr: 'B2', zh: '半空中', collocations: ['break apart in midair (在半空中解體)', 'collide in midair (在空中相撞)'], context: "Three planes mysteriously broke apart in midair due to structural stress." },
-  { id: 'y111_vc2_05', sectionId: 'sec03_cloze2', qNum: 18, word: 'concentrate', syllables: 'con-cen-trate', pos: 'v.', cefr: 'B1', zh: '集中、聚集', collocations: ['where stress concentrates (應力集中的地方)'], context: "Scientists found that sharp corners are weak spots where stress concentrates." },
-  { id: 'y111_vc2_06', sectionId: 'sec03_cloze2', qNum: 18, word: 'altitude', syllables: 'al-ti-tude', pos: 'n.', cefr: 'B2', zh: '高度、海拔', collocations: ['at high altitudes (在高海拔／高空處)', 'fly at higher altitudes (飛得更高)'], context: "The problem intensifies when airplanes fly at higher altitudes." },
-  { id: 'y111_vc2_07', sectionId: 'sec03_cloze2', qNum: 18, word: 'intensify', syllables: 'in-ten-si-fy', pos: 'v.', cefr: 'C1', zh: '加劇、增強、強化', collocations: ['intensify the problem / pressure (加劇問題／壓力)'], context: "When the storm hit, the wind and rain quickly intensified." },
-  { id: 'y111_vc2_08', sectionId: 'sec03_cloze2', qNum: 19, word: 'pressurization', syllables: 'pres-sur-i-za-tion', pos: 'n.', cefr: 'C1', zh: '加壓、增壓', collocations: ['repeated pressurization (反覆增壓)', 'cabin pressurization (機艙加壓)'], context: "When subjected to repeated pressurization, square corners may crack." },
-  { id: 'y111_vc2_09', sectionId: 'sec03_cloze2', qNum: 19, word: 'spell disaster', syllables: 'spell dis-as-ter', pos: 'phr.', cefr: 'B2', zh: '招致災難、預示禍端', collocations: ['spell disaster for + 對象 (對…而言意味著災難)'], context: "Ignoring safety warnings can spell disaster for the entire team." },
-  { id: 'y111_vc2_10', sectionId: 'sec03_cloze2', qNum: 20, word: 'distribute', syllables: 'dis-trib-ute', pos: 'v.', cefr: 'B2', zh: '分配、分佈', collocations: ['distribute stress evenly (均勻分散應力)', 'distribute resources (分配資源)'], context: "Curved windows distribute stress around more evenly than sharp corners." },
-  { id: 'y111_vc2_11', sectionId: 'sec03_cloze2', qNum: 20, word: 'deformation', syllables: 'de-for-ma-tion', pos: 'n.', cefr: 'C1', zh: '變形、扭曲', collocations: ['resist deformation (抗變形／不易變形)'], context: "Circular shapes are stronger and can resist deformation under pressure." },
-  { id: 'y111_vc2_12', sectionId: 'sec03_cloze2', qNum: 20, word: 'tolerate', syllables: 'tol-er-ate', pos: 'v.', cefr: 'B2', zh: '承受、忍受、容忍', collocations: ['tolerate extreme pressure / differences (承受極端壓力／差異)'], context: "Materials used in aircraft must tolerate extreme pressure changes." },
-  { id: 'y111_vc2_13', sectionId: 'sec03_cloze2', qNum: 20, word: 'disintegrate', syllables: 'dis-in-te-grate', pos: 'v.', cefr: 'C1', zh: '解體、碎裂、瓦解', collocations: ['disintegrate mid-flight (在飛行途中解體)'], context: "Round windows help keep planes from disintegrating mid-flight." },
-  { id: 'y111_vc2_14', sectionId: 'sec03_cloze2', qNum: 20, word: 'integrity', syllables: 'in-teg-ri-ty', pos: 'n.', cefr: 'C1', zh: '完整性、健全性；正直', collocations: ['structural integrity (結構完整性)'] , context: "Round designs are also used on spacecraft for their greater structural integrity." },
-
-  // -------------------- (4) 文意選填：特技替身演員 (第 21~30 題) --------------------
-  { id: 'y111_vb1_01', sectionId: 'sec04_banked', qNum: 21, word: 'stunt', syllables: 'stunt', pos: 'n.', cefr: 'B2', zh: '特技、驚險動作', collocations: ['stunt person / stuntman (特技替身演員)', 'perform dangerous stunts (表演危險特技)'], context: "A stunt person is paid to perform dangerous acts in the movie industry." },
-  { id: 'y111_vb1_02', sectionId: 'sec04_banked', qNum: 21, word: 'daring', syllables: 'dar-ing', pos: 'adj.', cefr: 'B2', zh: '大膽的、勇敢無畏的', collocations: ['daring actions / rescue (大膽的行動／救援)'], context: "The stunt performer is paid to do daring actions too risky for regular actors." },
-  { id: 'y111_vb1_03', sectionId: 'sec04_banked', qNum: 21, word: 'deem', syllables: 'deem', pos: 'v.', cefr: 'C1', zh: '認為、視為（常用被動 be deemed + adj.）', collocations: ['be deemed too risky (被認為太過冒險)', 'deem it necessary to + V (認為有必要做…)'], context: "Those scenes were deemed too risky for the lead actor to perform." },
-  { id: 'y111_vb1_04', sectionId: 'sec04_banked', qNum: 21, word: 'risky', syllables: 'risk-y', pos: 'adj.', cefr: 'B1', zh: '冒險的、有風險的', collocations: ['too risky to perform (太危險而不適合親自演出)'], context: "Jumping from tall buildings is far too risky without proper safety gear." },
-  { id: 'y111_vb1_05', sectionId: 'sec04_banked', qNum: 22, word: 'emerge', syllables: 'e-merge', pos: 'v.', cefr: 'B2', zh: '出現、浮現、興起', collocations: ['emerge out of necessity (出於必要而誕生)', 'emerge from the shadows (從暗處現身)'], context: "Stunt work emerged out of necessity over time as films became more action-packed." },
-  { id: 'y111_vb1_06', sectionId: 'sec04_banked', qNum: 22, word: 'necessity', syllables: 'ne-ces-si-ty', pos: 'n.', cefr: 'B2', zh: '必要性、必需品', collocations: ['out of necessity (出於必要、迫於無奈)', 'basic necessities (基本生活必需品)'], context: "Many great inventions were created out of necessity." },
-  { id: 'y111_vb1_07', sectionId: 'sec04_banked', qNum: 23, word: 'acrobatic', syllables: 'ac-ro-bat-ic', pos: 'adj.', cefr: 'C1', zh: '特技的、雜技般的', collocations: ['acrobatic acts / skills (特技動作／雜技身手)'], context: "In the early days of film, actors themselves shot acrobatic acts and dangerous scenes." },
-  { id: 'y111_vb1_08', sectionId: 'sec04_banked', qNum: 23, word: 'desperate', syllables: 'des-per-ate', pos: 'adj.', cefr: 'B2', zh: '不顧一切的、走投無路的；極度渴望的', collocations: ['desperate enough to do sth (走投無路而甘願做某事)', 'be desperate for + N (極度渴望…)'], context: "Producers would hire anyone crazy or desperate enough to take the dangerous job." },
-  { id: 'y111_vb1_09', sectionId: 'sec04_banked', qNum: 24, word: 'try out', syllables: 'try out', pos: 'phr. v.', cefr: 'B1', zh: '試驗、試用、嘗試', collocations: ['try out new techniques (試驗新技巧)'], context: "Untrained performers often tried out dangerous moves for the first time during shooting." },
-  { id: 'y111_vb1_10', sectionId: 'sec04_banked', qNum: 25, word: 'severe', syllables: 'se-vere', pos: 'adj.', cefr: 'B2', zh: '嚴重的、劇烈的；嚴厲的', collocations: ['suffer light or severe injuries (受到輕傷或重傷)', 'severe weather (惡劣天氣)'], context: "Almost all early stunt performers suffered light or severe injuries." },
-  { id: 'y111_vb1_11', sectionId: 'sec04_banked', qNum: 26, word: 'call for', syllables: 'call for', pos: 'phr. v.', cefr: 'B2', zh: '需要、要求；公開呼籲', collocations: ['call for dedicated stunt people (需要專職特技人員)', 'call for immediate action (呼籲立即採取行動)'], context: "Serial action movies called for the use of dedicated stunt people." },
-  { id: 'y111_vb1_12', sectionId: 'sec04_banked', qNum: 26, word: 'dedicated', syllables: 'ded-i-cat-ed', pos: 'adj.', cefr: 'B2', zh: '專職的、專用的；全心投入的', collocations: ['dedicated stunt people (專職特技演員)', 'be dedicated to + N/V-ing (致力於…)'], context: "Action films required dedicated professionals trained specifically for dangerous scenes." },
-  { id: 'y111_vb1_13', sectionId: 'sec04_banked', qNum: 27, word: 'masterful', syllables: 'mas-ter-ful', pos: 'adj.', cefr: 'C1', zh: '精湛的、熟練的', collocations: ['masterful skills on horseback (精湛的騎術)'], context: "Many cowboys with masterful skills on horseback found a new career in Hollywood." },
-  { id: 'y111_vb1_14', sectionId: 'sec04_banked', qNum: 28, word: 'witness', syllables: 'wit-ness', pos: 'v./n.', cefr: 'B2', zh: '見證、目擊；目擊者', collocations: ['witness the development of (見證…的發展)'], context: "The 1960s and '70s witnessed the development of most modern stunt technology." },
-  { id: 'y111_vb1_15', sectionId: 'sec04_banked', qNum: 28, word: 'evolve', syllables: 'e-volve', pos: 'v.', cefr: 'B2', zh: '演變、進化、逐步發展', collocations: ['evolve into + N (演變成…)', 'continue to evolve (持續演進)'], context: "Stunt technology has continued to evolve into the present day." },
-  { id: 'y111_vb1_16', sectionId: 'sec04_banked', qNum: 29, word: 'lifelike', syllables: 'life-like', pos: 'adj.', cefr: 'C1', zh: '逼真的、栩栩如生的', collocations: ['lifelike scenes / images (逼真的場景／影像)'], context: "Modern CGI makes it possible to create very lifelike action scenes." },
-  { id: 'y111_vb1_17', sectionId: 'sec04_banked', qNum: 30, word: 'realism', syllables: 're-al-ism', pos: 'n.', cefr: 'C1', zh: '真實感、寫實主義', collocations: ['demand for realism (對真實感的需求)'], context: "Audiences still appreciate the realism of an actual stunt over computer graphics." },
-  { id: 'y111_vb1_18', sectionId: 'sec04_banked', qNum: 30, word: 'sensation', syllables: 'sen-sa-tion', pos: 'n.', cefr: 'B2', zh: '感覺、刺激感；轟動', collocations: ['thrilling sensation (令人腎上腺素飆升的刺激感)', 'cause a sensation (引起轟動)'], context: "Nothing beats the thrilling sensation of watching a real stunt performed live." },
-
-  // -------------------- (5) 篇章結構：日本盂蘭盆節 Obon (第 31~34 題) --------------------
-  { id: 'y111_vd1_01', sectionId: 'sec05_discourse', qNum: 31, word: 'spirit', syllables: 'spir-it', pos: 'n.', cefr: 'B1', zh: '靈魂、精神、神靈', collocations: ['honor the spirits of the dead (緬懷亡靈)', 'team spirit (團隊精神)'], context: "Obon is a Japanese holiday that honors the spirits of the dead." },
-  { id: 'y111_vd1_02', sectionId: 'sec05_discourse', qNum: 31, word: 'originate', syllables: 'o-rig-i-nate', pos: 'v.', cefr: 'B2', zh: '起源於、發源於', collocations: ['originate from + N (起源於…)', 'originate in + 地點/時間 (發源於…)'], context: "Originating from the Chinese Ghost Festival, Obon has become a time of family reunion." },
-  { id: 'y111_vd1_03', sectionId: 'sec05_discourse', qNum: 31, word: 'reunion', syllables: 're-un-ion', pos: 'n.', cefr: 'B2', zh: '團聚、重逢', collocations: ['family reunion (家庭團聚)', 'class reunion (同學會)'], context: "During Obon, many people travel back to their hometowns for a family reunion." },
-  { id: 'y111_vd1_04', sectionId: 'sec05_discourse', qNum: 32, word: 'bonfire', syllables: 'bon-fire', pos: 'n.', cefr: 'B2', zh: '營火、篝火', collocations: ['make a small bonfire (生起一小堆篝火)'], context: "People make a small bonfire in front of their house to guide spirits home." },
-  { id: 'y111_vd1_05', sectionId: 'sec05_discourse', qNum: 32, word: 'cemetery', syllables: 'cem-e-ter-y', pos: 'n.', cefr: 'B2', zh: '墓地、公墓', collocations: ['visit the cemetery (掃墓、前往墓園)'], context: "Some people also visit the cemetery to clean up the family graves." },
-  { id: 'y111_vd1_06', sectionId: 'sec05_discourse', qNum: 32, word: 'ancestor', syllables: 'an-ces-tor', pos: 'n.', cefr: 'B1', zh: '祖先、先人', collocations: ['pray for their ancestors (為祖先祈福)'], context: "Families gather to clean the graves and pray for their ancestors." },
-  { id: 'y111_vd1_07', sectionId: 'sec05_discourse', qNum: 32, word: 'altar', syllables: 'al-tar', pos: 'n.', cefr: 'C1', zh: '祭壇、神桌', collocations: ['house altars and temples (家中神桌與寺廟)'], context: "Food offerings are presented at house altars and temples during the festival." },
-  { id: 'y111_vd1_08', sectionId: 'sec05_discourse', qNum: 32, word: 'offering', syllables: 'of-fer-ing', pos: 'n.', cefr: 'B2', zh: '祭品、供品；提供物', collocations: ['food offerings (食物供品)', 'make an offering (獻上供品)'], context: "Paper lanterns and offerings are sent floating down rivers." },
-  { id: 'y111_vd1_09', sectionId: 'sec05_discourse', qNum: 33, word: 'lantern', syllables: 'lan-tern', pos: 'n.', cefr: 'B1', zh: '燈籠、提燈', collocations: ['paper lanterns (紙燈籠)', 'sky lantern (天燈)'], context: "Paper lanterns are sent floating down rivers to accompany the ancestors' spirits." },
-  { id: 'y111_vd1_10', sectionId: 'sec05_discourse', qNum: 33, word: 'rhythm', syllables: 'rhyth-m', pos: 'n.', cefr: 'B2', zh: '節奏、韻律', collocations: ['based on the rhythms of taiko drums (以太鼓的節奏為基礎)'], context: "The style of the dances is normally based on the rhythms of taiko drums." },
-  { id: 'y111_vd1_11', sectionId: 'sec05_discourse', qNum: 33, word: 'banner', syllables: 'ban-ner', pos: 'n.', cefr: 'B2', zh: '橫幅、旗幟、布條', collocations: ['lanterns and banners strung all around (四周掛滿燈籠與旗幟)'], context: "Performers usually play on a tall stage with lanterns and banners strung all around." },
-  { id: 'y111_vd1_12', sectionId: 'sec05_discourse', qNum: 33, word: 'participant', syllables: 'par-tic-i-pant', pos: 'n.', cefr: 'B2', zh: '參與者、參加人員', collocations: ['participants dressed in kimonos (身穿和服的參與者)'], context: "Participants are encouraged to dance to the music around the stage." },
-  { id: 'y111_vd1_13', sectionId: 'sec05_discourse', qNum: 34, word: 'deceased', syllables: 'de-ceased', pos: 'adj./n.', cefr: 'C1', zh: '已故的；亡者（the deceased）', collocations: ['dedicated to the deceased (獻給亡者的)'], context: "Originally dedicated to the deceased, the dances have now become a summer symbol." },
-
-  // -------------------- (6) 閱讀測驗一：東非馬賽人 Maasai 文化與服飾 (第 35~38 題) --------------------
-  { id: 'y111_vr1_01', sectionId: 'sec06_reading1', qNum: 35, word: 'savannah', syllables: 'sa-van-nah', pos: 'n.', cefr: 'C1', zh: '熱帶稀樹草原', collocations: ['stand proud in the savannah (傲立於稀樹草原上)'], context: "Standing proud in the savannah with their red blankets and painted shields, the Maasai people are well-known." },
-  { id: 'y111_vr1_02', sectionId: 'sec06_reading1', qNum: 35, word: 'shield', syllables: 'shield', pos: 'n./v.', cefr: 'B2', zh: '盾牌；保護、遮蔽', collocations: ['spear and shield (長矛與盾牌)', 'painted shields (彩繪盾牌)'], context: "A Maasai warrior is rarely seen without his spear and shield." },
-  { id: 'y111_vr1_03', sectionId: 'sec06_reading1', qNum: 35, word: 'remark', syllables: 're-mark', pos: 'v./n.', cefr: 'B2', zh: '評論、說道；言論', collocations: ['as remarked by + 人名 (正如…所評論的)'], context: "Their unique style, as remarked by Karen Blixen, has grown from the inside." },
-  { id: 'y111_vr1_04', sectionId: 'sec06_reading1', qNum: 36, word: 'semi-nomadic', syllables: 'sem-i-no-mad-ic', pos: 'adj.', cefr: 'C1', zh: '半游牧的', collocations: ['a semi-nomadic group / tribe (半游牧族群／部落)'], context: "The Maasai are a semi-nomadic group in Kenya and northern Tanzania." },
-  { id: 'y111_vr1_05', sectionId: 'sec06_reading1', qNum: 36, word: 'herd', syllables: 'herd', pos: 'n./v.', cefr: 'B2', zh: '獸群、牧群；放牧', collocations: ['the meat, blood, and milk of their herds (牲畜群的肉、血與奶)'], context: "They wander in bands and live almost entirely on the meat, blood, and milk of their herds." },
-  { id: 'y111_vr1_06', sectionId: 'sec06_reading1', qNum: 36, word: 'slavery', syllables: 'slav-er-y', pos: 'n.', cefr: 'B2', zh: '奴隸制度、奴役', collocations: ['stand strong against slavery (堅定抵禦奴隸制度)'], context: "Over the years, the fearless tribesmen have stood strong against slavery." },
-  { id: 'y111_vr1_07', sectionId: 'sec06_reading1', qNum: 36, word: 'urge', syllables: 'urge', pos: 'v./n.', cefr: 'B2', zh: '敦促、力勸；強烈衝動', collocations: ['resist the urging of (抗拒…的敦促／勸說)', 'urge sb to + V (敦促某人做…)'], context: "They resisted the urging of the Kenyan and Tanzanian governments to adopt a modern lifestyle." },
-  { id: 'y111_vr1_08', sectionId: 'sec06_reading1', qNum: 36, word: 'retain', syllables: 're-tain', pos: 'v.', cefr: 'B2', zh: '保留、保持、留存', collocations: ['retain most of their traditions (保留了大部分傳統)'], context: "In fact, they are one of the few tribes that have retained most of their traditions." },
-  { id: 'y111_vr1_09', sectionId: 'sec06_reading1', qNum: 36, word: 'single-handedly', syllables: 'sin-gle-hand-ed-ly', pos: 'adv.', cefr: 'C1', zh: '單槍匹馬地、獨自一人地', collocations: ['single-handedly kill a lion (獨力獵殺一頭獅子)'], context: "The only way for a Maasai boy to achieve warrior status was to single-handedly kill a lion with his spear." },
-  { id: 'y111_vr1_10', sectionId: 'sec06_reading1', qNum: 35, word: 'spear', syllables: 'spear', pos: 'n.', cefr: 'B2', zh: '長矛、標槍', collocations: ['kill a lion with his spear (用長矛獵殺獅子)'], context: "A Maasai warrior is rarely seen without his spear and shield." },
-  { id: 'y111_vr1_11', sectionId: 'sec06_reading1', qNum: 37, word: 'recognizable', syllables: 'rec-og-niz-a-ble', pos: 'adj.', cefr: 'B2', zh: '容易辨認的、可識別的', collocations: ['the most recognizable piece of clothing (最具辨識度的服飾)'], context: "The most recognizable piece of clothing is the shúkà, a sheet of fabric worn wrapped around the body." },
-  { id: 'y111_vr1_12', sectionId: 'sec06_reading1', qNum: 37, word: 'fabric', syllables: 'fab-ric', pos: 'n.', cefr: 'B2', zh: '布料、織物', collocations: ['a sheet of fabric (一塊布料)'], context: "The shúkà is a colorful sheet of fabric worn wrapped around the body." },
-  { id: 'y111_vr1_13', sectionId: 'sec06_reading1', qNum: 37, word: 'striped', syllables: 'striped', pos: 'adj.', cefr: 'B1', zh: '有條紋的', collocations: ['checked, striped, or patterned cloth (格紋、條紋或圖案布料)'], context: "Women generally opt for checked, striped, or patterned pieces of cloth." },
-  { id: 'y111_vr1_14', sectionId: 'sec06_reading1', qNum: 37, word: 'ritual', syllables: 'rit-u-al', pos: 'n./adj.', cefr: 'B2', zh: '儀式、典禮；例行公事', collocations: ['a ritual signifying their coming of age (象徵成年的儀式)'], context: "Young men wear black for several months after a ritual signifying their coming of age." },
-  { id: 'y111_vr1_15', sectionId: 'sec06_reading1', qNum: 37, word: 'signify', syllables: 'sig-ni-fy', pos: 'v.', cefr: 'C1', zh: '象徵、表示、意味著', collocations: ['signify one’s coming of age (象徵某人成年)'], context: "This traditional ritual signifies a young man's coming of age in the tribe." },
-  { id: 'y111_vr1_16', sectionId: 'sec06_reading1', qNum: 38, word: 'finery', syllables: 'fin-er-y', pos: 'n.', cefr: 'C1', zh: '華麗服飾、盛裝', collocations: ['weapons and finery (武器與華美服飾)'], context: "Their weapons and finery are as much a part of their being as are a stag's antlers." },
-  { id: 'y111_vr1_17', sectionId: 'sec06_reading1', qNum: 38, word: 'antler', syllables: 'ant-ler', pos: 'n.', cefr: 'C1', zh: '鹿角（尤指雄鹿分叉的角）', collocations: ["a stag's antlers (雄鹿的鹿角)"], context: "Weapons are as essential to a warrior as antlers are to a male deer." },
-  { id: 'y111_vr1_18', sectionId: 'sec06_reading1', qNum: 37, word: 'beadwork', syllables: 'bead-work', pos: 'n.', cefr: 'C1', zh: '珠飾工藝品、串珠細工', collocations: ['detailed beadwork and color patterns (精細的珠飾與色彩圖案)'], context: "Beadwork is an important part of Maasai culture and is famous for its complexity." },
-  { id: 'y111_vr1_19', sectionId: 'sec06_reading1', qNum: 37, word: 'complexity', syllables: 'com-plex-i-ty', pos: 'n.', cefr: 'B2', zh: '複雜性、精巧繁複', collocations: ['famous for its complexity (以其精巧繁複聞名)'], context: "Beaded jewelry is made by women and is famous for its complexity." },
-  { id: 'y111_vr1_20', sectionId: 'sec06_reading1', qNum: 37, word: 'ivory', syllables: 'i-vo-ry', pos: 'n.', cefr: 'B2', zh: '象牙；象牙色', collocations: ['clay, shells, and ivory (黏土、貝殼與象牙)'], context: "Natural materials such as clay, shells, and ivory were used before the 19th century." },
-  { id: 'y111_vr1_21', sectionId: 'sec06_reading1', qNum: 37, word: 'unity', syllables: 'u-ni-ty', pos: 'n.', cefr: 'B2', zh: '團結、統一', collocations: ['the symbol of unity and bravery (團結與勇敢的象徵)'], context: "Red, the most favored color among the Maasai, is the symbol of unity and bravery." },
-
-  // -------------------- (7) 閱讀測驗二：工地安全帽 Hard Hat 的演進 (第 39~42 題) --------------------
-  { id: 'y111_vr2_01', sectionId: 'sec07_reading2', qNum: 39, word: 'helmet', syllables: 'hel-met', pos: 'n.', cefr: 'B1', zh: '頭盔、安全帽', collocations: ['wear a helmet at worksites (在工地戴安全帽)', 'metal helmet (金屬頭盔)'], context: "A hard hat is a helmet used mostly at worksites to protect the head from falling objects." },
-  { id: 'y111_vr2_02', sectionId: 'sec07_reading2', qNum: 42, word: 'headgear', syllables: 'head-gear', pos: 'n.', cefr: 'C1', zh: '頭飾、頭部護具（帽子／頭盔總稱）', collocations: ['protective headgear (頭部防護具)'], context: "Since its introduction in the early 20th century, the headgear has saved countless lives." },
-  { id: 'y111_vr2_03', sectionId: 'sec07_reading2', qNum: 39, word: 'countless', syllables: 'count-less', pos: 'adj.', cefr: 'B2', zh: '無數的、數不盡的', collocations: ['save countless lives (拯救無數性命)'], context: "The safety invention has saved countless lives on construction sites." },
-  { id: 'y111_vr2_04', sectionId: 'sec07_reading2', qNum: 40, word: 'smear', syllables: 'smear', pos: 'v./n.', cefr: 'C1', zh: '塗抹、抹上；汙跡', collocations: ['smear A with B (在 A 上塗抹 B)'], context: "Before the war, workers used to smear their hats with coal tar for protection." },
-  { id: 'y111_vr2_05', sectionId: 'sec07_reading2', qNum: 41, word: 'affordable', syllables: 'af-ford-a-ble', pos: 'adj.', cefr: 'B2', zh: '負擔得起的、價格實惠的', collocations: ['affordable for every worker (每位工人都負擔得起)'], context: "Bullard decided to produce a head protection device that was affordable for every worker." },
-  { id: 'y111_vr2_06', sectionId: 'sec07_reading2', qNum: 40, word: 'canvas', syllables: 'can-vas', pos: 'n.', cefr: 'B2', zh: '帆布；畫布', collocations: ['steamed canvas and leather (蒸氣處理過的帆布與皮革)'], context: "The Hard Boiled Hat was born, using steamed canvas and leather covered with black paint." },
-  { id: 'y111_vr2_07', sectionId: 'sec07_reading2', qNum: 39, word: 'suspension', syllables: 'sus-pen-sion', pos: 'n.', cefr: 'C1', zh: '懸吊系統、減震內襯；暫停', collocations: ['suspension system (懸吊減震系統)'], context: "The helmet featured an internal suspension system to reduce impact." },
-  { id: 'y111_vr2_08', sectionId: 'sec07_reading2', qNum: 39, word: 'mandatory', syllables: 'man-da-to-ry', pos: 'adj.', cefr: 'B2', zh: '強制的、法定的、必須的', collocations: ['make sth mandatory at + 地點 (規定在某處必須使用…)'], context: "The headgear was later made mandatory at construction sites in major projects." },
-  { id: 'y111_vr2_09', sectionId: 'sec07_reading2', qNum: 40, word: 'considerably', syllables: 'con-sid-er-a-bly', pos: 'adv.', cefr: 'B2', zh: '相當大地、顯著地', collocations: ['advance considerably (大幅進步)'], context: "Over the past century, hard hats have advanced considerably in design and materials." },
-  { id: 'y111_vr2_10', sectionId: 'sec07_reading2', qNum: 40, word: 'fiberglass', syllables: 'fi-ber-glass', pos: 'n.', cefr: 'C1', zh: '玻璃纖維', collocations: ['evolve from canvas to fiberglass (從帆布演進到玻璃纖維)'], context: "Materials evolved from canvas and leather to aluminum, fiberglass, and thermoplastic." },
-  { id: 'y111_vr2_11', sectionId: 'sec07_reading2', qNum: 42, word: 'accessory', syllables: 'ac-ces-so-ry', pos: 'n.', cefr: 'B2', zh: '配件、附件', collocations: ['accessories added to hard hats (加裝在安全帽上的配件)'], context: "New models have been introduced and accessories added to meet workers' needs." },
-  { id: 'y111_vr2_12', sectionId: 'sec07_reading2', qNum: 40, word: 'ventilated', syllables: 'ven-ti-lat-ed', pos: 'adj.', cefr: 'C1', zh: '通風良好的、透氣的', collocations: ['a ventilated hard hat (透氣通風安全帽)'], context: "A ventilated hard hat was developed to keep wearers cooler in hot weather." },
-  { id: 'y111_vr2_13', sectionId: 'sec07_reading2', qNum: 40, word: 'hazard', syllables: 'haz-ard', pos: 'n.', cefr: 'B2', zh: '危險、危害、隱患', collocations: ['hazards lurking above (潛伏在頭頂上方的危險)'], context: "See-through face shields were attached to better see the hazards lurking above." },
-  { id: 'y111_vr2_14', sectionId: 'sec07_reading2', qNum: 40, word: 'lurk', syllables: 'lurk', pos: 'v.', cefr: 'C1', zh: '潛伏、埋伏、隱藏', collocations: ['lurk above / in the dark (潛伏在上方／暗處)'], context: "Workers need to watch out for falling hazards lurking above." },
-  { id: 'y111_vr2_15', sectionId: 'sec07_reading2', qNum: 41, word: 'contractor', syllables: 'con-trac-tor', pos: 'n.', cefr: 'B2', zh: '承包商、包商', collocations: ['general laborers and contractors (一般勞工與承包商)'], context: "Yellow hard hats are used for general laborers and contractors on site." },
-  { id: 'y111_vr2_16', sectionId: 'sec07_reading2', qNum: 41, word: 'supervisor', syllables: 'su-per-vi-sor', pos: 'n.', cefr: 'B2', zh: '主管、監督者、工地主任', collocations: ['supervisors and managers (主管與經理)'], context: "White hard hats are typically worn by supervisors and managers." },
-  { id: 'y111_vr2_17', sectionId: 'sec07_reading2', qNum: 41, word: 'inspector', syllables: 'in-spec-tor', pos: 'n.', cefr: 'B2', zh: '檢查員、稽查員', collocations: ['safety inspectors (安全檢查員)'], context: "Green is used for safety inspectors and newly hired workers." },
-
-  // -------------------- (8) 閱讀測驗三：斑馬魚 Zebrafish 的視網膜再生奧秘 (第 43~46 題) --------------------
-  { id: 'y111_vr3_01', sectionId: 'sec08_reading3', qNum: 43, word: 'characteristic', syllables: 'char-ac-ter-is-tic', pos: 'adj./n.', cefr: 'B2', zh: '特有的、典型的；特徵', collocations: ['characteristic stripes (特有的條紋)'], context: "Zebrafish, named for their characteristic stripes, have been a popular test subject." },
-  { id: 'y111_vr3_02', sectionId: 'sec08_reading3', qNum: 43, word: 'captivity', syllables: 'cap-tiv-i-ty', pos: 'n.', cefr: 'C1', zh: '圈養、囚禁', collocations: ['breed easily in captivity (在人工飼養／圈養環境下容易繁殖)'], context: "Only a few centimeters in length, the fish breed easily in captivity." },
-  { id: 'y111_vr3_03', sectionId: 'sec08_reading3', qNum: 43, word: 'transparent', syllables: 'trans-par-ent', pos: 'adj.', cefr: 'B2', zh: '透明的；顯而易見的', collocations: ['transparent body (透明的身體)'], context: "Their transparent body makes it easy to study their internal organs." },
-  { id: 'y111_vr3_04', sectionId: 'sec08_reading3', qNum: 43, word: 'possess', syllables: 'pos-sess', pos: 'v.', cefr: 'B2', zh: '擁有、具備', collocations: ['possess amazing self-healing power (擁有驚人的自癒能力)'], context: "Above all, zebrafish possess some amazing self-healing power." },
-  { id: 'y111_vr3_05', sectionId: 'sec08_reading3', qNum: 43, word: 'regain', syllables: 're-gain', pos: 'v.', cefr: 'B2', zh: '重新獲得、恢復', collocations: ['regain the ability to see / regain sight (重獲視力)'], context: "When blinded, zebrafish can quickly regain the ability to see." },
-  { id: 'y111_vr3_06', sectionId: 'sec08_reading3', qNum: 46, word: 'counterpart', syllables: 'coun-ter-part', pos: 'n.', cefr: 'C1', zh: '對應物、相對應的人或事物', collocations: ['find a counterpart in + N (在…之中找到對應的基因／對象)'], context: "84 percent of human genes associated with disease find a counterpart in zebrafish." },
-  { id: 'y111_vr3_07', sectionId: 'sec08_reading3', qNum: 43, word: 'regenerate', syllables: 're-gen-er-ate', pos: 'v.', cefr: 'C1', zh: '再生、使重新生長', collocations: ['regenerate organs / retina (使器官／視網膜再生)'], context: "Scientists hope that one day humans can regenerate such organs as eyes and hearts." },
-  { id: 'y111_vr3_08', sectionId: 'sec08_reading3', qNum: 44, word: 'retina', syllables: 'ret-i-na', pos: 'n.', cefr: 'C1', zh: '視網膜', collocations: ['retina regeneration (視網膜再生)', 'retinal damage (視網膜損傷)'], context: "Researchers are particularly interested in zebrafish retina regeneration." },
-  { id: 'y111_vr3_09', sectionId: 'sec08_reading3', qNum: 46, word: 'restore', syllables: 're-store', pos: 'v.', cefr: 'B2', zh: '恢復、修復、歸還', collocations: ['vision is restored (視力獲得恢復)'], context: "It only takes about three to four weeks before vision is restored." },
-  { id: 'y111_vr3_10', sectionId: 'sec08_reading3', qNum: 45, word: 'replicate', syllables: 'rep-li-cate', pos: 'v.', cefr: 'C1', zh: '複製、重現、再現', collocations: ['replicate the process in humans (在人體中重現此過程)'], context: "If the process can be replicated in humans, it may give rise to new treatments." },
-  { id: 'y111_vr3_11', sectionId: 'sec08_reading3', qNum: 44, word: 'neurotransmitter', syllables: 'neu-ro-trans-mit-ter', pos: 'n.', cefr: 'C1', zh: '神經傳導物質', collocations: ['neurotransmitter in the brain (大腦中的神經傳導物質)'], context: "The team looked at the neurotransmitter GABA, a chemical messenger in the brain." },
-  { id: 'y111_vr3_12', sectionId: 'sec08_reading3', qNum: 44, word: 'neuron', syllables: 'neu-ron', pos: 'n.', cefr: 'C1', zh: '神經元、神經細胞', collocations: ['reduce the activity of neurons (降低神經元活性)'], context: "GABA is a chemical messenger in the brain that reduces the activity of neurons." },
-  { id: 'y111_vr3_13', sectionId: 'sec08_reading3', qNum: 44, word: 'trigger', syllables: 'trig-ger', pos: 'v./n.', cefr: 'B2', zh: '觸發、引發；扳機', collocations: ['trigger retina regeneration (觸發視網膜再生)'], context: "Lowering GABA levels in zebrafish can trigger retina regeneration." },
-  { id: 'y111_vr3_14', sectionId: 'sec08_reading3', qNum: 44, word: 'concentration', syllables: 'con-cen-tra-tion', pos: 'n.', cefr: 'B2', zh: '濃度；專注、集中', collocations: ['a high level of GABA concentration (高濃度的 GABA)'], context: "A high level of GABA concentration will suppress the regeneration process." },
-  { id: 'y111_vr3_15', sectionId: 'sec08_reading3', qNum: 44, word: 'suppress', syllables: 'sup-press', pos: 'v.', cefr: 'C1', zh: '抑制、壓制、遏止', collocations: ['suppress the regeneration process (抑制再生過程)'], context: "High GABA concentration will suppress the regeneration process in the eye." },
-  { id: 'y111_vr3_16', sectionId: 'sec08_reading3', qNum: 46, word: 'trial', syllables: 'tri-al', pos: 'n.', cefr: 'B2', zh: '試驗、臨床實驗；審判', collocations: ['human trials (人體試驗)', 'on the agenda (在議程／計畫中)'], context: "If the mouse experiment works, human trials will be next on the agenda." },
-
-  // -------------------- (9) 混合題：難民奧運代表隊 (第 47~49 題) --------------------
-  { id: 'y111_vh1_01', sectionId: 'sec09_hybrid', qNum: 47, word: 'refugee', syllables: 'ref-u-gee', pos: 'n.', cefr: 'B2', zh: '難民、流亡者', collocations: ['refugee athletes (難民運動員)', 'the Refugee Olympic Team (難民奧運代表隊)'], context: "To support refugees and people facing crises around the world, the International Olympic Committee created the Refugee Olympic Team." },
-  { id: 'y111_vh1_02', sectionId: 'sec09_hybrid', qNum: 47, word: 'crisis', syllables: 'cri-sis', pos: 'n.', cefr: 'B1', zh: '危機、危急關頭（複數 crises）', collocations: ['people facing crises (面臨危機的人們)', 'economic / refugee crisis (經濟／難民危機)'], context: "The committee supports refugees and people facing crises around the world." },
-  { id: 'y111_vh1_03', sectionId: 'sec09_hybrid', qNum: 47, word: 'war-torn', syllables: 'war-torn', pos: 'adj.', cefr: 'C1', zh: '飽受戰火蹂躪的', collocations: ['a war-torn country (戰亂蹂躪的國家)'], context: "Yusra Mardini is a swimmer who grew up in the war-torn country of Syria." },
-  { id: 'y111_vh1_04', sectionId: 'sec09_hybrid', qNum: 47, word: 'flee', syllables: 'flee', pos: 'v.', cefr: 'B2', zh: '逃離、逃避', collocations: ['flee one’s home country (逃離祖國)'], context: "Her house was destroyed in the civil war, so she decided to flee her home country." },
-  { id: 'y111_vh1_05', sectionId: 'sec09_hybrid', qNum: 47, word: 'superior', syllables: 'su-pe-ri-or', pos: 'adj.', cefr: 'B2', zh: '優越的、卓越的、高超的', collocations: ['superior swimming skills (高超的泳技)', 'be superior to + N (優於…)'], context: "Her incredible story and superior swimming skills won her the opportunity to participate in the Olympic Games." },
-  { id: 'y111_vh1_06', sectionId: 'sec09_hybrid', qNum: 49, word: 'displaced', syllables: 'dis-placed', pos: 'adj.', cefr: 'B2', zh: '流離失所的', collocations: ['displaced children (流離失所的兒童)'], context: "He was rescued and taken to a center for displaced children in the capital, Kinshasa." },
-  { id: 'y111_vh1_07', sectionId: 'sec09_hybrid', qNum: 47, word: 'serenity', syllables: 'se-ren-i-ty', pos: 'n.', cefr: 'C1', zh: '寧靜、平靜、沉著', collocations: ['serenity, discipline, commitment (平靜、紀律、投入)'], context: "Judo helped me by giving me serenity, discipline, and commitment." },
-  { id: 'y111_vh1_08', sectionId: 'sec09_hybrid', qNum: 47, word: 'discipline', syllables: 'dis-ci-pline', pos: 'n.', cefr: 'B2', zh: '紀律、自律；學科', collocations: ['self-discipline / discipline (自律／紀律)'], context: "Judo gave him serenity, discipline, and commitment in body and mind." },
-  { id: 'y111_vh1_09', sectionId: 'sec09_hybrid', qNum: 47, word: 'commitment', syllables: 'com-mit-ment', pos: 'n.', cefr: 'B2', zh: '投入、奉獻、承諾', collocations: ['commitment to training (對訓練的投入與承諾)'], context: "He gained strength, serenity, discipline, and commitment through judo." },
-  { id: 'y111_vh1_10', sectionId: 'sec09_hybrid', qNum: 47, word: 'cruelly', syllables: 'cru-el-ly', pos: 'adv.', cefr: 'B2', zh: '殘酷地、殘忍地', collocations: ['be cruelly abused (遭到殘酷虐待)'], context: "He was cruelly abused for not winning medals at the 2013 World Championships." },
-  { id: 'y111_vh1_11', sectionId: 'sec09_hybrid', qNum: 48, word: 'asylum', syllables: 'a-sy-lum', pos: 'n.', cefr: 'C1', zh: '政治庇護、庇護', collocations: ['be granted asylum by + 國家/政府 (獲得…給予的庇護)'], context: "Popole was granted asylum in 2014 by the Brazilian government." },
-  { id: 'y111_vh1_12', sectionId: 'sec09_hybrid', qNum: 49, word: 'debut', syllables: 'de-but', pos: 'n.', cefr: 'B2', zh: '初次登場、首秀', collocations: ['make one’s Olympic debut (完成奧運首秀／初次登上奧運)'], context: "He made his Olympic debut at Rio 2016." },
-
-  // -------------------- (10) 中譯英：飼養寵物的終生承諾與責任 (第 1~2 題) --------------------
-  { id: 'y111_vt1_01', sectionId: 'sec10_trans', qNum: 1, word: 'temporary', syllables: 'tem-po-rar-y', pos: 'adj.', cefr: 'B1', zh: '短暫的、暫時的、臨時的', collocations: ['a temporary life experience (短暫的人生體驗)', 'temporary shelter (臨時庇護所)'], context: "Keeping a pet is not a temporary life experience, but a lifelong commitment to the animal." },
-  { id: 'y111_vt1_02', sectionId: 'sec10_trans', qNum: 1, word: 'lifelong', syllables: 'life-long', pos: 'adj.', cefr: 'B2', zh: '終生的、畢生的', collocations: ['a lifelong commitment to + N (對…的終生承諾)', 'lifelong learning (終身學習)'], context: "Adopting a dog is a lifelong commitment that requires patience and love." },
-  { id: 'y111_vt1_03', sectionId: 'sec10_trans', qNum: 1, word: 'commitment', syllables: 'com-mit-ment', pos: 'n.', cefr: 'B2', zh: '承諾、奉獻、責任', collocations: ['a lifelong commitment to + N/V-ing (對…的終生承諾)'], context: "Keeping a pet is a lifelong commitment to the animal." },
-  { id: 'y111_vt1_04', sectionId: 'sec10_trans', qNum: 2, word: 'neglect', syllables: 'ne-glect', pos: 'v./n.', cefr: 'B2', zh: '忽略、疏忽、疏於照顧', collocations: ['neglect the responsibility to + V (忽略…的責任)', 'neglect one’s duties (玩忽職守)'], context: "While enjoying the joy that pets bring us, we should not neglect the responsibility to take good care of them." },
-  { id: 'y111_vt1_05', sectionId: 'sec10_trans', qNum: 2, word: 'overlook', syllables: 'o-ver-look', pos: 'v.', cefr: 'B2', zh: '忽略、漏看；俯瞰', collocations: ['overlook our responsibility (忽略我們的責任)'], context: "We should never overlook our responsibility to care for our pets properly." },
-  { id: 'y111_vt1_06', sectionId: 'sec10_trans', qNum: 2, word: 'fulfill', syllables: 'ful-fill', pos: 'v.', cefr: 'B2', zh: '履行、善盡、實現', collocations: ['fulfill the responsibility of + V-ing / to + V (善盡…的責任)', 'fulfill one’s dream (實現夢想)'], context: "We must fulfill our responsibility to take good care of our pets." },
-  { id: 'y111_vt1_07', sectionId: 'sec10_trans', qNum: 2, word: 'responsibility', syllables: 're-spon-si-bil-i-ty', pos: 'n.', cefr: 'B1', zh: '責任、職責', collocations: ['take / fulfill the responsibility of + V-ing (負起／善盡…的責任)'], context: "Pet owners have the responsibility to provide food, shelter, and medical care." },
-
-  // -------------------- (11) 英文作文：理想公園與戶外空間的規劃與期待 --------------------
-  { id: 'y111_ve1_01', sectionId: 'sec11_essay', qNum: 1, word: 'recreational', syllables: 'rec-re-a-tion-al', pos: 'adj.', cefr: 'B2', zh: '消遣的、娛樂的、休閒的', collocations: ['recreational facilities / space (休閒設施／休閒空間)'], context: "Modern parks should offer diverse recreational facilities for people of all ages." },
-  { id: 'y111_ve1_02', sectionId: 'sec11_essay', qNum: 1, word: 'accessible', syllables: 'ac-ces-si-ble', pos: 'adj.', cefr: 'B2', zh: '可到達的、易接近的、無障礙的', collocations: ['easily accessible to + 對象 (對…而言易於前往／無障礙)', 'wheelchair-accessible (輪椅可通行的)'], context: "An ideal park should be easily accessible to the elderly, children, and wheelchair users." },
-  { id: 'y111_ve1_03', sectionId: 'sec11_essay', qNum: 1, word: 'biodiversity', syllables: 'bi-o-di-ver-si-ty', pos: 'n.', cefr: 'C1', zh: '生物多樣性', collocations: ['preserve local biodiversity (維護當地生物多樣性)'], context: "Native trees and wetlands help preserve local biodiversity in urban parks." },
-  { id: 'y111_ve1_04', sectionId: 'sec11_essay', qNum: 1, word: 'shade', syllables: 'shade', pos: 'n./v.', cefr: 'B1', zh: '樹蔭、陰涼處；遮蔭', collocations: ['under the shade of trees (在樹蔭下)', 'provide shade from the sun (提供遮陽樹蔭)'], context: "Wide-crowned trees provide essential shade during hot summer afternoons." },
-  { id: 'y111_ve1_05', sectionId: 'sec11_essay', qNum: 1, word: 'designated', syllables: 'des-ig-nat-ed', pos: 'adj.', cefr: 'B2', zh: '指定的、專用的', collocations: ['designated jogging / biking lanes (專用慢跑道／自行車道)', 'a designated area (指定區域)'], context: "Separating pedestrians from cyclists with designated lanes prevents accidents." },
-  { id: 'y111_ve1_06', sectionId: 'sec11_essay', qNum: 1, word: 'coexist', syllables: 'co-ex-ist', pos: 'v.', cefr: 'C1', zh: '共存、共處', collocations: ['coexist harmoniously with + N (與…和諧共存)'], context: "Thoughtful design allows humans and wildlife to coexist peacefully." },
-  { id: 'y111_ve1_07', sectionId: 'sec11_essay', qNum: 1, word: 'well-being', syllables: 'well-be-ing', pos: 'n.', cefr: 'B2', zh: '身心健康、福祉', collocations: ['physical and mental well-being (身心健康)', 'promote community well-being (促進社區福祉)'], context: "Green spaces play a vital role in enhancing our physical and mental well-being." },
-  { id: 'y111_ve1_08', sectionId: 'sec11_essay', qNum: 1, word: 'sustainable', syllables: 'sus-tain-a-ble', pos: 'adj.', cefr: 'B2', zh: '永續的、環保可持續的', collocations: ['eco-friendly and sustainable design (環保且永續的設計)'], context: "Permeable pavements and rainwater harvesting support sustainable park management." }
 ];
 
-  /* =====================================================================
-   【資料區 3：單題型題庫 ((1) 詞彙題 1~10 題)】
-   ===================================================================== */
-const QUESTIONS_DATA = [
+  const QUESTIONS_DATA = [
   {
     id: 'q1', sectionId: 'sec01_vocab', num: 1,
     fullSentence: "When Jeffery doesn't feel like cooking, he often orders pizza online and has it delivered to his house.",
@@ -245,7 +402,7 @@ const QUESTIONS_DATA = [
       { key: 'D', text: 'stretched', zh: '伸展、拉長' }
     ],
     answer: 'B',
-    vocabIds: ['y111_v01_1', 'y111_v01_2', 'y111_v01_3'],
+    vocabIds: ['y111_ext_001'],
     chunks: [
       { text: "When Jeffery doesn't feel like cooking,", role: "時間副詞子句（條件背景）", type: "c2" },
       { text: "he often orders pizza online", role: "主要子句動作 1 (S + V1 + O)", type: "c1" },
@@ -266,7 +423,7 @@ const QUESTIONS_DATA = [
       { key: 'D', text: 'politician', zh: '政治人物' }
     ],
     answer: 'A',
-    vocabIds: ['y111_v02_1', 'y111_v02_2', 'y111_v02_3', 'y111_v02_4'],
+    vocabIds: ['y111_v02_1', 'y111_v02_3', 'y111_v02_4'],
     chunks: [
       { text: "Jane is the best assistant", role: "主幹 (S + V + SC)", type: "c1" },
       { text: "[that] I have ever had.", role: "關係子句修飾 assistant（省略關代）", type: "c2" },
@@ -288,7 +445,7 @@ const QUESTIONS_DATA = [
       { key: 'D', text: 'variety', zh: '多樣性；綜藝' }
     ],
     answer: 'C',
-    vocabIds: ['y111_v03_1', 'y111_v03_2'],
+    vocabIds: ['y111_v03_1', 'y111_ext_002', 'y111_ext_003', 'y111_ext_004'],
     chunks: [
       { text: "The temple celebrated the Mazu Festival", role: "核心主幹 (S + V + O)", type: "c1" },
       { text: "by hosting ten days of", role: "方式介系詞片語 (by + V-ing)", type: "c2" },
@@ -309,7 +466,7 @@ const QUESTIONS_DATA = [
       { key: 'D', text: 'optionally', zh: '非強制地' }
     ],
     answer: 'A',
-    vocabIds: ['y111_v04_1', 'y111_v04_2', 'y111_v04_3', 'y111_v04_4', 'y111_v04_5'],
+    vocabIds: ['y111_v04_1', 'y111_v04_2', 'y111_v04_3', 'y111_v04_4', 'y111_v04_5', 'y111_ext_005', 'y111_ext_006', 'y111_ext_007'],
     chunks: [
       { text: "The new vaccine was banned", role: "被動主幹 (S + be + p.p.)", type: "c1" },
       { text: "by the Food and Drug Administration", role: "執行單位（食藥署）", type: "c2" },
@@ -372,7 +529,7 @@ const QUESTIONS_DATA = [
       { key: 'D', text: 'remarkable', zh: '非凡的' }
     ],
     answer: 'B',
-    vocabIds: ['y111_v07_1', 'y111_v07_2', 'y111_v07_3'],
+    vocabIds: ['y111_v07_1', 'y111_v07_2', 'y111_v07_3', 'y111_ext_008', 'y111_ext_009', 'y111_ext_010'],
     chunks: [
       { text: "Hidden deep in a small alley among various tiny shops,", role: "分詞構句（表狀態／原因，省略 Being）", type: "c2" },
       { text: "the entrance of the Michelin star restaurant", role: "真正主詞", type: "c1" },
@@ -393,7 +550,7 @@ const QUESTIONS_DATA = [
       { key: 'D', text: 'eventual', zh: '最終的' }
     ],
     answer: 'D',
-    vocabIds: ['y111_v08_1', 'y111_v08_2', 'y111_v08_3', 'y111_v08_4'],
+    vocabIds: ['y111_v08_1', 'y111_v08_2', 'y111_v08_3', 'y111_v08_4', 'y111_ext_011', 'y111_ext_012', 'y111_ext_013'],
     chunks: [
       { text: "The original budget for my round-island trip", role: "對比項 A（原本預算）", type: "c1" },
       { text: "was NT$5,000,", role: "動詞與金額", type: "c2" },
@@ -414,7 +571,7 @@ const QUESTIONS_DATA = [
       { key: 'D', text: 'quest', zh: '探索、尋覓' }
     ],
     answer: 'D',
-    vocabIds: ['y111_v09_1', 'y111_v09_2', 'y111_v09_3'],
+    vocabIds: ['y111_v09_1', 'y111_v09_2', 'y111_ext_014', 'y111_ext_015'],
     chunks: [
       { text: "After watching a TV program on natural history,", role: "時間副詞片語（動機觸發）", type: "c2" },
       { text: "Adam decided to go on a quest", role: "核心主幹 (S + V + to V)", type: "c1" },
@@ -435,7 +592,7 @@ const QUESTIONS_DATA = [
       { key: 'D', text: 'transfers', zh: '轉移、轉乘' }
     ],
     answer: 'B',
-    vocabIds: ['y111_v10_1', 'y111_v10_2', 'y111_v10_3', 'y111_v10_4'],
+    vocabIds: ['y111_v10_1', 'y111_v10_2', 'y111_v10_3', 'y111_v10_4', 'y111_ext_016', 'y111_ext_017', 'y111_ext_018', 'y111_ext_019'],
     chunks: [
       { text: "With pink cherry blossoms blooming everywhere,", role: "附帶狀況結構 (With + O + V-ing)", type: "c2" },
       { text: "the valley blushes", role: "核心主幹（擬人法動詞）", type: "c1" },
@@ -538,7 +695,7 @@ const PASSAGES_DATA = [
           { text: "in which second-hand and antiquarian bookshops are concentrated.", role: "介系詞＋關代子句 (= where)，修飾 rural town", type: "c2" }
         ],
         grammar: "<strong>in which + 完整子句</strong>（= where）：修飾先行詞 a rural town；<strong>be concentrated in...</strong> 表示「集中在某處」。",
-        vocabIds: ['y111_vc1_01', 'y111_vc1_02']
+        vocabIds: ['y111_vc1_02', 'y111_ext_020']
       },
       {
         pNum: 1, sNum: 2,
@@ -550,7 +707,7 @@ const PASSAGES_DATA = [
           { text: "in Hay-on-Wye, UK in 1961.", role: "地點與時間副詞片語", type: "c3" }
         ],
         grammar: "專有名詞 <strong>Richard Booth</strong> 後方加逗點接 <strong>who</strong>，為非限定用法，用來補充說明該人物的事蹟。",
-        vocabIds: ['y111_vc1_03']
+        vocabIds: ['y111_vc1_03', 'y111_ext_021', 'y111_ext_022', 'y111_ext_023']
       },
       {
         pNum: 1, sNum: 3,
@@ -562,7 +719,7 @@ const PASSAGES_DATA = [
           { text: "and the small town soon became a model of sustainable rural development and tourism.", role: "對等子句 2（成果與定位）", type: "c3" }
         ],
         grammar: "<strong>Following him</strong> 為現在分詞片語放句首，邏輯主詞即為後方主句的 many local people。",
-        vocabIds: ['y111_vc1_06']
+        vocabIds: ['y111_vc1_06', 'y111_ext_020', 'y111_ext_024']
       },
       {
         pNum: 1, sNum: 4,
@@ -574,7 +731,7 @@ const PASSAGES_DATA = [
           { text: "have been springing up all over the world.", role: "現在完成進行式動詞（第12題考點）", type: "c3" }
         ],
         grammar: "<strong>Since + 過去時間點</strong> 與<strong>現在完成進行式 (have been + V-ing)</strong> 連用，強調動作從過去持續至今且仍在進行。",
-        vocabIds: ['y111_vc1_07']
+        vocabIds: ['y111_ext_023']
       },
       {
         pNum: 2, sNum: 5,
@@ -585,7 +742,7 @@ const PASSAGES_DATA = [
           { text: "that's where the similarities end.", role: "主要子句（轉折核心，第13題考點）", type: "c1" }
         ],
         grammar: "<strong>a great number of + 可數複數名詞</strong>（大量的…）；<strong>where</strong> 引導名詞子句當主詞補語。",
-        vocabIds: []
+        vocabIds: ['y111_ext_025']
       },
       {
         pNum: 2, sNum: 6,
@@ -596,7 +753,7 @@ const PASSAGES_DATA = [
           { text: "shows unique features of its own.", role: "單數動詞 + 受詞（第二段主題句）", type: "c3" }
         ],
         grammar: "<strong>Each of + 複數名詞</strong> 當主詞時，動詞必須用<strong>單數 (shows)</strong>；<strong>of one's own</strong> 意為「屬於自己的」。",
-        vocabIds: []
+        vocabIds: ['y111_ext_026']
       },
       {
         pNum: 2, sNum: 7,
@@ -608,7 +765,7 @@ const PASSAGES_DATA = [
           { text: "steered by volunteers.", role: "過去分詞片語後位修飾 organizations", type: "c3" }
         ],
         grammar: "1. <strong>Some..., while others...</strong>：有些…，而另一些…（表對比）。<br>2. <strong>steered by volunteers</strong>（= which are steered by volunteers）：被志工帶領營運的組織。",
-        vocabIds: ['y111_vc1_08']
+        vocabIds: ['y111_vc1_08', 'y111_ext_027']
       },
       {
         pNum: 2, sNum: 8,
@@ -620,7 +777,7 @@ const PASSAGES_DATA = [
           { text: "Clunes, in Australia, holds a monthly book talk that hosts authors to discuss their latest releases.", role: "具體實例 2（澳洲克倫斯每月作家座談，第14題）", type: "c3" }
         ],
         grammar: "<strong>that hosts authors...</strong> 為關係子句修飾單數先行詞 a monthly book talk，故動詞 hosts 加 -s。",
-        vocabIds: ['y111_vc1_09', 'y111_vc1_10']
+        vocabIds: ['y111_vc1_09', 'y111_vc1_10', 'y111_ext_028', 'y111_ext_029', 'y111_ext_023', 'y111_ext_030']
       },
       {
         pNum: 3, sNum: 9,
@@ -632,7 +789,7 @@ const PASSAGES_DATA = [
           { text: "to keep the printed word alive.", role: "目的不定詞片語（第15題考點）", type: "c3" }
         ],
         grammar: "<strong>keep + 受詞 (the printed word) + 形容詞補語 (alive)</strong>：使紙本文字保持活力／延續生命。",
-        vocabIds: ['y111_vc1_11']
+        vocabIds: ['y111_vc1_11', 'y111_ext_031', 'y111_ext_023']
       },
       {
         pNum: 3, sNum: 10,
@@ -644,7 +801,7 @@ const PASSAGES_DATA = [
           { text: "of preserving the physical book as a complement to technology.", role: "全篇主旨結語（實體書與科技互補）", type: "c3" }
         ],
         grammar: "1. <strong>the knowledge that + 完整子句</strong>：that 引導同位語子句，說明 knowledge 的具體內容。<br>2. 破折號後方用 <strong>all these</strong> 統整前面四個長主詞，讓句子結構清晰有力。",
-        vocabIds: ['y111_vc1_12', 'y111_vc1_13']
+        vocabIds: ['y111_vc1_12', 'y111_vc1_13', 'y111_ext_032', 'y111_ext_033']
       }
     ],
     discourseAnalysis: {
@@ -752,7 +909,7 @@ const PASSAGES_DATA = [
           { text: "instead of the hard corners commonly found in our house.", role: "對比片語（過去分詞片語修飾 corners）", type: "c3" }
         ],
         grammar: "1. <strong>may have + p.p.</strong>：表示對過去事實的推測（乘客或許已經注意到）。<br>2. <strong>commonly found in our house</strong>（= which are commonly found...）：過去分詞片語後位修飾 hard corners。",
-        vocabIds: []
+        vocabIds: ['y111_ext_034', 'y111_ext_035']
       },
       {
         pNum: 1, sNum: 2,
@@ -764,7 +921,7 @@ const PASSAGES_DATA = [
           { text: "for reasons other than aesthetics.", role: "目的片語（第16題考點）", type: "c3" }
         ],
         grammar: "<strong>pleasant to the eye</strong> 為形容詞片語，表示「看起來悅目的／賞心悅目的」。",
-        vocabIds: ['y111_vc2_01', 'y111_vc2_02']
+        vocabIds: ['y111_vc2_01']
       },
       {
         pNum: 2, sNum: 1,
@@ -786,7 +943,7 @@ const PASSAGES_DATA = [
           { text: "three planes mysteriously broke apart in midair.", role: "主要子句（意外事件發生）", type: "c1" }
         ],
         grammar: "1. <strong>begin + V-ing</strong>（亦可用 to V），比較級連用 <strong>higher and faster</strong> 表示「越來越高、越來越快」。<br>2. <strong>break apart</strong>：分裂、解體。",
-        vocabIds: ['y111_vc2_04']
+        vocabIds: ['y111_ext_036', 'y111_ext_037']
       },
       {
         pNum: 2, sNum: 3,
@@ -798,7 +955,7 @@ const PASSAGES_DATA = [
           { text: "where stress concentrates.", role: "關係副詞子句修飾 weak spots", type: "c3" }
         ],
         grammar: "<strong>where</strong> 引導關係副詞子句修飾先行詞 weak spots（在這些脆弱點上，應力會集中）。",
-        vocabIds: ['y111_vc2_05']
+        vocabIds: ['y111_vc2_05', 'y111_ext_038']
       },
       {
         pNum: 2, sNum: 4,
@@ -821,7 +978,7 @@ const PASSAGES_DATA = [
           { text: "the four corners on a square window may spell disaster.", role: "主要子句（第19題考點）", type: "c1" }
         ],
         grammar: "<strong>be subjected to + N</strong>：遭受、承受（某種外力或處境）；此處省略了 <code>the four corners are</code>。",
-        vocabIds: ['y111_vc2_08', 'y111_vc2_09']
+        vocabIds: ['y111_ext_039']
       },
       {
         pNum: 3, sNum: 1,
@@ -833,7 +990,7 @@ const PASSAGES_DATA = [
           { text: "reducing the likelihood of cracks or breaks.", role: "分詞片語表正面結果（降低裂縫或斷裂機率）", type: "c3" }
         ],
         grammar: "<strong>on the other hand</strong> 引出與前段方形窗戶的強烈對比；<strong>reducing...</strong> 為分詞構句表結果。",
-        vocabIds: ['y111_vc2_10']
+        vocabIds: ['y111_vc2_10', 'y111_ext_040', 'y111_ext_041', 'y111_ext_042', 'y111_ext_043']
       },
       {
         pNum: 3, sNum: 2,
@@ -845,7 +1002,7 @@ const PASSAGES_DATA = [
           { text: "inside and outside of an aircraft.", role: "機身內外空間範圍", type: "c3" }
         ],
         grammar: "<strong>resist + N/V-ing</strong>：抵抗、抗拒（此處 resist deformation 指抗變形）。",
-        vocabIds: ['y111_vc2_11', 'y111_vc2_12']
+        vocabIds: ['y111_vc2_12', 'y111_ext_044', 'y111_ext_045', 'y111_ext_046']
       },
       {
         pNum: 3, sNum: 3,
@@ -857,7 +1014,7 @@ const PASSAGES_DATA = [
           { text: "They are also used on ships and spacecraft for their greater structural integrity.", role: "延伸應用句（船艦與太空船亦採用）", type: "c3" }
         ],
         grammar: "<strong>keep + 受詞 + from + V-ing</strong>：阻止某物發生某事（此處指防止飛機在飛行途中解體）。",
-        vocabIds: ['y111_vc2_13', 'y111_vc2_14']
+        vocabIds: ['y111_vc2_14', 'y111_ext_047', 'y111_ext_048', 'y111_ext_049', 'y111_ext_050']
       }
     ],
     discourseAnalysis: {
@@ -1097,7 +1254,7 @@ const PASSAGES_DATA = [
           { text: "usually in the television or movie industry.", role: "領域範圍副詞片語", type: "c3" }
         ],
         grammar: "<strong>who</strong> 引導關係子句修飾先行詞 a man or a woman（視為單數概念，動詞 performs 加 -s）。",
-        vocabIds: ['y111_vb1_01']
+        vocabIds: ['y111_ext_051']
       },
       {
         pNum: 1, sNum: 2,
@@ -1109,7 +1266,7 @@ const PASSAGES_DATA = [
           { text: "including jumping from heights, crashing cars, or fighting with weapons.", role: "介系詞 including + 三個並列動名詞舉例", type: "c3" }
         ],
         grammar: "1. <strong>be deemed + 形容詞</strong>（被認為是…，主動為 deem O + adj.）。<br>2. <strong>too + adj. + for sb to V</strong>：對某人而言太…以致於無法做某事。",
-        vocabIds: ['y111_vb1_02', 'y111_vb1_03', 'y111_vb1_04']
+        vocabIds: ['y111_vb1_02', 'y111_vb1_03', 'y111_vb1_04', 'y111_ext_051', 'y111_ext_052', 'y111_ext_053', 'y111_ext_054']
       },
       {
         pNum: 2, sNum: 3,
@@ -1121,7 +1278,7 @@ const PASSAGES_DATA = [
           { text: "until they began to get injured.", role: "時間轉折點（until 直到…才改變）", type: "c3" }
         ],
         grammar: "<strong>get injured</strong>（= be injured）：受傷，get 搭配過去分詞常用來強調動作或狀態的發生。",
-        vocabIds: ['y111_vb1_05', 'y111_vb1_06', 'y111_vb1_07']
+        vocabIds: ['y111_vb1_05', 'y111_vb1_06', 'y111_ext_055']
       },
       {
         pNum: 2, sNum: 4,
@@ -1133,7 +1290,7 @@ const PASSAGES_DATA = [
           { text: "the producers would hire anyone crazy or desperate enough to do it.", role: "主要子句（adj. + enough to V 夠…而願意做某事）", type: "c3" }
         ],
         grammar: "1. 形容詞修飾 <strong>something / anyone</strong> 等不定代名詞時，必須放在<strong>後方</strong>（something dangerous / anyone crazy）。<br>2. <strong>enough</strong> 修飾形容詞時放形容詞<strong>後方</strong>（desperate enough to do it）。",
-        vocabIds: ['y111_vb1_08']
+        vocabIds: ['y111_vb1_08', 'y111_ext_056', 'y111_ext_057', 'y111_ext_051', 'y111_ext_058', 'y111_ext_059']
       },
       {
         pNum: 2, sNum: 5,
@@ -1145,7 +1302,7 @@ const PASSAGES_DATA = [
           { text: "They had to learn from their own mistakes, which cost some their lives, and almost all suffered light or severe injuries.", role: "非限定關代 which 指代前整件事 + 慘痛代價（第25題）", type: "c3" }
         ],
         grammar: "逗號後的 <strong>which</strong> 為非限定關係代名詞，代替前面「未受訓就直接在現場試做特技」這整件事，視為單數。",
-        vocabIds: ['y111_vb1_09', 'y111_vb1_10']
+        vocabIds: ['y111_vb1_10', 'y111_ext_051', 'y111_ext_060', 'y111_ext_061']
       },
       {
         pNum: 3, sNum: 6,
@@ -1157,7 +1314,7 @@ const PASSAGES_DATA = [
           { text: "which called for the use of dedicated stunt people to perform in dangerous scenes.", role: "非限定關係子句（第26題考點）", type: "c3" }
         ],
         grammar: "<strong>develop a taste for + N</strong>：培養出對…的興趣／品味。",
-        vocabIds: ['y111_vb1_11', 'y111_vb1_12']
+        vocabIds: ['y111_vb1_12', 'y111_ext_062', 'y111_ext_063', 'y111_ext_051']
       },
       {
         pNum: 3, sNum: 7,
@@ -1169,7 +1326,7 @@ const PASSAGES_DATA = [
           { text: "Tom Mix and Yakima Canutt were among the most famous.", role: "具體人名舉例", type: "c3" }
         ],
         grammar: "<strong>with + 名詞片語</strong>（with masterful skills on horseback）作形容詞片語，後位修飾 many cowboys。",
-        vocabIds: ['y111_vb1_13']
+        vocabIds: ['y111_ext_064', 'y111_ext_065']
       },
       {
         pNum: 3, sNum: 8,
@@ -1181,7 +1338,7 @@ const PASSAGES_DATA = [
           { text: "That technology has continued to evolve into the present.", role: "現在完成式銜接至現代", type: "c3" }
         ],
         grammar: "<strong>has continued to evolve</strong> 使用現在完成式，表示從 1960-70 年代開始發展並一路延續到現在。",
-        vocabIds: ['y111_vb1_14', 'y111_vb1_15']
+        vocabIds: ['y111_vb1_14', 'y111_vb1_15', 'y111_ext_066']
       },
       {
         pNum: 4, sNum: 9,
@@ -1193,7 +1350,7 @@ const PASSAGES_DATA = [
           { text: "without using real stunt people.", role: "方式條件片語", type: "c3" }
         ],
         grammar: "<strong>it is possible to + V</strong>：it 為形式主詞，代替後方的不定詞片語 to create very lifelike scenes。",
-        vocabIds: ['y111_vb1_16']
+        vocabIds: ['y111_ext_067']
       },
       {
         pNum: 4, sNum: 10,
@@ -1205,7 +1362,7 @@ const PASSAGES_DATA = [
           { text: "So the stunt industry is probably in no immediate danger of dying off.", role: "全篇結論（in no danger of V-ing 沒有…的危險）", type: "c3" }
         ],
         grammar: "<strong>in no danger of + V-ing</strong>：沒有發生某事的危險；<strong>die off</strong>：相繼死去、逐漸消失。",
-        vocabIds: ['y111_vb1_17', 'y111_vb1_18']
+        vocabIds: ['y111_vb1_17', 'y111_vb1_18', 'y111_ext_064', 'y111_ext_068', 'y111_ext_069']
       }
     ],
     discourseAnalysis: {
@@ -1314,7 +1471,7 @@ const PASSAGES_DATA = [
           { text: "Originating from the Chinese Ghost Festival, this annual event has evolved into a time of family reunion.", role: "第31題正解 (D)：現在分詞片語表起源 + 主幹", type: "c3" }
         ],
         grammar: "1. <strong>Originating from...</strong> 為現在分詞片語放句首，主動表「起源於…」（邏輯主詞為 this annual event）。<br>2. <strong>evolve into + N</strong>：逐步演變成…。",
-        vocabIds: ['y111_vd1_01', 'y111_vd1_02', 'y111_vd1_03']
+        vocabIds: ['y111_vd1_02', 'y111_vd1_03', 'y111_ext_070', 'y111_ext_071', 'y111_ext_072']
       },
       {
         pNum: 1, sNum: 2,
@@ -1326,7 +1483,7 @@ const PASSAGES_DATA = [
           { text: "and spend time with loved ones, both past and present.", role: "動作 2（both past and present 修飾 loved ones，指先人與在世親友）", type: "c3" }
         ],
         grammar: "<strong>loved ones, both past and present</strong>：形容詞片語後位修飾 loved ones，巧妙點出盂蘭盆節「既祭祖又團圓」的雙重意涵。",
-        vocabIds: []
+        vocabIds: ['y111_ext_073']
       },
       {
         pNum: 2, sNum: 3,
@@ -1338,7 +1495,7 @@ const PASSAGES_DATA = [
           { text: "Celebration often begins with mukaebi (welcoming fire), during which people make a small bonfire in front of their house to guide spirits upon their return back home.", role: "介系詞＋關代 during which（= during mukaebi）+ 目的不定詞", type: "c3" }
         ],
         grammar: "1. <strong>during which</strong> 為「介系詞 + 關係代名詞」，先行詞為 mukaebi。<br>2. <strong>upon + N/V-ing</strong>（= as soon as...）：一…就…（此處指靈魂一返回家鄉時）。",
-        vocabIds: ['y111_vd1_04']
+        vocabIds: ['y111_ext_074']
       },
       {
         pNum: 2, sNum: 4,
@@ -1350,7 +1507,7 @@ const PASSAGES_DATA = [
           { text: "Food offerings are presented at house altars and temples.", role: "被動句（供品被擺放於神桌與寺廟）", type: "c3" }
         ],
         grammar: "<strong>to clean up... and [to] pray for...</strong>：不定詞表目的，第二個不定詞省略 to 形成平行結構。",
-        vocabIds: ['y111_vd1_05', 'y111_vd1_06', 'y111_vd1_07', 'y111_vd1_08']
+        vocabIds: ['y111_vd1_05', 'y111_vd1_06', 'y111_vd1_08', 'y111_ext_075']
       },
       {
         pNum: 2, sNum: 5,
@@ -1362,7 +1519,7 @@ const PASSAGES_DATA = [
           { text: "and leave slowly, riding the cow.", role: "動作 2 + 現在分詞片語 riding the cow 表方式", type: "c3" }
         ],
         grammar: "1. <strong>made of + 材料</strong>（看得出原材料，如小黃瓜馬、茄子牛）。<br>2. <strong>hoping that...</strong> 為分詞構句，說明當地人準備蔬果牛馬背後的文化寓意。",
-        vocabIds: []
+        vocabIds: ['y111_ext_076']
       },
       {
         pNum: 3, sNum: 6,
@@ -1374,7 +1531,7 @@ const PASSAGES_DATA = [
           { text: "Paper lanterns and offerings are sent floating down rivers to accompany the ancestors back to their resting place.", role: "送靈儀式補充（send O + V-ing 讓某物漂流）", type: "c3" }
         ],
         grammar: "1. <strong>see sb off</strong>：為某人送行、送別。<br>2. <strong>be sent floating down rivers</strong>：主詞補語 floating 為現在分詞，描述燈籠與供品順河漂流的狀態。",
-        vocabIds: ['y111_vd1_09']
+        vocabIds: ['y111_vd1_06', 'y111_vd1_08', 'y111_ext_077', 'y111_ext_078']
       },
       {
         pNum: 3, sNum: 7,
@@ -1386,7 +1543,7 @@ const PASSAGES_DATA = [
           { text: "but is normally based on the rhythms of taiko drums.", role: "轉折動詞 2（be based on 以…為基礎）", type: "c3" }
         ],
         grammar: "<strong>vary from region to region</strong>（= vary from place to place）：因地區而有所不同。",
-        vocabIds: ['y111_vd1_10']
+        vocabIds: ['y111_vd1_10', 'y111_ext_079', 'y111_ext_080', 'y111_ext_081']
       },
       {
         pNum: 3, sNum: 8,
@@ -1398,7 +1555,7 @@ const PASSAGES_DATA = [
           { text: "Participants, often dressed in light cotton kimonos, are encouraged to dance to the music around the stage.", role: "插入過去分詞片語修飾主詞 + 被動動詞（dance to the music 隨音樂起舞）", type: "c3" }
         ],
         grammar: "1. <strong>with + 受詞 + 過去分詞 (strung)</strong>：燈籠與旗幟是被掛起來的，故用 string 的過去分詞 <strong>strung</strong>。<br>2. <strong>dance to the music</strong>：隨著音樂起舞（介系詞用 to）。",
-        vocabIds: ['y111_vd1_11', 'y111_vd1_12']
+        vocabIds: ['y111_vd1_11', 'y111_vd1_12', 'y111_ext_082', 'y111_ext_083']
       },
       {
         pNum: 3, sNum: 9,
@@ -1410,7 +1567,7 @@ const PASSAGES_DATA = [
           { text: "the dances have now become a symbol of the summer festival themselves.", role: "全篇總結句（反身代名詞 themselves 強調舞蹈本身）", type: "c3" }
         ],
         grammar: "<strong>[Being] Originally dedicated to the deceased</strong>：分詞構句放句首，修飾後句主詞 the dances，說明舞蹈最初的宗教用途。",
-        vocabIds: ['y111_vd1_13']
+        vocabIds: ['y111_ext_084', 'y111_ext_085']
       }
     ],
     discourseAnalysis: {
@@ -1574,7 +1731,7 @@ const PASSAGES_DATA = [
           { text: "the Maasai people are one of the widely known symbols of East Africa.", role: "主幹句（one of the + 最高級／形容詞 + 複數名詞）", type: "c1" }
         ],
         grammar: "<strong>Standing proud...</strong> 為現在分詞構句放句首，修飾後句主詞 the Maasai people；proud 在此作主詞補語，描繪挺立時的自豪神態。",
-        vocabIds: ['y111_vr1_01', 'y111_vr1_02']
+        vocabIds: ['y111_vr1_02']
       },
       {
         pNum: 1, sNum: 2,
@@ -1586,7 +1743,7 @@ const PASSAGES_DATA = [
           { text: "'has grown from the inside, and is an expression of the race and its history.'", role: "兩個並列述部動詞（現在完成式 + 現在簡單式）", type: "c3" }
         ],
         grammar: "<strong>as remarked by...</strong>（= as it was remarked by...）：關係代名詞 as 代表後方引述的整句話。",
-        vocabIds: ['y111_vr1_03']
+        vocabIds: ['y111_vr1_03', 'y111_ext_086']
       },
       {
         pNum: 2, sNum: 3,
@@ -1598,7 +1755,7 @@ const PASSAGES_DATA = [
           { text: "the meat, blood, and milk of their herds.", role: "主要食物來源", type: "c3" }
         ],
         grammar: "1. <strong>live on + 食物／金錢</strong>：靠…維生。<br>2. 逗號後的 <strong>wandering... and living...</strong> 為分詞構句，補充說明馬賽人的游牧日常。",
-        vocabIds: ['y111_vr1_04', 'y111_vr1_05']
+        vocabIds: ['y111_vr1_05', 'y111_ext_087']
       },
       {
         pNum: 2, sNum: 4,
@@ -1610,7 +1767,7 @@ const PASSAGES_DATA = [
           { text: "to adopt a more modern lifestyle.", role: "不定詞片語修飾 urging（採行現代生活方式）", type: "c3" }
         ],
         grammar: "<strong>Over the years</strong>（多年來至今）搭配現在完成式 <strong>have stood... and [have] resisted...</strong>。",
-        vocabIds: ['y111_vr1_06', 'y111_vr1_07']
+        vocabIds: ['y111_vr1_06', 'y111_vr1_07', 'y111_ext_088', 'y111_ext_089']
       },
       {
         pNum: 2, sNum: 5,
@@ -1622,7 +1779,7 @@ const PASSAGES_DATA = [
           { text: "was to single-handedly kill a lion with his spear.", role: "be 動詞 + 不定詞片語當主詞補語", type: "c3" }
         ],
         grammar: "<strong>one of the few tribes that have retained...</strong>：關係代名詞 that 的先行詞是複數名詞 tribes，因此關係子句動詞用複數 <strong>have retained</strong>。",
-        vocabIds: ['y111_vr1_08', 'y111_vr1_09', 'y111_vr1_10']
+        vocabIds: ['y111_vr1_08', 'y111_vr1_10', 'y111_ext_090', 'y111_ext_091', 'y111_ext_092', 'y111_ext_093']
       },
       {
         pNum: 3, sNum: 6,
@@ -1634,7 +1791,7 @@ const PASSAGES_DATA = [
           { text: "a sheet of fabric worn wrapped around the body.", role: "同位語（過去分詞 worn + 補語 wrapped 說明穿戴方式）", type: "c3" }
         ],
         grammar: "<strong>worn wrapped around the body</strong>（= which is worn wrapped around the body）：過去分詞片語後位修飾 fabric，描述布料「被包裹在身上穿著」的狀態。",
-        vocabIds: ['y111_vr1_11', 'y111_vr1_12']
+        vocabIds: ['y111_vr1_11', 'y111_vr1_12', 'y111_ext_094', 'y111_ext_095', 'y111_ext_096']
       },
       {
         pNum: 3, sNum: 7,
@@ -1646,7 +1803,7 @@ const PASSAGES_DATA = [
           { text: "a ritual signifying their coming of age.", role: "同位語（現在分詞片語 signifying... 修飾 ritual）", type: "c3" }
         ],
         grammar: "<strong>opt for + N</strong>：選擇、挑選；<strong>coming of age</strong>：成年、達到法定成年年齡。",
-        vocabIds: ['y111_vr1_13', 'y111_vr1_14', 'y111_vr1_15']
+        vocabIds: ['y111_vr1_13', 'y111_vr1_14', 'y111_vr1_15', 'y111_ext_097']
       },
       {
         pNum: 3, sNum: 8,
@@ -1658,7 +1815,7 @@ const PASSAGES_DATA = [
           { text: "as are a stag's antlers' (a male deer's horns).", role: "比較子句倒裝（as are a stag's antlers = as a stag's antlers are）", type: "c3" }
         ],
         grammar: "1. <strong>rarely... without...</strong>：幾乎沒有不…的時候（強調形影不離）。<br>2. <strong>as are a stag's antlers</strong>：在 as 引導的比較子句中，主詞較長時常將 be 動詞倒裝至主詞前方。",
-        vocabIds: ['y111_vr1_16', 'y111_vr1_17']
+        vocabIds: ['y111_ext_092', 'y111_vr1_10', 'y111_vr1_02', 'y111_ext_098', 'y111_ext_099']
       },
       {
         pNum: 4, sNum: 9,
@@ -1670,7 +1827,7 @@ const PASSAGES_DATA = [
           { text: "Natural materials such as clay, shells, and ivory were used before trading with the Europeans in the 19th century.", role: "歷史材料演變（19世紀前）", type: "c3" }
         ],
         grammar: "<strong>be famous for + N</strong>：以…而聞名；<strong>before + V-ing</strong>：在…之前。",
-        vocabIds: ['y111_vr1_18', 'y111_vr1_19', 'y111_vr1_20']
+        vocabIds: ['y111_vr1_19', 'y111_vr1_20', 'y111_ext_100', 'y111_ext_101', 'y111_ext_102']
       },
       {
         pNum: 4, sNum: 10,
@@ -1682,7 +1839,7 @@ const PASSAGES_DATA = [
           { text: "Multicolored beadwork is popular among both men and women.", role: "普及對象（男女皆喜愛）", type: "c3" }
         ],
         grammar: "<strong>allow for + N</strong>：考慮到、使…成為可能；逗號後的 <strong>allowing for...</strong> 為分詞構句表自然產生的結果。",
-        vocabIds: []
+        vocabIds: ['y111_ext_103', 'y111_ext_104', 'y111_ext_100']
       },
       {
         pNum: 4, sNum: 11,
@@ -1694,7 +1851,7 @@ const PASSAGES_DATA = [
           { text: "while red — the most favored color among the Maasai — is the symbol of unity and bravery.", role: "對比強調 while + 插入語同位語 + 核心象徵", type: "c3" }
         ],
         grammar: "<strong>stand for + N</strong>：代表、象徵；第二子句 <code>green [stands] for...</code> 省略了與前句相同的動詞 stands，使句型更精煉。",
-        vocabIds: ['y111_vr1_21']
+        vocabIds: ['y111_vr1_21', 'y111_ext_105']
       }
     ],
     discourseAnalysis: {
@@ -1804,7 +1961,7 @@ const PASSAGES_DATA = [
           { text: "to protect the head from injuries due to falling objects.", role: "目的不定詞片語（protect A from B 保護 A 免於 B；due to 因為）", type: "c3" }
         ],
         grammar: "1. <strong>used mostly at worksites</strong>（= which is used...）：過去分詞片語修飾先行詞 a helmet。<br>2. <strong>protect + 受詞 + from + N/V-ing</strong>：保護…免受…傷害。",
-        vocabIds: ['y111_vr2_01']
+        vocabIds: ['y111_vr2_01', 'y111_ext_106', 'y111_ext_107']
       },
       {
         pNum: 1, sNum: 2,
@@ -1816,7 +1973,7 @@ const PASSAGES_DATA = [
           { text: "and is considered the number one safety tool for construction workers.", role: "被動動詞 2（第42題 a. tool）", type: "c3" }
         ],
         grammar: "<strong>be considered + (to be) + N/adj.</strong>：被視為…（主動為 consider O + N/adj.）。",
-        vocabIds: ['y111_vr2_02', 'y111_vr2_03']
+        vocabIds: ['y111_ext_108']
       },
       {
         pNum: 2, sNum: 3,
@@ -1828,7 +1985,7 @@ const PASSAGES_DATA = [
           { text: "Before the war, workers used to smear their hats with coal tar for protection of their head.", role: "戰前背景（used to 過去習慣；第40題 d 項來源）", type: "c3" }
         ],
         grammar: "1. <strong>had just returned</strong> 使用過去完成式，強調「從戰場返國」發生在「1919年發明安全帽」之前。<br>2. <strong>smear A with B</strong>：在 A 上塗抹 B。",
-        vocabIds: ['y111_vr2_04']
+        vocabIds: ['y111_ext_109', 'y111_ext_110']
       },
       {
         pNum: 2, sNum: 4,
@@ -1840,7 +1997,7 @@ const PASSAGES_DATA = [
           { text: "that was affordable for every worker and lightweight enough to be worn all day long.", role: "關係子句（adj. + enough to be p.p. 夠輕盈而能被整天配戴）", type: "c3" }
         ],
         grammar: "1. <strong>having witnessed...</strong> 為完成式分詞片語（= after he had witnessed...），強調動作發生在主要動詞 decided 之前。<br>2. <strong>lightweight enough to be worn</strong>：被動不定詞 to be worn 配合主詞 device（裝置是被戴著的）。",
-        vocabIds: ['y111_vr2_05']
+        vocabIds: ['y111_vr2_05', 'y111_ext_111', 'y111_ext_112', 'y111_vr2_01', 'y111_ext_110', 'y111_ext_113']
       },
       {
         pNum: 2, sNum: 5,
@@ -1852,7 +2009,7 @@ const PASSAGES_DATA = [
           { text: "and featuring a suspension system to reduce impact.", role: "分詞片語 3（主動具備減震系統，feature 以…為特色）", type: "c3" }
         ],
         grammar: "句尾三個平行結構巧妙依主動／被動切換分詞：<strong>using</strong>（主動使用）、<strong>covered</strong>（被動覆蓋）、<strong>featuring</strong>（主動具有）。",
-        vocabIds: ['y111_vr2_06', 'y111_vr2_07']
+        vocabIds: ['y111_vr2_06', 'y111_vr2_07', 'y111_ext_114', 'y111_ext_115', 'y111_ext_116', 'y111_ext_117']
       },
       {
         pNum: 2, sNum: 6,
@@ -1864,7 +2021,7 @@ const PASSAGES_DATA = [
           { text: "in major construction projects, such as the Hoover Dam in 1931 and the Golden Gate Bridge in 1933.", role: "重大工程實例舉證（第41題 C 選項辨析）", type: "c3" }
         ],
         grammar: "<strong>make + 受詞 + 形容詞（受詞補語）</strong> 改為被動語態時，受詞補語 mandatory 緊接在 made 之後：<code>was made mandatory</code>。",
-        vocabIds: ['y111_vr2_08']
+        vocabIds: ['y111_ext_108', 'y111_ext_118']
       },
       {
         pNum: 3, sNum: 7,
@@ -1876,7 +2033,7 @@ const PASSAGES_DATA = [
           { text: "and, eventually, to thermoplastic.", role: "最終材質階段", type: "c3" }
         ],
         grammar: "<strong>evolve from A to B</strong>：從 A 逐步演變成 B。",
-        vocabIds: ['y111_vr2_09', 'y111_vr2_10']
+        vocabIds: ['y111_vr2_09', 'y111_ext_119', 'y111_ext_120', 'y111_vr2_06', 'y111_ext_115', 'y111_ext_121', 'y111_ext_122']
       },
       {
         pNum: 3, sNum: 8,
@@ -1888,7 +2045,7 @@ const PASSAGES_DATA = [
           { text: "working on various job sites.", role: "現在分詞片語後位修飾 laborers", type: "c3" }
         ],
         grammar: "<strong>accessories [have been] added</strong>：並列被動結構中，為避免重複而省略相同的助動詞 have been。",
-        vocabIds: ['y111_vr2_11']
+        vocabIds: ['y111_vr2_11', 'y111_ext_123']
       },
       {
         pNum: 3, sNum: 9,
@@ -1900,7 +2057,7 @@ const PASSAGES_DATA = [
           { text: "Today, attachments include radios, sensors, cameras, and a lot more.", role: "現代科技配件列舉", type: "c3" }
         ],
         grammar: "<strong>the hazards lurking above</strong>（= the hazards that are lurking above）：現在分詞片語後位修飾 hazards。",
-        vocabIds: ['y111_vr2_12', 'y111_vr2_13', 'y111_vr2_14']
+        vocabIds: ['y111_vr2_13', 'y111_ext_124', 'y111_ext_125', 'y111_ext_126', 'y111_ext_127']
       },
       {
         pNum: 3, sNum: 10,
@@ -1912,7 +2069,7 @@ const PASSAGES_DATA = [
           { text: "white (or sometimes black) [is used] for supervisors and managers, and green [is used] for inspectors and new workers.", role: "分類 2 & 3（後方兩子句皆省略 is used）", type: "c3" }
         ],
         grammar: "<strong>Yellow is used for A, white [is used] for B, and green [is used] for C.</strong>：英文列舉分類時，後方相同動詞片語常省略以保持句子簡潔。",
-        vocabIds: ['y111_vr2_15', 'y111_vr2_16', 'y111_vr2_17']
+        vocabIds: ['y111_vr2_15', 'y111_vr2_16', 'y111_vr2_17', 'y111_ext_128', 'y111_ext_129', 'y111_ext_130']
       },
       {
         pNum: 4, sNum: 11,
@@ -1924,7 +2081,7 @@ const PASSAGES_DATA = [
           { text: "and are expected to reach USD 3.19 billion in 2025.", role: "未來預估數據（be expected to V 預計將達到）", type: "c3" }
         ],
         grammar: "<strong>be expected to + V</strong>：預計將…；主詞 Global sales 為複數，故用 are expected。",
-        vocabIds: []
+        vocabIds: ['y111_ext_131', 'y111_ext_132', 'y111_ext_133']
       }
     ],
     discourseAnalysis: {
@@ -2038,7 +2195,7 @@ const PASSAGES_DATA = [
           { text: "have been a popular test subject for researchers.", role: "現在完成式主幹（have been + N）", type: "c3" }
         ],
         grammar: "<strong>be named for / after + N</strong>：以…命名（此處省略 which are，以過去分詞 named 作非限定修飾）。",
-        vocabIds: ['y111_vr3_01']
+        vocabIds: ['y111_vr3_01', 'y111_ext_134', 'y111_ext_135']
       },
       {
         pNum: 1, sNum: 2,
@@ -2050,7 +2207,7 @@ const PASSAGES_DATA = [
           { text: "and their transparent body makes it easy to study their organs.", role: "對等子句（make + 虛受詞 it + adj. + 真正受詞 to V）", type: "c3" }
         ],
         grammar: "<strong>make it + 形容詞 + to + V</strong>：it 為形式受詞，代替後方的不定詞片語 to study their organs。",
-        vocabIds: ['y111_vr3_02', 'y111_vr3_03']
+        vocabIds: ['y111_vr3_02', 'y111_vr3_03', 'y111_ext_136']
       },
       {
         pNum: 1, sNum: 3,
@@ -2062,7 +2219,7 @@ const PASSAGES_DATA = [
           { text: "When [they are] blinded, they can quickly regain the ability to see.", role: "實例 2：視力恢復（When blinded 省略主詞與 be 動詞）", type: "c3" }
         ],
         grammar: "1. <strong>in a matter of + 時間名詞</strong>：在短短…之內。<br>2. <strong>When [they are] blinded</strong>：時間副詞子句省略相同主詞與 be 動詞。",
-        vocabIds: ['y111_vr3_04', 'y111_vr3_05']
+        vocabIds: ['y111_vr3_04', 'y111_ext_137', 'y111_ext_138']
       },
       {
         pNum: 2, sNum: 4,
@@ -2074,7 +2231,7 @@ const PASSAGES_DATA = [
           { text: "find a counterpart in zebrafish.", role: "謂語動詞與受詞（找到對應基因）", type: "c3" }
         ],
         grammar: "1. <strong>分數／百分比 + of + 名詞</strong> 當主詞時，動詞單複數由 of 後方的名詞決定（human genes 為複數，故動詞用 find）。<br>2. <strong>associated with disease</strong>（= which are associated with disease）：與疾病相關的。",
-        vocabIds: ['y111_vr3_06']
+        vocabIds: ['y111_vr3_06', 'y111_ext_139', 'y111_ext_140', 'y111_ext_141', 'y111_ext_142']
       },
       {
         pNum: 2, sNum: 5,
@@ -2086,7 +2243,7 @@ const PASSAGES_DATA = [
           { text: "may one day allow humans to regenerate such organs as eyes, hearts, and spines.", role: "allow sb to V 允許／使某人能夠做某事；such A as B 像 B 這類的 A", type: "c3" }
         ],
         grammar: "<strong>allow + 受詞 + to + V</strong>：使…能夠做某事；<strong>such organs as eyes, hearts, and spines</strong>：諸如眼睛、心臟與脊椎等器官。",
-        vocabIds: ['y111_vr3_07']
+        vocabIds: ['y111_ext_143', 'y111_ext_138', 'y111_ext_144', 'y111_ext_145']
       },
       {
         pNum: 3, sNum: 6,
@@ -2098,7 +2255,7 @@ const PASSAGES_DATA = [
           { text: "yet it only takes about three to four weeks before vision is restored.", role: "對等轉折 yet + 時間花費句型（it takes + 時間 + before...）", type: "c3" }
         ],
         grammar: "<strong>yet</strong> 在此作對等連接詞，意為「然而、可是」（= but）。",
-        vocabIds: ['y111_vr3_08', 'y111_vr3_09']
+        vocabIds: ['y111_vr3_09', 'y111_ext_135', 'y111_ext_146', 'y111_ext_147']
       },
       {
         pNum: 3, sNum: 7,
@@ -2110,7 +2267,7 @@ const PASSAGES_DATA = [
           { text: "it may give rise to new treatments for blindness caused by retinal damage.", role: "結果主句（give rise to 引起、帶來；caused by... 修飾 blindness）", type: "c3" }
         ],
         grammar: "1. <strong>be identical to + N</strong>：與…完全相同；比較句中用 <strong>those</strong> 代替前面出現過的複數名詞以避免重複。<br>2. <strong>give rise to + N</strong>：導致、催生、帶來。",
-        vocabIds: ['y111_vr3_10']
+        vocabIds: ['y111_ext_148', 'y111_ext_149', 'y111_ext_150']
       },
       {
         pNum: 4, sNum: 8,
@@ -2122,7 +2279,7 @@ const PASSAGES_DATA = [
           { text: "a chemical messenger in the brain that reduces the activity of neurons.", role: "同位語 + 關係子句解釋 GABA 功能（第44題 A 選項辨析）", type: "c3" }
         ],
         grammar: "<strong>a chemical messenger...</strong> 為專有名詞 GABA 的同位語，用來向讀者解釋專業術語的定義。",
-        vocabIds: ['y111_vr3_11', 'y111_vr3_12']
+        vocabIds: ['y111_ext_151', 'y111_ext_152', 'y111_ext_153']
       },
       {
         pNum: 4, sNum: 9,
@@ -2134,7 +2291,7 @@ const PASSAGES_DATA = [
           { text: "This suggested that GABA plays an important role in the fish's ability to regain their sight.", role: "實驗結論（play an important role in 在…中扮演重要角色）", type: "c3" }
         ],
         grammar: "<strong>while</strong> 在此表對比（「而、相反地」），對照「降低 GABA（觸發再生）」與「高濃度 GABA（抑制再生）」。",
-        vocabIds: ['y111_vr3_13', 'y111_vr3_14', 'y111_vr3_15']
+        vocabIds: ['y111_vr3_13', 'y111_vr3_14', 'y111_vr3_15', 'y111_ext_150']
       },
       {
         pNum: 5, sNum: 10,
@@ -2146,7 +2303,7 @@ const PASSAGES_DATA = [
           { text: "some of the nearly 40 million blind people worldwide may one day have a tiny, striped fish to thank.", role: "全篇溫馨結尾（have sb/sth to thank 有…值得感謝）", type: "c3" }
         ],
         grammar: "1. <strong>prove + 形容詞</strong>（= turn out to be + adj.）：證實為…。<br>2. <strong>have sb/sth to thank (for...)</strong>：有某人／某物值得感謝。",
-        vocabIds: ['y111_vr3_16']
+        vocabIds: ['y111_ext_154', 'y111_ext_155', 'y111_ext_156', 'y111_ext_134']
       }
     ],
     discourseAnalysis: {
@@ -2264,7 +2421,7 @@ const PASSAGES_DATA = [
           { text: "Refugee athletes have been invited to compete in the Olympic Games since 2016.", role: "現在完成被動式 + since 2016（自2016年起至今）", type: "c3" }
         ],
         grammar: "1. <strong>people facing crises</strong>（= people who face crises）：現在分詞片語後位修飾 people；crisis 的複數為 <strong>crises</strong>。<br>2. <strong>since + 過去時間點</strong> 與現在完成被動式 <strong>have been invited</strong> 連用。",
-        vocabIds: ['y111_vh1_01', 'y111_vh1_02']
+        vocabIds: ['y111_vh1_01', 'y111_ext_157', 'y111_ext_158', 'y111_ext_159']
       },
       {
         pNum: 2, sNum: 2,
@@ -2276,7 +2433,7 @@ const PASSAGES_DATA = [
           { text: "Yusra sometimes had to train in pools under roofs that had been blown open by bombings.", role: "訓練困境（had been blown open 過去完成被動式，表轟炸發生在訓練之前）", type: "c3" }
         ],
         grammar: "<strong>roofs that had been blown open</strong>：過去完成被動式（had been + p.p.），表示屋頂「先前已被炸開」，再由形容詞 open 補充說明炸開後的狀態。",
-        vocabIds: ['y111_vh1_03']
+        vocabIds: ['y111_ext_160', 'y111_ext_161']
       },
       {
         pNum: 3, sNum: 3,
@@ -2288,7 +2445,7 @@ const PASSAGES_DATA = [
           { text: "She managed to reach Turkey through Lebanon.", role: "manage to + V 設法成功做到（第49題 F 選項線索）", type: "c3" }
         ],
         grammar: "<strong>manage to + 原形動詞</strong>：強調克服困難後「設法成功做到某事」。",
-        vocabIds: ['y111_vh1_04']
+        vocabIds: ['y111_vh1_04', 'y111_ext_162', 'y111_ext_163']
       },
       {
         pNum: 3, sNum: 4,
@@ -2300,7 +2457,7 @@ const PASSAGES_DATA = [
           { text: "But 30 minutes later, the engine stopped and the boat began to sink.", role: "突發危機轉折（But...）", type: "c3" }
         ],
         grammar: "<strong>board + 交通工具</strong> 為及物動詞用法，不需加介系詞（例：board a boat / plane）。",
-        vocabIds: []
+        vocabIds: ['y111_ext_164']
       },
       {
         pNum: 3, sNum: 5,
@@ -2312,7 +2469,7 @@ const PASSAGES_DATA = [
           { text: "to reach the Greek island of Lesbos. They saved everyone aboard.", role: "目的不定詞 + 救援結果（everyone aboard 船上所有人）", type: "c3" }
         ],
         grammar: "<strong>everyone aboard</strong>：形容詞／副詞 <strong>aboard</strong>（在船上／機上）後位修飾不定代名詞 everyone。",
-        vocabIds: []
+        vocabIds: ['y111_ext_165', 'y111_ext_166']
       },
       {
         pNum: 4, sNum: 6,
@@ -2324,7 +2481,7 @@ const PASSAGES_DATA = [
           { text: "She was a member of the Refugee Olympic Team for both the 2016 Rio Games and 2021 Tokyo Games.", role: "第49題 (C) 參賽經歷線索（both A and B）", type: "c3" }
         ],
         grammar: "1. <strong>has since worked</strong>：since 在此作副詞，意為「自此以後」，搭配現在完成式。<br>2. <strong>both... and...</strong>：兩者皆是。",
-        vocabIds: ['y111_vh1_05']
+        vocabIds: ['y111_vh1_05', 'y111_ext_167', 'y111_ext_168', 'y111_ext_169', 'y111_ext_170', 'y111_ext_171', 'y111_vh1_01']
       },
       {
         pNum: 5, sNum: 7,
@@ -2336,7 +2493,7 @@ const PASSAGES_DATA = [
           { text: "he wandered alone for a week in a rainforest before being rescued and taken to a center for displaced children in the capital, Kinshasa.", role: "before + 動名詞被動式（being rescued and taken）", type: "c3" }
         ],
         grammar: "<strong>before being rescued and taken...</strong>：介系詞 before 後接動名詞被動式，說明獲救與被安置的歷程。",
-        vocabIds: ['y111_vh1_06']
+        vocabIds: ['y111_ext_172', 'y111_ext_173', 'y111_ext_163', 'y111_ext_174', 'y111_ext_175', 'y111_ext_176', 'y111_ext_177']
       },
       {
         pNum: 6, sNum: 8,
@@ -2348,7 +2505,7 @@ const PASSAGES_DATA = [
           { text: "He trained hard and became a professional judoka.", role: "成為職業柔道選手（第49題 E 選項辨析線索）", type: "c3" }
         ],
         grammar: "<strong>from which he gained strength...</strong>：關係代名詞 which 指代先行詞 judo，因搭配動詞片語 gain strength from... 而將介系詞 from 提前。",
-        vocabIds: ['y111_vh1_07', 'y111_vh1_08', 'y111_vh1_09']
+        vocabIds: ['y111_vh1_08', 'y111_vh1_09', 'y111_ext_178', 'y111_ext_179']
       },
       {
         pNum: 6, sNum: 9,
@@ -2360,7 +2517,7 @@ const PASSAGES_DATA = [
           { text: "Finally, when he was cruelly abused for not winning medals at the 2013 World Championships in Brazil, he decided to seek protection.", role: "第47題 (B) abuse 與第49題 (D) 線索", type: "c3" }
         ],
         grammar: "1. <strong>each time + 子句</strong>：每次／每當…（可直接作時間連接詞）。<br>2. <strong>for not winning medals</strong>：介系詞 for 後接否定動名詞 not + V-ing。",
-        vocabIds: ['y111_vh1_10']
+        vocabIds: ['y111_vh1_10', 'y111_ext_180', 'y111_ext_181', 'y111_ext_182', 'y111_ext_183', 'y111_ext_184', 'y111_ext_185', 'y111_ext_186']
       },
       {
         pNum: 7, sNum: 10,
@@ -2372,7 +2529,7 @@ const PASSAGES_DATA = [
           { text: "He made his Olympic debut at Rio 2016. He also represented the Refugee Olympic Team in 2021 Tokyo Games.", role: "第49題 (C) 兩屆奧運參賽線索", type: "c3" }
         ],
         grammar: "<strong>make one's debut</strong>：初次登台／亮相。",
-        vocabIds: ['y111_vh1_11', 'y111_vh1_12']
+        vocabIds: ['y111_vh1_12', 'y111_ext_187', 'y111_ext_188', 'y111_ext_189', 'y111_vh1_01']
       }
     ],
     discourseAnalysis: {
@@ -2564,7 +2721,7 @@ const ESSAY_DATA = {
         { text: "It features fun playground equipment, slides, climbing bars, and soft ground mats.", role: "特色句型（features + 多項設施並列）", type: "c3" }
       ],
       grammar: "1. <strong>First</strong> 引導第一座公園的描寫；<strong>be located in...</strong> 表示「位於…」。<br>2. <strong>equipment</strong> 為不可數名詞，後方用 <code>A, B, C, and D</code> 平行列舉圖 A 設施。",
-      vocabIds: []
+      vocabIds: ['y111_ext_190', 'y111_ext_191']
     },
     {
       modelId: 'm1', modelTitle: '範文一（A1–A2 程度）', pNum: 1, sNum: 3,
@@ -2587,7 +2744,7 @@ const ESSAY_DATA = {
         { text: "In short, both parks are great places to visit for different kinds of fun.", role: "總結轉折 In short + 第一段結論句", type: "c3" }
       ],
       grammar: "1. <strong>On the other hand</strong> 引出與 Park A 不同的自然公園特色；<strong>is characterized by</strong> 意為「以…為特色」。<br>2. <strong>In short</strong> 作段末總結，呼應不同公園各有樂趣。",
-      vocabIds: []
+      vocabIds: ['y111_ext_192']
     },
     {
       modelId: 'm1', modelTitle: '範文一（A1–A2 程度）', pNum: 2, sNum: 5,
@@ -2610,7 +2767,7 @@ const ESSAY_DATA = {
         { text: "In addition, families can have a nice picnic on the soft grass together on weekends. All in all, a park with both exciting games and green nature is truly the best place for families to spend happy time together.", role: "OREO — E 補充（In addition）＋ OREO — O 總結（All in all）", type: "c1" }
       ],
       grammar: "運用 <strong>For example</strong>、<strong>Meanwhile</strong>、<strong>In addition</strong>、<strong>All in all</strong> 等轉承詞串聯舉例與總結，讓段落層次清楚流暢。",
-      vocabIds: []
+      vocabIds: ['y111_ext_193']
     },
 
     // ---------- 範文二（A2-B1）逐句拆解 ----------
@@ -2623,7 +2780,7 @@ const ESSAY_DATA = {
         { text: "is like entering different worlds with unique charms.", role: "單數動詞 + 介系詞 like + 動名詞片語（明喻修辭）", type: "c2" }
       ],
       grammar: "<strong>Stepping into...</strong> 為動名詞片語當主詞，視為單數，後接單數動詞 <strong>is</strong>；<strong>like</strong> 在此為介系詞「像…一樣」，後接動名詞 <strong>entering</strong>。",
-      vocabIds: []
+      vocabIds: ['y111_ext_194', 'y111_ext_195']
     },
     {
       modelId: 'm2', modelTitle: '範文二（A2–B1 程度）', pNum: 1, sNum: 2,
@@ -2635,7 +2792,7 @@ const ESSAY_DATA = {
         { text: "Because of these facilities, it is a wonderful place for children to have fun on the playground and build physical skills safely.", role: "因果連接詞片語 Because of + 功能定位句型（a wonderful place for sb to V）", type: "c3" }
       ],
       grammar: "1. <strong>Because of + 名詞片語</strong>（= because + 子句）：因為這些設施。<br>2. 套用 <code>...is a great/wonderful place for [someone] to [do something]</code> 說明功能與效益。",
-      vocabIds: []
+      vocabIds: ['y111_ext_190', 'y111_ext_196', 'y111_ext_197', 'y111_ext_198', 'y111_ext_199', 'y111_ext_200', 'y111_ext_201']
     },
     {
       modelId: 'm2', modelTitle: '範文二（A2–B1 程度）', pNum: 1, sNum: 3,
@@ -2647,7 +2804,7 @@ const ESSAY_DATA = {
         { text: "Clearly, Park A and Park B offer very different experiences for visitors.", role: "總結轉折 Clearly + 第一段結論句", type: "c3" }
       ],
       grammar: "1. <strong>is characterized by</strong> 與 <strong>boasts</strong> 皆可用來描寫公園特色，後者語氣更凸顯亮點。<br>2. 非限定關係代名詞 <strong>which</strong> 指代前面整件事，接 <code>makes it ideal for local residents to V...</code>。",
-      vocabIds: []
+      vocabIds: ['y111_ext_202', 'y111_ext_192', 'y111_ext_203', 'y111_ext_204', 'y111_ext_205', 'y111_ext_206', 'y111_ext_207', 'y111_ext_208']
     },
     {
       modelId: 'm2', modelTitle: '範文二（A2–B1 程度）', pNum: 2, sNum: 4,
@@ -2658,7 +2815,7 @@ const ESSAY_DATA = {
         { text: "The main reason is that a well-balanced park supports both physical health and emotional well-being for the whole community.", role: "OREO — R（解釋理由：兼顧身心健康與社區福祉）", type: "c2" }
       ],
       grammar: "1. <strong>From my perspective</strong> 為表達觀點的高分片語（= In my opinion）。<br>2. <strong>combine A with B</strong>：將 A 與 B 結合；<strong>both... and...</strong> 連接 physical health 與 emotional well-being。",
-      vocabIds: ['y111_ve1_04', 'y111_ve1_07']
+      vocabIds: ['y111_ve1_04', 'y111_ext_209', 'y111_ext_210', 'y111_ext_211', 'y111_ext_201', 'y111_ext_212', 'y111_ext_213']
     },
     {
       modelId: 'm2', modelTitle: '範文二（A2–B1 程度）', pNum: 2, sNum: 5,
@@ -2670,7 +2827,7 @@ const ESSAY_DATA = {
         { text: "Ultimately, such a thoughtful park would become a favorite gathering spot where everyone feels welcome and refreshed.", role: "OREO — O（最終結論 Ultimately + where 引導關係副詞子句）", type: "c1" }
       ],
       grammar: "1. <strong>Specifically</strong>、<strong>Moreover</strong>、<strong>Furthermore</strong>、<strong>Ultimately</strong> 依序推進「舉例 → 補充 → 結論」的論證層次。<br>2. <strong>where everyone feels welcome and refreshed</strong>：關係副詞 <code>where</code> 修飾地點名詞 <code>a favorite gathering spot</code>。",
-      vocabIds: ['y111_ve1_01', 'y111_ve1_02', 'y111_ve1_03', 'y111_ve1_05', 'y111_ve1_06', 'y111_ve1_08']
+      vocabIds: ['y111_ve1_01', 'y111_ve1_02', 'y111_ve1_08', 'y111_ext_199', 'y111_ext_214', 'y111_ext_215', 'y111_ve1_04', 'y111_ext_216', 'y111_ext_217', 'y111_ext_218', 'y111_ext_219', 'y111_ext_220', 'y111_ext_221', 'y111_ext_222', 'y111_ext_223']
     }
   ],
   discourseModels: {
