@@ -115,7 +115,7 @@
     ],
     grammarNote: "請留意本題詞性搭配與上下文語境邏輯，正確選項為 <strong>(A)</strong>。",
     discourseNote: "<strong>語境線索判讀：</strong>結合句子前後因果或對比關係，鎖定最精準符合語意與詞性搭配的選項 <strong>(A)</strong>。"
-  }
+  },
   {
     id: 'q2', sectionId: 'sec01_vocab', num: 2,
     fullSentence: "Jesse is a talented model. He can easily adopt an elegant pose for a camera shoot.",
@@ -129,7 +129,7 @@
     ],
     grammarNote: "請留意本題詞性搭配與上下文語境邏輯，正確選項為 <strong>(C)</strong>。",
     discourseNote: "<strong>語境線索判讀：</strong>結合句子前後因果或對比關係，鎖定最精準符合語意與詞性搭配的選項 <strong>(C)</strong>。"
-  }
+  },
   {
     id: 'q3', sectionId: 'sec01_vocab', num: 3,
     fullSentence: "In order to draw her family tree, Mary tried to trace her ancestors back to their arrival in North America.",
@@ -143,7 +143,7 @@
     ],
     grammarNote: "請留意本題詞性搭配與上下文語境邏輯，正確選項為 <strong>(C)</strong>。",
     discourseNote: "<strong>語境線索判讀：</strong>結合句子前後因果或對比關係，鎖定最精準符合語意與詞性搭配的選項 <strong>(C)</strong>。"
-  }
+  },
   {
     id: 'q4', sectionId: 'sec01_vocab', num: 4,
     fullSentence: "Upon the super typhoon warning, Nancy rushed to the supermarket only to find the shelves almost bare and the stock nearly gone.",
@@ -157,7 +157,7 @@
     ],
     grammarNote: "請留意本題詞性搭配與上下文語境邏輯，正確選項為 <strong>(B)</strong>。",
     discourseNote: "<strong>語境線索判讀：</strong>結合句子前後因果或對比關係，鎖定最精準符合語意與詞性搭配的選項 <strong>(B)</strong>。"
-  }
+  },
   {
     id: 'q5', sectionId: 'sec01_vocab', num: 5,
     fullSentence: "Even though Jack said 'Sorry!' to me in person, I did not feel any sincerity in his apology.",
@@ -171,7 +171,7 @@
     ],
     grammarNote: "請留意本題詞性搭配與上下文語境邏輯，正確選項為 <strong>(D)</strong>。",
     discourseNote: "<strong>語境線索判讀：</strong>結合句子前後因果或對比關係，鎖定最精準符合語意與詞性搭配的選項 <strong>(D)</strong>。"
-  }
+  },
   {
     id: 'q6', sectionId: 'sec01_vocab', num: 6,
     fullSentence: "My grandfather has astonishing powers of recall. He can still vividly describe his first day at school as a child.",
@@ -185,7 +185,7 @@
     ],
     grammarNote: "請留意本題詞性搭配與上下文語境邏輯，正確選項為 <strong>(D)</strong>。",
     discourseNote: "<strong>語境線索判讀：</strong>結合句子前後因果或對比關係，鎖定最精準符合語意與詞性搭配的選項 <strong>(D)</strong>。"
-  }
+  },
   {
     id: 'q7', sectionId: 'sec01_vocab', num: 7,
     fullSentence: "Recent research has found lots of evidence to counter the drug company's claims about its 'miracle' tablets for curing cancer.",
@@ -199,7 +199,7 @@
     ],
     grammarNote: "請留意本題詞性搭配與上下文語境邏輯，正確選項為 <strong>(B)</strong>。",
     discourseNote: "<strong>語境線索判讀：</strong>結合句子前後因果或對比關係，鎖定最精準符合語意與詞性搭配的選項 <strong>(B)</strong>。"
-  }
+  },
   {
     id: 'q8', sectionId: 'sec01_vocab', num: 8,
     fullSentence: "Corrupt officials and misguided policies have crippled the country's economy and burdened its people with enormous foreign debts.",
@@ -213,7 +213,7 @@
     ],
     grammarNote: "請留意本題詞性搭配與上下文語境邏輯，正確選項為 <strong>(A)</strong>。",
     discourseNote: "<strong>語境線索判讀：</strong>結合句子前後因果或對比關係，鎖定最精準符合語意與詞性搭配的選項 <strong>(A)</strong>。"
-  }
+  },
   {
     id: 'q9', sectionId: 'sec01_vocab', num: 9,
     fullSentence: "As a record number of fans showed up for the baseball final, the highways around the stadium were choked with traffic all day.",
@@ -227,7 +227,7 @@
     ],
     grammarNote: "請留意本題詞性搭配與上下文語境邏輯，正確選項為 <strong>(A)</strong>。",
     discourseNote: "<strong>語境線索判讀：</strong>結合句子前後因果或對比關係，鎖定最精準符合語意與詞性搭配的選項 <strong>(A)</strong>。"
-  }
+  },
   {
     id: 'q10', sectionId: 'sec01_vocab', num: 10,
     fullSentence: "Studies show that the supposedly unbiased media are in fact often deeply influenced by political ideology.",
