@@ -405,7 +405,7 @@ function renderVocabCardsHTML(vocabIds) {
     .filter(v => v && vocabStateMap[v.id]?.checked);
 
   if (activeVocabs.length === 0) {
-    return `<div style="font-size:0.86rem; color:var(--text-muted); padding:0.35rem 0;">（本句超過 A2 等級單字皆已於「單字庫」中取消勾選標記為已學會）</div>`;
+    return `<div style="font-size:0.86rem; color:var(--text-muted); padding:0.35rem 0;">（本句 Lv. 3 ～ Lv. 6 單字皆已於「單字庫」中取消勾選標記為已學會）</div>`;
   }
 
   return activeVocabs.map(v => `
@@ -551,7 +551,7 @@ function openTransSentModal(tid) {
     <div style="font-size:0.93rem; margin-bottom:1.1rem; line-height:1.65;">${t.grammarNote}</div>
 
     <div class="panel-section-title">
-      <span>② 核心單字（超過 A2 等級）與搭配詞</span>
+      <span>② 核心單字（Lv. 3 ～ Lv. 6）與搭配詞</span>
     </div>
     ${renderVocabCardsHTML(t.vocabIds)}
   `;
@@ -731,7 +731,7 @@ function renderEssaySection() {
   const ta = document.getElementById('essayTextarea');
   const wcEl = document.getElementById('essayWordCount');
   ta.addEventListener('input', () => {
-    getAns(e.id) = ta.value;
+    setAns(e.id, ta.value);
     const cnt = countEnglishWords(ta.value);
     wcEl.innerHTML = `目前英文單字數：<strong>${cnt}</strong> words（學測規定：至少 120 words）`;
   });
@@ -791,7 +791,7 @@ function openEssaySentModal(selectedModelId = 'm1') {
         <div class="sentence-zh-box"><strong>🇹🇼 中譯：</strong>${s.zh}</div>
         <div class="chunk-box">${chunksHTML}</div>
         <div style="font-size:0.9rem; margin-bottom:${s.vocabIds.length > 0 ? '0.75rem' : '0'}; line-height:1.6;"><strong>文法與句構重點：</strong>${s.grammar}</div>
-        ${s.vocabIds.length > 0 ? `<div style="font-size:0.84rem; font-weight:800; color:var(--accent-primary); margin-bottom:0.35rem;">本句超過 A2 關鍵單字：</div>${renderVocabCardsHTML(s.vocabIds)}` : ''}
+        ${s.vocabIds.length > 0 ? `<div style="font-size:0.84rem; font-weight:800; color:var(--accent-primary); margin-bottom:0.35rem;">Lv. 3 ～ Lv. 6單字：</div>${renderVocabCardsHTML(s.vocabIds)}` : ''}
       </div>
     `;
   }).join('');
@@ -868,8 +868,8 @@ function resetCurrentSectionAnswers() {
       delRev(ESSAY_DATA.id);
     } else {
       TRANSLATION_DATA.filter(t => t.sectionId === currentSectionId).forEach(t => {
-        delete getAns(t.id);
-        delete getRev(t.id);
+        delAns(t.id);
+        delRev(t.id);
       });
     }
   }
@@ -983,7 +983,7 @@ function openSingleSentModal(qid) {
     <div style="font-size:0.93rem; margin-bottom:1.1rem; line-height:1.65;">${q.grammarNote}</div>
 
     <div class="panel-section-title">
-      <span>② 核心單字（超過 A2 等級）與搭配詞</span>
+      <span>② 核心單字（Lv. 3 ～ Lv. 6）與搭配詞</span>
     </div>
     ${renderVocabCardsHTML(q.vocabIds)}
   `;
@@ -1380,7 +1380,7 @@ function openPassageQuizModal(pid, qnum) {
         inp.addEventListener('input', () => {
           const cur = getAns(`hf_${q.num}`) || {};
           cur[inp.dataset.fid] = inp.value;
-          getAns(`hf_${q.num}`) = cur;
+          setAns(`hf_${q.num}`, cur);
         });
       });
 
@@ -1392,7 +1392,7 @@ function openPassageQuizModal(pid, qnum) {
           const set = new Set(getAns(`hm_${q.num}`) || []);
           if (set.has(k)) set.delete(k);
           else set.add(k);
-          getAns(`hm_${q.num}`) = Array.from(set);
+          setAns(`hm_${q.num}`, Array.from(set));
           bodyEl.innerHTML = `<div class="modal-body-inner">${renderQuizBody(null)}</div>`;
           bindModalOptions();
         });
@@ -1402,7 +1402,7 @@ function openPassageQuizModal(pid, qnum) {
       const btnRev = bodyEl.querySelector('#btnHybridReveal');
       if (btnRev) {
         btnRev.addEventListener('click', () => {
-          getRev(`hq_${q.num}`) = true;
+          setRev(`hq_${q.num}`, true);
           const slot = document.getElementById(`slot-${q.num}`);
           if (slot) {
             slot.classList.remove('pending', 'wrong');
@@ -1424,10 +1424,10 @@ function openPassageQuizModal(pid, qnum) {
         if (passage.isDelayedReveal && !getRev(passage.id)) {
           passage.questions.forEach(otherQ => {
             if (otherQ.num !== q.num && getAns(`p_${otherQ.num}`) === chosen) {
-              delete getAns(`p_${otherQ.num}`);
+              delAns(`p_${otherQ.num}`);
             }
           });
-          getAns(`p_${q.num}`) = chosen;
+          setAns(`p_${q.num}`, chosen);
           syncPassageSlotsAndBank(passage);
           closeModal(); // 選好後自動關閉彈窗，方便繼續閱讀下一句
           return;
@@ -1435,7 +1435,7 @@ function openPassageQuizModal(pid, qnum) {
 
         // 一般綜合測驗（或已公布答案狀態）
         if (!passage.isDelayedReveal) {
-          getAns(`p_${q.num}`) = chosen;
+          setAns(`p_${q.num}`, chosen);
           syncPassageSlotsAndBank(passage);
           bodyEl.innerHTML = `<div class="modal-body-inner">${renderQuizBody(chosen)}</div>`;
           bindModalOptions();
@@ -1470,7 +1470,7 @@ function openPassageSentModal(pid) {
         <div class="sentence-zh-box"><strong>🇹🇼 中譯：</strong>${s.zh}</div>
         <div class="chunk-box">${chunksHTML}</div>
         <div style="font-size:0.9rem; margin-bottom:0.75rem; line-height:1.6;"><strong>文法與句構重點：</strong>${s.grammar}</div>
-        ${s.vocabIds.length > 0 ? `<div style="font-size:0.84rem; font-weight:800; color:var(--accent-primary); margin-bottom:0.35rem;">本句超過 A2 關鍵單字：</div>${renderVocabCardsHTML(s.vocabIds)}` : ''}
+        ${s.vocabIds.length > 0 ? `<div style="font-size:0.84rem; font-weight:800; color:var(--accent-primary); margin-bottom:0.35rem;">Lv. 3 ～ Lv. 6單字：</div>${renderVocabCardsHTML(s.vocabIds)}` : ''}
       </div>
     `;
   }).join('');
