@@ -1137,3 +1137,142 @@
     cursor: pointer;
     font-family: inherit;
   }
+
+
+/* ===== 幫我解題工作台 (Solver Workbench) ===== */
+.solver-card {
+  border-left: 4px solid var(--accent-primary);
+}
+.solver-step-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: var(--accent-soft);
+  color: var(--accent-primary);
+  font-weight: 800;
+  font-size: 0.85rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  margin-bottom: 0.55rem;
+}
+.solver-textarea {
+  width: 100%;
+  min-height: 150px;
+  padding: 0.8rem 0.9rem;
+  border-radius: 10px;
+  border: 1.5px solid var(--border-color);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  resize: vertical;
+}
+.solver-textarea:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+}
+.solver-controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+  margin-top: 0.75rem;
+}
+.solver-select {
+  padding: 0.55rem 0.85rem;
+  border-radius: 9px;
+  border: 1.5px solid var(--border-color);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+.solver-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.55rem 0.95rem;
+  border-radius: 9px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.solver-btn:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+.solver-btn.primary {
+  background: var(--accent-primary);
+  color: #fff;
+  border-color: var(--accent-primary);
+}
+.solver-btn.primary:hover {
+  opacity: 0.92;
+  color: #fff;
+}
+.solver-btn.gemini {
+  background: #1d4ed8;
+  color: #fff;
+  border-color: #1d4ed8;
+}
+.solver-btn.gemini:hover {
+  opacity: 0.92;
+  color: #fff;
+}
+.solver-status-msg {
+  margin-top: 0.5rem;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--accent-primary);
+}
+
+
+/* ===== 幫我解題・直覺簡潔版面擴充 ===== */
+.solver-banner-note {
+  background: var(--warning-bg);
+  color: var(--warning-text);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 0.55rem 0.8rem;
+  font-size: 0.84rem;
+  font-weight: 700;
+  margin-top: 0.65rem;
+}
+.solver-img-preview-box {
+  margin-top: 0.7rem;
+  padding: 0.65rem;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-primary);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+.solver-img-thumb {
+  max-width: 140px;
+  max-height: 110px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  object-fit: contain;
+  background: var(--bg-secondary);
+}
+.solver-backup-box {
+  margin-top: 0.85rem;
+  padding: 0.8rem 0.9rem;
+  border-radius: 12px;
+  border: 1px dashed var(--accent-primary);
+  background: var(--bg-primary);
+}
+.solver-backup-title {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--accent-primary);
+  margin-bottom: 0.45rem;
+}

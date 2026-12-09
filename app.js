@@ -80,34 +80,1641 @@ function delRev(rawKey) {
   delete revealedMap[ansKey(rawKey)];
 }
 
+let activeModePage = localStorage.getItem('gsat_active_page') || 'year'; // 'year' | 'solver'
+let solverQuestionText = '';
+let solverQuestionType = '詞彙題';
+let solverPromptText = '';
+let solverSolutionPaste = '';
+let solvedPackCache = null;
+let solverUploadedImageDataUrl = '';
+let solverUploadedImageName = '';
+let solverPhotoVisionPromptText = '';
+
+// 全螢幕解題視窗內的作答與子視圖狀態
+let solverModalAnswers = {};
+let solverModalRevealed = {};
+let solverSubView = { mode: 'main', qnum: null }; // 'main' | 'quiz' | 'sent' | 'disc'
+
 function renderYearSelector() {
   const sel = document.getElementById('yearSelector');
   if (!sel) return;
-  const keys = window.GSAT_YEAR_ORDER || Object.keys(window.GSAT_YEARS);
-  sel.innerHTML = keys.map(yk => {
-    const pack = window.GSAT_YEARS[yk];
-    const label = pack?.meta?.label || `${yk} 學測英文`;
-    return `<option value="${yk}" ${yk === currentYear ? 'selected' : ''}>📅 ${label}</option>`;
-  }).join('');
+  const yearKeys = window.GSAT_YEAR_ORDER || Object.keys(window.GSAT_YEARS);
+  const yearOptions = yearKeys.map(yk => {
+    const label = yk === '111' ? '111年學測' : (window.GSAT_YEARS[yk]?.meta?.label || `${yk}年學測`);
+    const selected = activeModePage === 'year' && yk === currentYear ? 'selected' : '';
+    return `<option value="year:${yk}" ${selected}>${label}</option>`;
+  });
+  const toolOptions = (window.GSAT_TOOLS || [{ id: 'solver', label: '幫我解題' }]).map(t => {
+    const selected = activeModePage === 'solver' && t.id === 'solver' ? 'selected' : '';
+    return `<option value="tool:${t.id}" ${selected}>${t.label}</option>`;
+  });
+  sel.innerHTML = yearOptions.join('') + toolOptions.join('');
 
   sel.onchange = () => {
-    const nextYear = sel.value;
-    if (!bindYearData(nextYear)) return;
+    const val = sel.value;
     window.speechSynthesis.cancel();
     resetTtsButtons();
+    if (val.startsWith('tool:')) {
+      activeModePage = 'solver';
+      localStorage.setItem('gsat_active_page', 'solver');
+      renderSolverPage();
+      return;
+    }
+    const nextYear = val.replace('year:', '');
+    activeModePage = 'year';
+    localStorage.setItem('gsat_active_page', 'year');
+    if (!bindYearData(nextYear)) return;
     currentSectionId = SECTIONS_META[0] ? SECTIONS_META[0].id : 'sec01_vocab';
     srsSelectedSections.clear();
+    setExamChromeVisible(true);
     renderYearSelector();
-  renderSectionNav();
+    renderSectionNav();
     renderMainContent();
     updateDueBadge();
-    const srsView = document.getElementById('viewSrs');
-    const bankView = document.getElementById('viewBank');
-    if (srsView && !srsView.classList.contains('hidden')) renderSrsView();
-    if (bankView && !bankView.classList.contains('hidden')) renderVocabBank();
   };
 }
 
+function setExamChromeVisible(visible) {
+  const secNav = document.getElementById('sectionNav');
+  const modeTabs = document.querySelector('.mode-tabs');
+  const viewSrs = document.getElementById('viewSrs');
+  const viewBank = document.getElementById('viewBank');
+  const viewPractice = document.getElementById('viewPractice');
+  if (secNav) secNav.classList.toggle('hidden', !visible);
+  if (modeTabs) modeTabs.classList.toggle('hidden', !visible);
+  if (!visible) {
+    if (viewSrs) viewSrs.classList.add('hidden');
+    if (viewBank) viewBank.classList.add('hidden');
+    if (viewPractice) viewPractice.classList.remove('hidden');
+  }
+}
+
+function buildPhotoToTextPrompt(qType) {
+  return `這是一張「${qType}」的考題照片。請幫我完整擷取照片中的所有文字（包含題號、題幹、選項或文章段落）；如果照片中有圖片、圖表、漫畫或表情符號等視覺元素，請用清楚客觀的繁體中文描述圖片內容與細節，整理成一段純文字讓我貼回自學系統使用。`;
+}
+
+function needsQuestionNumberRule(qType) {
+  return ['綜合測驗', '文意選填', '篇章結構', '閱讀測驗', '混合題'].includes(qType);
+}
+
+function extractByQuestionTypeFromFullExam(rawText, qType) {
+  const txt = String(rawText || '').replace(/\r\n/g, '\n');
+  const lines = txt.split('\n');
+  const findSectionSlice = (startPatterns, stopPatterns) => {
+    let startIdx = -1;
+    for (let i = 0; i < lines.length; i++) {
+      if (startPatterns.some(re => re.test(lines[i]))) {
+        startIdx = i;
+        break;
+      }
+    }
+    if (startIdx === -1) return '';
+    let endIdx = lines.length;
+    for (let j = startIdx + 1; j < lines.length; j++) {
+      if (stopPatterns.some(re => re.test(lines[j]))) {
+        endIdx = j;
+        break;
+      }
+    }
+    return lines.slice(startIdx, endIdx).join('\n').trim();
+  };
+
+  if (qType === '詞彙題') {
+    return findSectionSlice([/詞彙題/, /第\s*1\s*至\s*10\s*題/], [/綜合測驗/, /文意選填/, /第\s*11\s*至/]);
+  }
+  if (qType === '綜合測驗') {
+    return findSectionSlice([/綜合測驗/, /第\s*11\s*至\s*20\s*題/], [/文意選填/, /篇章結構/, /第\s*21\s*至/]);
+  }
+  if (qType === '文意選填') {
+    return findSectionSlice([/文意選填/, /第\s*21\s*至\s*30\s*題/], [/篇章結構/, /閱讀測驗/, /第\s*31\s*至/]);
+  }
+  if (qType === '篇章結構') {
+    return findSectionSlice([/篇章結構/, /第\s*31\s*至\s*34\s*題/], [/閱讀測驗/, /混合題/, /第\s*35\s*至/]);
+  }
+  if (qType === '閱讀測驗') {
+    return findSectionSlice([/閱讀測驗/, /第\s*35\s*至\s*46\s*題/], [/混合題/, /第貳部分/, /第參部分/, /第\s*47\s*至/]);
+  }
+  if (qType === '混合題') {
+    return findSectionSlice([/混合題/, /第貳部分/, /第\s*47\s*至\s*50\s*題/], [/第參部分/, /中譯英/]);
+  }
+  if (qType === '中譯英') {
+    return findSectionSlice([/中譯英/], [/英文作文/, /二、英文作文/]);
+  }
+  if (qType === '英文作文') {
+    return findSectionSlice([/英文作文/, /二、英文作文/], []);
+  }
+  return txt.trim();
+}
+
+async function runImageOcrToText(file, statusEl, inputTa) {
+  if (typeof window.Tesseract === 'undefined') {
+    statusEl.textContent = '⚠️ 目前無法載入網頁端 OCR 辨識器，請改用下方「Gemini 拍照轉文字備案」。';
+    return;
+  }
+  statusEl.textContent = '🔍 正在辨識照片中的文字（英／中），請稍候...';
+  try {
+    const worker = await window.Tesseract.createWorker('eng+chi_tra');
+    const ret = await worker.recognize(file);
+    await worker.terminate();
+    const recognized = (ret && ret.data && ret.data.text ? ret.data.text : '').trim();
+    if (recognized) {
+      solverQuestionText = solverQuestionText
+        ? `${solverQuestionText}\n\n--- 照片辨識內容 ---\n${recognized}`
+        : recognized;
+      inputTa.value = solverQuestionText;
+      statusEl.textContent = '✅ 照片文字辨識完成！若照片有圖畫或情境圖，建議搭配下方「Gemini 拍照轉文字備案」補充畫面敘述。';
+    } else {
+      statusEl.textContent = '⚠️ 未辨識出明顯文字，建議改用下方「Gemini 拍照轉文字備案」。';
+    }
+  } catch (err) {
+    statusEl.textContent = '⚠️ 照片文字辨識失敗，請改用下方「Gemini 拍照轉文字備案」取得文字與圖片敘述。';
+  }
+}
+
+async function extractPdfTextByType(file, qType) {
+  if (typeof window.pdfjsLib === 'undefined') {
+    throw new Error('目前無法載入 PDF 解析器，請改用文字檔或貼上內容。');
+  }
+  if (window.pdfjsLib.GlobalWorkerOptions && !window.pdfjsLib.GlobalWorkerOptions.workerSrc) {
+    window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  }
+  const buf = await file.arrayBuffer();
+  const pdf = await window.pdfjsLib.getDocument({ data: buf }).promise;
+  let allPagesText = '';
+  for (let p = 1; p <= pdf.numPages; p++) {
+    const page = await pdf.getPage(p);
+    const tc = await page.getTextContent();
+    const pageStr = tc.items.map(it => it.str).join(' ');
+    allPagesText += `\n[第${p}頁]\n${pageStr}`;
+  }
+  const extracted = extractByQuestionTypeFromFullExam(allPagesText, qType);
+  return extracted || allPagesText.trim();
+}
+
+async function extractDocxTextByType(file, qType) {
+  if (typeof window.mammoth === 'undefined') {
+    throw new Error('目前無法載入 Word 解析器，請改用 .txt 或 PDF 檔。');
+  }
+  const buf = await file.arrayBuffer();
+  const res = await window.mammoth.extractRawText({ arrayBuffer: buf });
+  const fullTxt = res && res.value ? res.value : '';
+  const extracted = extractByQuestionTypeFromFullExam(fullTxt, qType);
+  return extracted || fullTxt.trim();
+}
+
+function extractDetectedLv36Words(text) {
+  if (typeof window.lookupCeecLevel !== 'function') return [];
+  const seen = new Set();
+  const res = [];
+  const tokens = String(text || '').match(/[A-Za-z]+/g) || [];
+  for (const tok of tokens) {
+    const info = window.lookupCeecLevel(tok);
+    if (info && info.level >= 3 && info.level <= 6 && !seen.has(info.lemma)) {
+      seen.add(info.lemma);
+      res.push(`${info.lemma} (${info.tag})`);
+    }
+  }
+  return res;
+}
+
+function getSchemaHintByType(qType) {
+  switch (qType) {
+    case '詞彙題':
+      return `{
+  "kind": "single_q",
+  "title": "詞彙題精讀與解析",
+  "questions": [
+    {
+      "num": 1,
+      "fullSentence": "完整英文句子（填入正解後的完整句）",
+      "displayStem": "含 _______ 挖空的英文題幹",
+      "zhTranslation": "完整中文翻譯",
+      "options": [
+        {"key": "A", "text": "選項A", "zh": "中文釋義"},
+        {"key": "B", "text": "選項B", "zh": "中文釋義"},
+        {"key": "C", "text": "選項C", "zh": "中文釋義"},
+        {"key": "D", "text": "選項D", "zh": "中文釋義"}
+      ],
+      "answer": "A",
+      "chunks": [{"text": "意群片段", "role": "句法角色", "type": "c1"}],
+      "grammarNote": "文法與搭配詞重點",
+      "discourseNote": "語境與解題線索解析",
+      "vocab": [
+        {
+          "word": "單字原形",
+          "syllables": "音-節",
+          "pos": "詞性",
+          "cefr": "Lv. 4",
+          "zh": "中文釋義",
+          "collocations": ["搭配詞 1", "搭配詞 2"],
+          "context": "例句"
+        }
+      ]
+    }
+  ]
+}`;
+    case '綜合測驗':
+      return `{
+  "kind": "cloze",
+  "title": "綜合測驗精讀與解析",
+  "fullPassageAudio": "填入正解後的完整文章朗讀文字",
+  "paragraphs": [
+    {"num": 1, "text": "第一段文字，空格務必用 {{11}} 格式標示（對應題號）"}
+  ],
+  "questions": [
+    {
+      "num": 11,
+      "answer": "A",
+      "answerText": "正確選項文字",
+      "contextSnippet": "題目所在語境（空格用 [ 11 ] 標示）",
+      "options": [{"key": "A", "text": "選項", "zh": "中譯"}],
+      "explanation": "解題關鍵說明"
+    }
+  ],
+  "sentences": [
+    {
+      "pNum": 1, "sNum": 1,
+      "en": "完整英文句子", "zh": "中文翻譯",
+      "chunks": [{"text": "意群片段", "role": "句法角色", "type": "c1"}],
+      "grammar": "文法重點",
+      "vocab": [{"word": "單字原形", "syllables": "音-節", "pos": "詞性", "cefr": "Lv. 4", "zh": "中譯", "collocations": ["搭配詞"], "context": "例句"}]
+    }
+  ],
+  "discourseAnalysis": {
+    "overallStructure": "全篇宏觀架構說明",
+    "paragraphsBreakdown": [{"paraTitle": "段落標題", "internalLogic": "段落內部邏輯"}]
+  }
+}`;
+    case '文意選填':
+    case '篇章結構':
+      return `{
+  "kind": "${qType === '篇章結構' ? 'discourse' : 'banked'}",
+  "title": "${qType}精讀與解析",
+  "fullPassageAudio": "填入正解後的完整文章朗讀文字",
+  "sharedOptions": [{"key": "A", "text": "${qType === '篇章結構' ? '完整句子選項' : '單字或片語選項'}", "pos": "詞性", "zh": "中譯"}],
+  "paragraphs": [{"num": 1, "text": "段落文字，空格務必用 {{21}} 格式標示（對應題號）"}],
+  "questions": [
+    {
+      "num": 21,
+      "answer": "A",
+      "answerText": "${qType === '篇章結構' ? '(A) 完整句子選項' : '選項文字'}",
+      "contextSnippet": "題目所在語境（空格用 [ 21 ] 標示）",
+      "options": [{"key": "A", "text": "選項", "zh": "中譯"}],
+      "explanation": "解題關鍵說明"
+    }
+  ],
+  "sentences": [
+    {
+      "pNum": 1, "sNum": 1,
+      "en": "完整英文句子", "zh": "中文翻譯",
+      "chunks": [{"text": "意群片段", "role": "句法角色", "type": "c1"}],
+      "grammar": "文法重點",
+      "vocab": [{"word": "單字原形", "syllables": "音-節", "pos": "詞性", "cefr": "Lv. 4", "zh": "中譯", "collocations": ["搭配詞"], "context": "例句"}]
+    }
+  ],
+  "discourseAnalysis": {
+    "overallStructure": "全篇宏觀架構說明",
+    "paragraphsBreakdown": [{"paraTitle": "段落標題", "internalLogic": "段落內部邏輯"}]
+  }
+}`;
+    case '閱讀測驗':
+      return `{
+  "kind": "reading",
+  "title": "閱讀測驗精讀與解析",
+  "fullPassageAudio": "全文朗讀文字",
+  "paragraphs": [{"num": 1, "text": "段落內容"}],
+  "questions": [
+    {
+      "num": 35,
+      "answer": "A",
+      "answerText": "(A)",
+      "stem": "英文題幹",
+      "stemZh": "題幹中譯",
+      "options": [{"key": "A", "text": "選項", "zh": "中譯"}],
+      "explanation": "解題關鍵說明"
+    }
+  ],
+  "sentences": [
+    {
+      "pNum": 1, "sNum": 1,
+      "en": "英文句子", "zh": "中文翻譯",
+      "chunks": [{"text": "意群片段", "role": "句法角色", "type": "c1"}],
+      "grammar": "文法重點",
+      "vocab": [{"word": "單字原形", "syllables": "音-節", "pos": "詞性", "cefr": "Lv. 4", "zh": "中譯", "collocations": ["搭配詞"], "context": "例句"}]
+    }
+  ],
+  "discourseAnalysis": {
+    "overallStructure": "全篇宏觀架構說明",
+    "paragraphsBreakdown": [{"paraTitle": "段落標題", "internalLogic": "段落內部邏輯"}]
+  }
+}`;
+    case '混合題':
+      return `{
+  "kind": "hybrid",
+  "title": "混合題精讀與解析",
+  "fullPassageAudio": "全文朗讀文字",
+  "paragraphs": [{"num": 1, "text": "段落內容"}],
+  "questions": [
+    {
+      "num": 47,
+      "qType": "fill_blank",
+      "answerText": "參考答案",
+      "stem": "題目說明（qType 可為 fill_blank 填空 / short_answer 簡答 / multi_choice 多選）",
+      "stemZh": "題意中譯",
+      "fields": [{"id": "f1", "label": "空格 1：", "placeholder": "請輸入單字"}],
+      "options": [{"key": "A", "text": "若為 multi_choice 多選題則填選項", "zh": "中譯"}],
+      "answer": ["A"],
+      "explanation": "解題關鍵說明"
+    }
+  ],
+  "sentences": [
+    {
+      "pNum": 1, "sNum": 1,
+      "en": "英文句子", "zh": "中文翻譯",
+      "chunks": [{"text": "意群片段", "role": "句法角色", "type": "c1"}],
+      "grammar": "文法重點",
+      "vocab": [{"word": "單字原形", "syllables": "音-節", "pos": "詞性", "cefr": "Lv. 4", "zh": "中譯", "collocations": ["搭配詞"], "context": "例句"}]
+    }
+  ],
+  "discourseAnalysis": {
+    "overallStructure": "全篇宏觀架構說明",
+    "paragraphsBreakdown": [{"paraTitle": "段落標題", "internalLogic": "段落內部邏輯"}]
+  }
+}`;
+    case '中譯英':
+      return `{
+  "kind": "translation",
+  "title": "中譯英精讀與解析",
+  "items": [
+    {
+      "num": 1,
+      "points": 4,
+      "zhPrompt": "中文原題",
+      "sampleAnswers": [
+        {"label": "參考譯文 A（標準高分版）", "en": "英文參考譯文"},
+        {"label": "參考譯文 B（同義替換版）", "en": "另一組英文參考譯文"}
+      ],
+      "chunks": [{"text": "意群片段", "role": "句法角色", "type": "c1"}],
+      "grammarNote": "文法與句型解析",
+      "discourseNote": "中翻英斷句與避錯解析",
+      "vocab": [{"word": "單字原形", "syllables": "音-節", "pos": "詞性", "cefr": "Lv. 4", "zh": "中譯", "collocations": ["搭配詞"], "context": "例句"}]
+    }
+  ]
+}`;
+    case '英文作文':
+      return `{
+  "kind": "essay",
+  "title": "英文作文精讀與解析",
+  "prompt": "作文題目與引導說明",
+  "vocabCategories": [{"category": "實用詞彙與短句", "items": [{"en": "phrase", "zh": "中譯"}]}],
+  "patternCategories": [{"category": "高分句型", "items": [{"pattern": "句型結構", "example": "例句", "zh": "中譯"}]}],
+  "outlineGuide": {
+    "reminder": "寫作架構提醒",
+    "para1": ["第一段寫作重點"],
+    "para2": ["第二段寫作重點"]
+  },
+  "models": [
+    {
+      "id": "m1",
+      "levelTag": "範文一（基礎高分版）",
+      "para1Plain": "第一段純英文",
+      "para1Formatted": "第一段英文（轉承詞加粗、套用句型用 <mark> 標示）",
+      "para1Zh": "第一段中譯",
+      "para2Plain": "第二段純英文",
+      "para2Formatted": "第二段英文",
+      "para2Zh": "第二段中譯"
+    }
+  ],
+  "sentences": [
+    {
+      "modelId": "m1", "modelTitle": "範文一", "pNum": 1, "sNum": 1,
+      "en": "英文句子", "zh": "中文翻譯",
+      "chunks": [{"text": "意群片段", "role": "句法角色", "type": "c1"}],
+      "grammar": "文法重點",
+      "vocab": [{"word": "單字原形", "syllables": "音-節", "pos": "詞性", "cefr": "Lv. 4", "zh": "中譯", "collocations": ["搭配詞"], "context": "例句"}]
+    }
+  ],
+  "discourseAnalysis": {
+    "overallStructure": "全篇寫作架構說明",
+    "paragraphsBreakdown": [{"paraTitle": "段落架構", "internalLogic": "段落邏輯"}]
+  }
+}`;
+    default: // 一般文章
+      return `{
+  "kind": "article",
+  "title": "一般文章精讀解說",
+  "fullPassageAudio": "全文朗讀文字",
+  "paragraphs": [{"num": 1, "text": "文章段落內容"}],
+  "questions": [],
+  "sentences": [
+    {
+      "pNum": 1, "sNum": 1,
+      "en": "英文句子", "zh": "中文翻譯",
+      "chunks": [{"text": "意群片段", "role": "句法角色", "type": "c1"}],
+      "grammar": "文法重點",
+      "vocab": [{"word": "單字原形", "syllables": "音-節", "pos": "詞性", "cefr": "Lv. 4", "zh": "中譯", "collocations": ["搭配詞"], "context": "例句"}]
+    }
+  ],
+  "discourseAnalysis": {
+    "overallStructure": "全篇宏觀架構與主旨脈絡",
+    "paragraphsBreakdown": [{"paraTitle": "段落標題", "internalLogic": "段落功能與邏輯"}]
+  }
+}`;
+  }
+}
+
+function buildSolverPrompt(qType, rawQuestion) {
+  const detected = extractDetectedLv36Words(rawQuestion);
+  const detectedHint = detected.length > 0
+    ? `系統已依據《高中英文參考詞彙表（111學年度起適用）》初步比對出題目中出現的 Lv. 3 ～ Lv. 6 詞彙參考：${detected.slice(0, 60).join(', ')}。請務必逐一核對詞性與大考中心六級表（Lv. 1 ~ Lv. 6），僅將屬於 Lv. 3 ～ Lv. 6 的單字納入 vocab 陣列，並將等級欄位標註為 "Lv. 3"、"Lv. 4"、"Lv. 5" 或 "Lv. 6"。`
+    : `請嚴格依據大考中心《高中英文參考詞彙表（111學年度起適用）》判定詞彙級別（第一級至第六級，簡稱 Lv. 1 ~ Lv. 6），僅收錄屬於 Lv. 3 ～ Lv. 6 的高中核心單字，並標註 "Lv. 3" ～ "Lv. 6"。`;
+
+  const modeInstruction = qType === '一般文章'
+    ? `本題型為「一般文章」：請套用 111 年學測閱讀測驗的【逐句解說】與【篇章解說】格式，但「不要」出考題（questions 陣列請留空 []）。`
+    : `本題型為「${qType}」：請完全比照 111 年學測同題型的解題深度、作答結構、逐句拆解（含中譯、意群切分 chunks、文法說明與 Lv. 3 ～ Lv. 6 單字）與篇章／解題邏輯解說輸出。`;
+
+  return `你是一位專業的台灣高中學測英文解題老師。請根據下方學生提供的題目內容，產生完全對齊 111 年學測自學系統格式的解題資料。
+
+【題型類別】${qType}
+【詞彙等級規範】${detectedHint}
+【題型輸出要求】${modeInstruction}
+
+請只輸出一個合法的 JSON 物件（不要加上多餘的前言或結語，若使用程式碼區塊請用 json），結構如下：
+${getSchemaHintByType(qType)}
+
+【學生輸入的題目內容】
+${rawQuestion}`;
+}
+
+function filterVocabLv36(rawVocab) {
+  if (!Array.isArray(rawVocab)) return [];
+  return rawVocab.filter(v => {
+    if (!v || !v.word) return false;
+    const lvInfo = typeof window.lookupCeecLevel === 'function' ? window.lookupCeecLevel(v.word) : null;
+    if (lvInfo) {
+      if (lvInfo.level < 3 || lvInfo.level > 6) return false;
+      v.cefr = lvInfo.tag;
+      return true;
+    }
+    const tagStr = String(v.cefr || '');
+    const m = tagStr.match(/Lv\.\s*([3-6])/i);
+    if (m) {
+      v.cefr = `Lv. ${m[1]}`;
+      return true;
+    }
+    return false;
+  });
+}
+
+function normalizeSolvedData(rawInput) {
+  let cleaned = String(rawInput || '').trim();
+  const fenceMatch = cleaned.match(/```(?:json|javascript|js)?\s*([\s\S]*?)```/i);
+  if (fenceMatch) {
+    cleaned = fenceMatch[1].trim();
+  }
+  const firstBrace = cleaned.indexOf('{');
+  const lastBrace = cleaned.lastIndexOf('}');
+  if (firstBrace !== -1 && lastBrace !== -1 && lastBrace > firstBrace) {
+    cleaned = cleaned.slice(firstBrace, lastBrace + 1);
+  }
+
+  let parsed = null;
+  try {
+    parsed = JSON.parse(cleaned);
+  } catch (e) {
+    try {
+      parsed = (new Function('return (' + cleaned + ')'))();
+    } catch (e2) {
+      throw new Error('無法解析解題內容格式，請確認貼上的內容為有效的 JSON 或物件格式。');
+    }
+  }
+
+  if (!parsed || typeof parsed !== 'object') {
+    throw new Error('解題內容必須是物件格式。');
+  }
+
+  const qType = solverQuestionType;
+  const sentences = Array.isArray(parsed.sentences) ? parsed.sentences : [];
+  const normalizedSentences = sentences.map((s, idx) => ({
+    modelId: s.modelId || 'm1',
+    modelTitle: s.modelTitle || '示範範文',
+    pNum: s.pNum || 1,
+    sNum: s.sNum || (idx + 1),
+    en: s.en || '',
+    zh: s.zh || '',
+    chunks: Array.isArray(s.chunks) && s.chunks.length > 0
+      ? s.chunks
+      : [{ text: s.en || '', role: '完整語意句', type: 'c1' }],
+    grammar: s.grammar || '請留意本句核心句構與詞彙搭配。',
+    vocab: filterVocabLv36(s.vocab)
+  }));
+
+  const rawQuestions = Array.isArray(parsed.questions) ? parsed.questions : [];
+  const normalizedQuestions = qType === '一般文章'
+    ? []
+    : rawQuestions.map((q, idx) => ({
+        ...q,
+        num: q.num || (idx + 1),
+        vocab: filterVocabLv36(q.vocab)
+      }));
+
+  const rawTransItems = Array.isArray(parsed.items)
+    ? parsed.items
+    : (Array.isArray(parsed.translationItems) ? parsed.translationItems : []);
+  const normalizedTransItems = rawTransItems.map((t, idx) => ({
+    num: t.num || (idx + 1),
+    points: t.points || 4,
+    zhPrompt: t.zhPrompt || t.stem || '',
+    sampleAnswers: Array.isArray(t.sampleAnswers) && t.sampleAnswers.length > 0
+      ? t.sampleAnswers
+      : [{ label: '參考譯文', en: t.answerText || t.en || '' }],
+    chunks: Array.isArray(t.chunks) && t.chunks.length > 0
+      ? t.chunks
+      : [{ text: t.sampleAnswers?.[0]?.en || '', role: '核心句構', type: 'c1' }],
+    grammarNote: t.grammarNote || t.explanation || '',
+    discourseNote: t.discourseNote || t.explanation || '',
+    vocab: filterVocabLv36(t.vocab)
+  }));
+
+  const isBankedOrDisc = qType === '文意選填' || qType === '篇章結構';
+  const isSentenceOpts = qType === '篇章結構';
+  const isReadingComp = qType === '閱讀測驗';
+  const isHybrid = qType === '混合題';
+  const isArticleOnly = qType === '一般文章';
+
+  const paragraphs = Array.isArray(parsed.paragraphs) && parsed.paragraphs.length > 0
+    ? parsed.paragraphs
+    : (parsed.fullPassageAudio || parsed.fullText
+        ? [{ num: 1, text: parsed.fullPassageAudio || parsed.fullText }]
+        : []);
+
+  return {
+    title: parsed.title || `「${qType}」精讀與解題`,
+    qType,
+    isSingleQ: qType === '詞彙題',
+    isPassageLike: qType === '綜合測驗' || isBankedOrDisc || isReadingComp || isHybrid || isArticleOnly,
+    isDelayedReveal: isBankedOrDisc,
+    isSentenceOptions: isSentenceOpts,
+    isReadingComp,
+    isHybrid,
+    isArticleOnly,
+    isTranslation: qType === '中譯英',
+    isEssay: qType === '英文作文',
+    fullPassageAudio: parsed.fullPassageAudio || parsed.fullText || solverQuestionText,
+    sharedOptions: Array.isArray(parsed.sharedOptions) ? parsed.sharedOptions : [],
+    paragraphs,
+    questions: normalizedQuestions,
+    transItems: normalizedTransItems,
+    essayData: parsed,
+    sentences: normalizedSentences,
+    discourseAnalysis: parsed.discourseAnalysis || {
+      overallStructure: '請參考下方逐句拆解與段落邏輯分析。',
+      paragraphsBreakdown: []
+    }
+  };
+}
+
+function renderSolvedVocabCardsHTML(vocabList) {
+  if (!Array.isArray(vocabList) || vocabList.length === 0) {
+    return `<div style="font-size:0.86rem; color:var(--text-muted); padding:0.35rem 0;">（本句無符合大考中心 Lv. 3 ～ Lv. 6 之單字）</div>`;
+  }
+  return vocabList.map(v => `
+    <div class="vocab-item-card">
+      <div class="vocab-top">
+        <div>
+          <span class="word-title">${v.word}</span>
+          <span class="syllables">${v.syllables || v.word}</span>
+          <span style="font-size:0.85rem; color:var(--text-secondary);">(${v.pos || 'n./v.'})</span>
+          <span class="cefr-tag">${v.cefr}</span>
+        </div>
+        <button class="tts-btn" data-speak="${escapeAttr(v.word)}">🔊 單字</button>
+      </div>
+      <div style="font-weight:600;">${v.zh || ''}</div>
+      ${Array.isArray(v.collocations) && v.collocations.length > 0 ? `
+        <div class="collocation-box">
+          <strong>高頻搭配與語塊：</strong>${v.collocations.join(' ／ ')}
+        </div>
+      ` : ''}
+      ${v.context ? `
+        <div style="margin-top:0.45rem; font-size:0.9rem; display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+          <span><em>Ex:</em> ${v.context}</span>
+          <button class="tts-btn" data-speak="${escapeAttr(v.context)}">🔊 例句</button>
+        </div>
+      ` : ''}
+    </div>
+  `).join('');
+}
+
+function renderSolvedSentSubViewHTML(data, filterQNum = null) {
+  let targetSentences = data.sentences || [];
+  let extraSingleQHTML = '';
+
+  if (data.isSingleQ) {
+    const qs = filterQNum
+      ? (data.questions || []).filter(q => q.num === filterQNum)
+      : (data.questions || []);
+    extraSingleQHTML = qs.map(q => {
+      const fullSent = q.fullSentence || q.stem || '';
+      const chunksHTML = (q.chunks || []).map(c => `
+        <span class="chunk-seg ${c.type || 'c1'}">
+          <span class="chunk-tag">${c.role || '語意區塊'}</span>
+          ${c.text}
+        </span>
+      `).join(' / ');
+      return `
+        <div class="sent-breakdown-card" style="margin-bottom:0.95rem;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.45rem;">
+            <span class="q-badge">第 ${q.num} 題・完整原句</span>
+            <button class="tts-btn" data-speak="${escapeAttr(fullSent)}">🔊 朗讀整句</button>
+          </div>
+          <div style="font-weight:700; margin-bottom:0.55rem;">${fullSent}</div>
+          <div class="sentence-zh-box"><strong>🇹🇼 中譯：</strong>${q.zhTranslation || ''}</div>
+          <div class="panel-section-title"><span>① 意群切分 (Chunking) 與文法結構</span></div>
+          <div class="chunk-box">${chunksHTML}</div>
+          <div style="font-size:0.93rem; margin-bottom:0.95rem; line-height:1.65;">${q.grammarNote || ''}</div>
+          <div class="panel-section-title"><span>② 核心單字（Lv. 3 ～ Lv. 6）與搭配詞</span></div>
+          ${renderSolvedVocabCardsHTML(q.vocab)}
+        </div>
+      `;
+    }).join('');
+  } else if (data.isTranslation) {
+    const items = filterQNum
+      ? (data.transItems || []).filter(t => t.num === filterQNum)
+      : (data.transItems || []);
+    extraSingleQHTML = items.map(t => {
+      const chunksHTML = (t.chunks || []).map(c => `
+        <span class="chunk-seg ${c.type || 'c1'}">
+          <span class="chunk-tag">${c.role || '句構'}</span>
+          ${c.text}
+        </span>
+      `).join(' / ');
+      const samplesHTML = (t.sampleAnswers || []).map(sa => `
+        <div style="margin-bottom:0.45rem;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+            <span style="font-size:0.78rem; font-weight:800; color:var(--accent-primary);">${sa.label || '參考譯文'}</span>
+            <button class="tts-btn" data-speak="${escapeAttr(sa.en)}">🔊 朗讀</button>
+          </div>
+          <div style="font-weight:700;">${sa.en}</div>
+        </div>
+      `).join('');
+      return `
+        <div class="sent-breakdown-card" style="margin-bottom:0.95rem;">
+          <div class="q-header"><span class="q-badge">中譯英 第 ${t.num} 題・逐句解說</span></div>
+          <div class="sentence-zh-box" style="margin-bottom:0.65rem;"><strong>🇹🇼 原題：</strong>${t.zhPrompt}</div>
+          ${samplesHTML}
+          <div class="panel-section-title"><span>① 意群切分 (Chunking) 與核心句型</span></div>
+          <div class="chunk-box">${chunksHTML}</div>
+          <div style="font-size:0.93rem; margin-bottom:0.95rem; line-height:1.65;">${t.grammarNote || ''}</div>
+          <div class="panel-section-title"><span>② 核心單字（Lv. 3 ～ Lv. 6）與搭配詞</span></div>
+          ${renderSolvedVocabCardsHTML(t.vocab)}
+        </div>
+      `;
+    }).join('');
+  }
+
+  const passageSentsHTML = targetSentences.map(s => {
+    const chunksHTML = (s.chunks || []).map(c => `
+      <span class="chunk-seg ${c.type || 'c1'}">
+        <span class="chunk-tag">${c.role || '語意區塊'}</span>
+        ${c.text}
+      </span>
+    `).join(' / ');
+
+    return `
+      <div class="sent-breakdown-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.45rem; gap:0.5rem; flex-wrap:wrap;">
+          <span class="q-badge">${data.isEssay ? `${s.modelTitle}・` : ''}第 ${s.pNum} 段・第 ${s.sNum} 句</span>
+          <button class="tts-btn" data-speak="${escapeAttr(s.en)}">🔊 朗讀本句</button>
+        </div>
+        <div style="font-weight:700; margin-bottom:0.55rem; color:var(--text-primary);">${s.en}</div>
+        <div class="sentence-zh-box"><strong>🇹🇼 中譯：</strong>${s.zh}</div>
+        <div class="chunk-box">${chunksHTML}</div>
+        <div style="font-size:0.9rem; margin-bottom:0.75rem; line-height:1.6;"><strong>文法與句構重點：</strong>${s.grammar}</div>
+        <div style="font-size:0.84rem; font-weight:800; color:var(--accent-primary); margin-bottom:0.35rem;">Lv. 3 ～ Lv. 6單字：</div>
+        ${renderSolvedVocabCardsHTML(s.vocab)}
+      </div>
+    `;
+  }).join('');
+
+  return `
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.9rem; flex-wrap:wrap; gap:0.5rem;">
+      <button type="button" class="toggle-pill" data-subview-back="main">← 返回題目作答頁</button>
+      <span class="q-badge">🔍 逐句解說（單字 Lv. 3 ～ Lv. 6 ＋ 意群句構）</span>
+    </div>
+    ${extraSingleQHTML}
+    ${passageSentsHTML}
+  `;
+}
+
+function renderSolvedDiscSubViewHTML(data, filterQNum = null) {
+  let contentHTML = '';
+
+  if (data.isSingleQ) {
+    const qs = filterQNum
+      ? (data.questions || []).filter(q => q.num === filterQNum)
+      : (data.questions || []);
+    contentHTML = qs.map(q => `
+      <div class="discourse-card" style="border-left: 4px solid var(--accent-primary); margin-bottom:0.85rem;">
+        <div class="discourse-role-badge">第 ${q.num} 題・句間邏輯與解題線索</div>
+        <div style="font-size:0.96rem; line-height:1.7;">${q.discourseNote || ''}</div>
+      </div>
+      <div class="sent-breakdown-card" style="margin-bottom:0.95rem;">
+        <div style="font-weight:700; margin-bottom:0.45rem;">${q.fullSentence || q.stem || ''}</div>
+        <div class="sentence-zh-box" style="margin-bottom:0;">${q.zhTranslation || ''}</div>
+      </div>
+    `).join('');
+  } else if (data.isTranslation) {
+    const items = filterQNum
+      ? (data.transItems || []).filter(t => t.num === filterQNum)
+      : (data.transItems || []);
+    contentHTML = items.map(t => `
+      <div class="discourse-card" style="border-left: 4px solid var(--accent-primary); margin-bottom:0.85rem;">
+        <div class="discourse-role-badge">中譯英 第 ${t.num} 題・斷句與避錯解析</div>
+        <div style="font-size:0.96rem; line-height:1.7;">${t.discourseNote || ''}</div>
+      </div>
+      <div class="sent-breakdown-card" style="margin-bottom:0.95rem;">
+        <div class="sentence-zh-box" style="margin-bottom:0.55rem;"><strong>🇹🇼 中文題目：</strong>${t.zhPrompt}</div>
+        <div style="font-weight:700; color:var(--success-text);">✅ 標準譯文：${t.sampleAnswers?.[0]?.en || ''}</div>
+      </div>
+    `).join('');
+  } else {
+    const da = data.discourseAnalysis || {};
+    const parasBreakdown = Array.isArray(da.paragraphsBreakdown)
+      ? da.paragraphsBreakdown.map(pb => `
+          <div class="discourse-card">
+            <div style="font-weight:800; color:var(--accent-primary); margin-bottom:0.3rem;">${pb.paraTitle || ''}</div>
+            <div style="font-size:0.92rem; line-height:1.65;">${pb.internalLogic || ''}</div>
+          </div>
+        `).join('')
+      : '';
+
+    contentHTML = `
+      <div class="discourse-card" style="border-left: 4px solid var(--accent-primary);">
+        <div class="discourse-role-badge">全篇宏觀架構</div>
+        <div style="font-size:0.95rem; line-height:1.65;">${da.overallStructure || ''}</div>
+      </div>
+      ${parasBreakdown}
+    `;
+  }
+
+  return `
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.9rem; flex-wrap:wrap; gap:0.5rem;">
+      <button type="button" class="toggle-pill" data-subview-back="main">← 返回題目作答頁</button>
+      <span class="q-badge">🧭 篇章／語境邏輯解說</span>
+    </div>
+    ${contentHTML}
+  `;
+}
+
+function renderSolvedQuestionDrillSubViewHTML(data, qnum) {
+  const q = (data.questions || []).find(item => item.num === qnum);
+  if (!q) {
+    return `<button type="button" class="toggle-pill" data-subview-back="main">← 返回題目</button><p>找不到該題資料。</p>`;
+  }
+
+  const backBarHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.9rem; flex-wrap:wrap; gap:0.5rem;">
+      <button type="button" class="toggle-pill" data-subview-back="main">← 返回文章</button>
+      <span class="q-badge">第 ${q.num} 題 ✍ 作答與解析</span>
+    </div>
+  `;
+
+  if (data.isHybrid) {
+    const hRev = Boolean(solverModalRevealed[`hq_${q.num}`]);
+    const fVals = solverModalAnswers[`hf_${q.num}`] || {};
+    const mPicked = new Set(solverModalAnswers[`hm_${q.num}`] || []);
+    const ansSet = new Set(Array.isArray(q.answer) ? q.answer : []);
+    const stemZhHTML = (hRev && q.stemZh)
+      ? `<div class="sentence-zh-box" style="margin-top:0.55rem; margin-bottom:0;"><strong>🇹🇼 題意說明：</strong>${q.stemZh}</div>`
+      : '';
+
+    const fieldsHTML = (Array.isArray(q.fields) && q.fields.length > 0) ? `
+      <div class="sent-breakdown-card" style="margin-bottom:0.85rem;">
+        ${q.fields.map(f => `
+          <div class="hybrid-field-row">
+            <label style="font-size:0.9rem; font-weight:700; color:var(--accent-primary);">${f.label}</label>
+            <input type="text" class="hybrid-input solver-hf-inp" data-qnum="${q.num}" data-fid="${f.id}" value="${escapeAttr(fVals[f.id] || '')}" placeholder="${escapeAttr(f.placeholder || '請輸入答案')}">
+          </div>
+        `).join('')}
+      </div>
+    ` : '';
+
+    const multiOptsHTML = (Array.isArray(q.options) && q.options.length > 0) ? `
+      <div class="options-grid single-col">
+        ${q.options.map(opt => {
+          let cls = '';
+          if (hRev) {
+            if (ansSet.has(opt.key)) cls = 'correct';
+            else if (mPicked.has(opt.key)) cls = 'wrong';
+          } else if (mPicked.has(opt.key)) {
+            cls = 'multi-picked';
+          }
+          return `
+            <button type="button" class="opt-btn ${cls}" style="flex-direction:column; align-items:flex-start;" data-hm-q="${q.num}" data-hm-key="${opt.key}">
+              <span><strong>(${opt.key})</strong> ${opt.text}</span>
+              <span class="opt-zh ${hRev ? '' : 'hidden'}" style="font-size:0.85rem; display:block; margin-top:0.35rem; color:var(--text-secondary);">${opt.zh || ''}</span>
+            </button>
+          `;
+        }).join('')}
+      </div>
+    ` : '';
+
+    return `
+      ${backBarHTML}
+      <div class="sent-breakdown-card" style="margin-bottom:0.9rem;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.35rem;">
+          <span class="q-badge">第 ${q.num} 題</span>
+          <button class="tts-btn" data-speak="${escapeAttr(String(q.stem || '').replace(/<[^>]*>/g, ' '))}">🔊 朗讀題目</button>
+        </div>
+        <div style="font-weight:700; font-size:1.03rem; line-height:1.7;">${q.stem || ''}</div>
+        ${stemZhHTML}
+      </div>
+      ${fieldsHTML}
+      ${multiOptsHTML}
+      <button type="button" class="hybrid-submit-btn" data-hq-reveal="${q.num}">👁️ 核對參考答案與解題關鍵</button>
+      ${hRev ? `
+        <div style="background:var(--success-bg); color:var(--success-text); padding:0.7rem 0.9rem; border-radius:10px; margin-bottom:0.85rem; font-weight:800;">
+          🎯 參考答案：${q.answerText || ''}
+        </div>
+        <div style="font-size:0.94rem; background:var(--bg-tertiary); padding:0.9rem; border-radius:10px; border-left:4px solid var(--success-text); line-height:1.65;">
+          <strong>✅ 解題關鍵：</strong>${q.explanation || ''}
+        </div>
+      ` : ''}
+    `;
+  }
+
+  const isBanked = Boolean(data.isDelayedReveal);
+  const allBankedRevealed = Boolean(solverModalRevealed['all_banked']);
+  const chosenKey = solverModalAnswers[`pq_${q.num}`];
+  const isRevealed = isBanked ? allBankedRevealed : Boolean(chosenKey);
+
+  let promptCardHTML = '';
+  if (data.isReadingComp) {
+    const stemZhHTML = (isRevealed && q.stemZh)
+      ? `<div class="sentence-zh-box" style="margin-top:0.55rem; margin-bottom:0;"><strong>🇹🇼 題幹中譯：</strong>${q.stemZh}</div>`
+      : '';
+    promptCardHTML = `
+      <div class="sent-breakdown-card" style="margin-bottom:0.9rem;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.35rem;">
+          <span style="font-size:0.8rem; color:var(--text-muted); font-weight:700;">閱讀測驗題幹：</span>
+          <button class="tts-btn" data-speak="${escapeAttr(q.stem || '')}">🔊 朗讀題幹</button>
+        </div>
+        <div style="font-weight:700; font-size:1.04rem; line-height:1.7;">${q.stem || ''}</div>
+        ${stemZhHTML}
+      </div>
+    `;
+  } else {
+    let displaySnippet = q.contextSnippet || '';
+    if (isBanked && !isRevealed && chosenKey) {
+      const chosenOpt = (q.options || []).find(o => o.key === chosenKey) || (data.sharedOptions || []).find(o => o.key === chosenKey);
+      const chosenLabel = data.isSentenceOptions && chosenOpt ? `(${chosenOpt.key}) ${chosenOpt.text}` : (chosenOpt ? chosenOpt.text : '');
+      displaySnippet = displaySnippet.replace(/\[\s*\d+\s*\]/, `【 ${chosenLabel} 】`);
+    } else if (isRevealed) {
+      displaySnippet = displaySnippet.replace(/\[\s*\d+\s*\]/, `【 ${q.answerText || q.answer} 】`);
+    }
+    promptCardHTML = `
+      <div class="sent-breakdown-card" style="margin-bottom:0.9rem;">
+        <div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:0.3rem;">題目所在語境：</div>
+        <div style="font-weight:600; line-height:1.7;">${displaySnippet}</div>
+      </div>
+    `;
+  }
+
+  const optsToRender = (Array.isArray(q.options) && q.options.length > 0) ? q.options : (data.sharedOptions || []);
+
+  return `
+    ${backBarHTML}
+    ${promptCardHTML}
+    <div class="options-grid ${data.isSentenceOptions || data.isReadingComp ? 'single-col' : ''}">
+      ${optsToRender.map(opt => {
+        let cls = '';
+        if (isRevealed) {
+          if (opt.key === q.answer) cls = 'correct';
+          else if (opt.key === chosenKey) cls = 'wrong';
+        } else if (isBanked && opt.key === chosenKey) {
+          cls = 'selected';
+        }
+        const usedInOtherQ = isBanked && !isRevealed
+          ? (data.questions || []).find(otherQ => otherQ.num !== q.num && solverModalAnswers[`pq_${otherQ.num}`] === opt.key)
+          : null;
+        return `
+          <button type="button" class="opt-btn ${cls}" style="${data.isSentenceOptions || data.isReadingComp ? 'flex-direction:column; align-items:flex-start;' : ''}" data-pq-num="${q.num}" data-pq-key="${opt.key}">
+            <span>
+              <strong>(${opt.key})</strong> ${opt.text}
+              ${isRevealed && opt.pos ? `<small style="color:var(--text-muted); font-weight:600;">(${opt.pos})</small>` : ''}
+              ${usedInOtherQ ? `<span class="opt-used-tag">原用於第${usedInOtherQ.num}題・點選將自動移轉</span>` : ''}
+            </span>
+            <span class="opt-zh ${isRevealed ? '' : 'hidden'}" style="font-size:0.85rem; ${data.isSentenceOptions || data.isReadingComp ? 'display:block; margin-top:0.35rem; color:var(--text-secondary);' : ''}">${opt.zh || ''}</span>
+          </button>
+        `;
+      }).join('')}
+    </div>
+    ${isBanked && !isRevealed ? `
+      <div style="font-size:0.84rem; color:var(--text-secondary); background:var(--bg-tertiary); padding:0.65rem 0.85rem; border-radius:8px;">
+        💡 點選選項即可暫存答案並自動返回文章（可隨時重開改選）；全部填完後請點擊文章下方的 <strong>「📢 公布答案」</strong> 查看批改結果與解題關鍵。
+      </div>
+    ` : ''}
+    <div class="${isRevealed ? '' : 'hidden'}" style="font-size:0.94rem; background:var(--bg-tertiary); padding:0.9rem; border-radius:10px; border-left:4px solid var(--success-text); line-height:1.65;">
+      <strong>✅ 解題關鍵：</strong>${q.explanation || ''}
+    </div>
+  `;
+}
+
+function buildSolvedFullScreenHTML(data) {
+  if (solverSubView.mode === 'quiz' && solverSubView.qnum !== null) {
+    return renderSolvedQuestionDrillSubViewHTML(data, solverSubView.qnum);
+  }
+  if (solverSubView.mode === 'sent') {
+    return renderSolvedSentSubViewHTML(data, solverSubView.qnum);
+  }
+  if (solverSubView.mode === 'disc') {
+    return renderSolvedDiscSubViewHTML(data, solverSubView.qnum);
+  }
+
+  if (data.isSingleQ) {
+    const toolbarHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.85rem; flex-wrap:wrap; gap:0.5rem;">
+        <span style="font-size:0.85rem; color:var(--text-secondary); font-weight:600;">一、詞彙題（共 ${(data.questions || []).length} 題）</span>
+        <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+          <button type="button" class="reset-section-btn" id="btnSolverResetAll">🔄 重新作答</button>
+          <button type="button" class="toggle-pill" data-open-sub="sent">🔍 逐句解說</button>
+          <button type="button" class="toggle-pill" data-open-sub="disc">🧭 篇章解說</button>
+        </div>
+      </div>
+    `;
+
+    const qCards = (data.questions || []).map(q => {
+      const ansKey = solverModalAnswers[`sq_${q.num}`];
+      const isAnswered = Boolean(ansKey);
+      const fullSent = q.fullSentence || q.stem || '';
+      const dispStem = q.displayStem || q.stem || fullSent;
+      return `
+        <article class="card">
+          <div class="q-header">
+            <span class="q-badge">第 ${q.num} 題</span>
+            <button class="tts-btn" data-speak="${escapeAttr(fullSent)}">🔊 朗讀整句</button>
+          </div>
+          <div class="q-stem">${isAnswered ? fullSent : dispStem}</div>
+          <div class="sentence-zh-box ${isAnswered ? '' : 'hidden'}">
+            <strong>🇹🇼 句意：</strong>${q.zhTranslation || ''}
+          </div>
+          <div class="options-grid">
+            ${(q.options || []).map(opt => {
+              let extra = '';
+              if (isAnswered) {
+                if (opt.key === q.answer) extra = 'correct';
+                else if (opt.key === ansKey) extra = 'wrong';
+              }
+              return `
+                <button type="button" class="opt-btn ${extra}" data-sq-num="${q.num}" data-opt-key="${opt.key}">
+                  <span><strong>(${opt.key})</strong> ${opt.text}</span>
+                  <span class="opt-zh ${isAnswered ? '' : 'hidden'}" style="font-size:0.85rem;">${opt.zh || ''}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+          <div class="analysis-toggles">
+            <button type="button" class="toggle-pill" data-open-sub="sent" data-sub-q="${q.num}">🔍 逐句解說（單字＋意群句構）</button>
+            <button type="button" class="toggle-pill" data-open-sub="disc" data-sub-q="${q.num}">🧭 篇章／語境邏輯解說</button>
+          </div>
+        </article>
+      `;
+    }).join('');
+
+    return toolbarHTML + qCards;
+  }
+
+  if (data.isTranslation) {
+    const toolbarHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.85rem; flex-wrap:wrap; gap:0.5rem;">
+        <span style="font-size:0.85rem; color:var(--text-secondary); font-weight:600;">一、中譯英</span>
+        <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+          <button type="button" class="reset-section-btn" id="btnSolverResetAll">🔄 重新作答</button>
+          <button type="button" class="toggle-pill" data-open-sub="sent">🔍 逐句解說</button>
+          <button type="button" class="toggle-pill" data-open-sub="disc">🧭 篇章解說</button>
+        </div>
+      </div>
+    `;
+
+    const itemsHTML = (data.transItems || []).map(t => {
+      const savedDraft = solverModalAnswers[`tr_${t.num}`] || '';
+      const isRev = Boolean(solverModalRevealed[`tr_${t.num}`]);
+      const samplesHTML = (t.sampleAnswers || []).map(sa => `
+        <div class="sample-ans-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.3rem;">
+            <span style="font-size:0.8rem; font-weight:800; color:var(--success-text);">${sa.label || '參考譯文'}</span>
+            <button class="tts-btn" data-speak="${escapeAttr(sa.en)}">🔊 朗讀譯文</button>
+          </div>
+          <div style="font-weight:700; font-size:1.02rem; line-height:1.65;">${sa.en}</div>
+        </div>
+      `).join('');
+
+      return `
+        <article class="card">
+          <div class="q-header"><span class="q-badge">中譯英 第 ${t.num} 題（${t.points || 4}分）</span></div>
+          <div class="q-stem" style="font-weight:700; font-size:1.08rem;">${t.zhPrompt}</div>
+          <textarea class="writing-textarea solver-tr-ta" data-tr-num="${t.num}" placeholder="請在此輸入你的英文翻譯練習（完成後點擊下方「公布參考答案」核對）...">${escapeAttr(savedDraft)}</textarea>
+          <div class="${isRev ? '' : 'hidden'}" style="margin-bottom:0.85rem;">${samplesHTML}</div>
+          <div class="analysis-toggles">
+            <button type="button" class="reveal-btn ${isRev ? 'revealed' : ''}" data-reveal-tr="${t.num}">
+              ${isRev ? '✅ 已公布參考答案' : '📢 公布參考答案'}
+            </button>
+            <button type="button" class="toggle-pill" data-open-sub="sent" data-sub-q="${t.num}">🔍 逐句解說（單字＋意群句構）</button>
+            <button type="button" class="toggle-pill" data-open-sub="disc" data-sub-q="${t.num}">🧭 中翻英斷句與避錯解析</button>
+          </div>
+        </article>
+      `;
+    }).join('');
+
+    return toolbarHTML + itemsHTML;
+  }
+
+  if (data.isEssay) {
+    const ed = data.essayData || {};
+    const draft = solverModalAnswers['essay_draft'] || '';
+    const isRev = Boolean(solverModalRevealed['essay_model']);
+    const wc = countEnglishWords(draft);
+    const models = Array.isArray(ed.models) ? ed.models : [];
+
+    const vocabGuideHTML = Array.isArray(ed.vocabCategories) ? ed.vocabCategories.map(cat => `
+      <div style="margin-top:0.55rem;">
+        <div style="color:var(--text-primary);">${cat.category}：</div>
+        <ul class="essay-guide-list">
+          ${(cat.items || []).map(item => `<li>${item.en}（${item.zh}） <button type="button" class="mini-tts-btn" data-speak="${escapeAttr(item.en)}">🔊</button></li>`).join('')}
+        </ul>
+      </div>
+    `).join('') : '';
+
+    const patternGuideHTML = Array.isArray(ed.patternCategories) ? ed.patternCategories.map(cat => `
+      <div style="margin-top:0.55rem;">
+        <div style="font-weight:700; color:var(--text-primary);">${cat.category}：</div>
+        <ul class="essay-guide-list">
+          ${(cat.items || []).map(item => `<li><code>${item.pattern}</code>（${item.zh}）<br><span style="font-size:0.86rem; color:var(--text-secondary);">例：${item.example}</span></li>`).join('')}
+        </ul>
+      </div>
+    `).join('') : '';
+
+    const outlineGuideHTML = ed.outlineGuide ? `
+      <div style="font-size:0.86rem; color:var(--text-secondary); margin:0.4rem 0 0.65rem; line-height:1.6;">💡 ${ed.outlineGuide.reminder || ''}</div>
+      <div style="margin-top:0.45rem;"><div style="font-weight:800; color:var(--accent-primary);">第一段：</div><ul class="essay-guide-list">${(ed.outlineGuide.para1 || []).map(s => `<li>${s}</li>`).join('')}</ul></div>
+      <div style="margin-top:0.45rem;"><div style="font-weight:800; color:var(--accent-primary);">第二段：</div><ul class="essay-guide-list">${(ed.outlineGuide.para2 || []).map(s => `<li>${s}</li>`).join('')}</ul></div>
+    ` : '';
+
+    const modelsHTML = models.map((m, idx) => {
+      const p1Words = countEnglishWords(m.para1Plain);
+      const p2Words = countEnglishWords(m.para2Plain);
+      const fullTxt = `${m.para1Plain || ''} ${m.para2Plain || ''}`.trim();
+      return `
+        <div class="essay-para-card" style="border-left:4px solid var(--success-text); margin-bottom:${idx === models.length - 1 ? '0' : '1rem'}; font-weight:400;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.65rem;">
+            <span style="font-weight:800; font-size:1rem; color:var(--success-text);">🌟 ${m.levelTag || '示範範文'}</span>
+            <button class="tts-btn" data-speak="${escapeAttr(fullTxt)}">🔊 朗讀整篇範文</button>
+          </div>
+          <div style="margin-bottom:0.85rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.4rem; margin-bottom:0.3rem;">
+              <span class="q-badge">第一段（${p1Words} words）</span>
+              <button class="tts-btn" data-speak="${escapeAttr(m.para1Plain || '')}">🔊 朗讀第一段</button>
+            </div>
+            <div style="margin-bottom:0.45rem; line-height:1.75;">${m.para1Formatted || m.para1Plain || ''}</div>
+            <div class="sentence-zh-box" style="margin-bottom:0;">🇹🇼 中譯：${m.para1Zh || ''}</div>
+          </div>
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.4rem; margin-bottom:0.3rem;">
+              <span class="q-badge">第二段（${p2Words} words）</span>
+              <button class="tts-btn" data-speak="${escapeAttr(m.para2Plain || '')}">🔊 朗讀第二段</button>
+            </div>
+            <div style="margin-bottom:0.45rem; line-height:1.75;">${m.para2Formatted || m.para2Plain || ''}</div>
+            <div class="sentence-zh-box" style="margin-bottom:0;">🇹🇼 中譯：${m.para2Zh || ''}</div>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    return `
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.85rem; flex-wrap:wrap; gap:0.5rem;">
+        <span style="font-size:0.85rem; color:var(--text-secondary); font-weight:600;">二、英文作文（占 20 分）</span>
+        <button type="button" class="reset-section-btn" id="btnSolverResetAll">🔄 重新作答</button>
+      </div>
+      <article class="card">
+        <div class="q-header"><span class="q-badge">${data.title}</span></div>
+        <div class="essay-prompt-box">${ed.prompt || data.fullPassageAudio || ''}</div>
+        ${solverUploadedImageDataUrl ? `<div class="solver-img-preview-box"><img src="${solverUploadedImageDataUrl}" class="solver-img-thumb" alt="題目附圖"><div style="font-size:0.84rem; color:var(--text-secondary);">已附帶題目圖片：<strong>${escapeAttr(solverUploadedImageName)}</strong></div></div>` : ''}
+        ${vocabGuideHTML ? `<div class="essay-para-card" style="margin-bottom:0.75rem; font-size:0.92rem;"><div style="font-weight:800; font-size:0.98rem; color:var(--accent-primary);">1. 詞彙 &amp; 短句</div>${vocabGuideHTML}</div>` : ''}
+        ${patternGuideHTML ? `<div class="essay-para-card" style="margin-bottom:0.75rem; font-size:0.92rem;"><div style="font-weight:800; font-size:0.98rem; color:var(--accent-primary);">2. 句型</div>${patternGuideHTML}</div>` : ''}
+        ${outlineGuideHTML ? `<div class="essay-para-card" style="margin-bottom:0.95rem; font-size:0.92rem;"><div style="font-weight:800; font-size:0.98rem; color:var(--accent-primary);">3. 建議段落架構</div>${outlineGuideHTML}</div>` : ''}
+        <textarea class="essay-textarea" id="solverModalEssayTa" placeholder="請在此撰寫英文作文草稿（至少 120 words）...">${escapeAttr(draft)}</textarea>
+        <div class="essay-meta-bar">
+          <span id="solverModalEssayWc">目前英文單字數：<strong>${wc}</strong> words（學測規定：至少 120 words）</span>
+        </div>
+        <div class="${isRev ? '' : 'hidden'}" style="margin-bottom:0.9rem;">${modelsHTML}</div>
+        <div class="analysis-toggles">
+          <button type="button" class="reveal-btn ${isRev ? 'revealed' : ''}" id="btnSolverRevealEssay">
+            ${isRev ? '✅ 已公布範文' : '📢 公布範文'}
+          </button>
+          <button type="button" class="toggle-pill" data-open-sub="sent">🔍 逐句解說（單字＋意群句構）</button>
+          <button type="button" class="toggle-pill" data-open-sub="disc">🧭 篇章解說（寫作架構邏輯）</button>
+        </div>
+      </article>
+    `;
+  }
+
+  const isBanked = Boolean(data.isDelayedReveal);
+  const allBankedRevealed = Boolean(solverModalRevealed['all_banked']);
+
+  const renderPlaceholders = (rawTxt) => String(rawTxt || '').replace(/\{\{(\d+)\}\}/g, (_, qnumStr) => {
+    const qn = parseInt(qnumStr, 10);
+    const chosen = solverModalAnswers[`pq_${qn}`];
+    const qObj = (data.questions || []).find(item => item.num === qn);
+    let cls = '';
+    let label = `${qn} ✍`;
+    if (isBanked) {
+      if (!allBankedRevealed && chosen) {
+        cls = 'pending';
+        const optObj = (data.sharedOptions || []).find(o => o.key === chosen) || (qObj?.options || []).find(o => o.key === chosen);
+        label = data.isSentenceOptions ? `${qn}. (${chosen}) ✍` : `${qn}. ${optObj?.text || ''} ✍`;
+      } else if (allBankedRevealed && qObj) {
+        label = `${qn}. ${qObj.answerText || qObj.answer} ✍`;
+        cls = chosen === qObj.answer ? 'filled' : 'wrong';
+      }
+    } else if (chosen && qObj) {
+      label = `${qn}. ${qObj.answerText || qObj.answer} ✍`;
+      cls = chosen === qObj.answer ? 'filled' : 'wrong';
+    }
+    return `<button type="button" class="blank-slot-btn ${cls}" data-drill-q="${qn}">${label}</button>`;
+  });
+
+  const wordBankHTML = (isBanked && Array.isArray(data.sharedOptions) && data.sharedOptions.length > 0) ? `
+    <div class="word-bank-box">
+      <div style="width:100%; font-size:0.78rem; font-weight:800; color:var(--accent-primary); margin-bottom:0.2rem;">
+        📌 ${data.isSentenceOptions ? '句子選項一覽' : '選項字庫'}（作答後將暫時劃掉已選項目，按「公布答案」後統一批改）：
+      </div>
+      ${data.isSentenceOptions
+        ? `<div class="discourse-bank-list">${data.sharedOptions.map(o => `<div class="wb-sentence-chip ${!allBankedRevealed && Object.values(solverModalAnswers).includes(o.key) ? 'used' : ''}"><strong>(${o.key})</strong> ${o.text}</div>`).join('')}</div>`
+        : data.sharedOptions.map(o => `<span class="wb-chip ${!allBankedRevealed && Object.values(solverModalAnswers).includes(o.key) ? 'used' : ''}"><strong>(${o.key})</strong> ${o.text}</span>`).join('')
+      }
+    </div>
+  ` : '';
+
+  const parasHTML = (data.paragraphs || []).map(p => `
+    <p class="passage-para">
+      <span class="para-label">第 ${p.num} 段</span>
+      ${renderPlaceholders(p.text)}
+    </p>
+  `).join('');
+
+  const readingQuestionsBarHTML = ((data.isReadingComp || data.isHybrid) && Array.isArray(data.questions) && data.questions.length > 0) ? `
+    <div class="reading-q-bar">
+      <span class="reading-q-bar-label">📝 點選題號作答：</span>
+      ${data.questions.map(qItem => {
+        let cls = '';
+        let label = `${qItem.num} ✍`;
+        if (data.isHybrid) {
+          if (solverModalRevealed[`hq_${qItem.num}`]) {
+            cls = 'filled';
+            label = `${qItem.num}. 已看解析 ✍`;
+          }
+        } else {
+          const chosen = solverModalAnswers[`pq_${qItem.num}`];
+          if (chosen) {
+            label = `${qItem.num}. ${qItem.answerText || qItem.answer} ✍`;
+            cls = chosen === qItem.answer ? 'filled' : 'wrong';
+          }
+        }
+        return `<button type="button" class="blank-slot-btn ${cls}" data-drill-q="${qItem.num}">${label}</button>`;
+      }).join('')}
+    </div>
+  ` : '';
+
+  const revealBtnHTML = isBanked ? `
+    <button type="button" class="reveal-btn ${allBankedRevealed ? 'revealed' : ''}" id="btnSolverRevealAllBanked">
+      ${allBankedRevealed ? '✅ 已公布答案（點擊題號可看解析）' : '📢 公布答案'}
+    </button>
+  ` : '';
+
+  const guideTipHTML = data.isArticleOnly
+    ? `💡 本篇為「一般文章」精讀模式（無考題），請點擊下方 <strong>🔍 逐句解說</strong> 或 <strong>🧭 篇章解說</strong> 進行深度學習。`
+    : (data.isReadingComp || data.isHybrid)
+      ? `💡 讀完文章後，點擊下方 <strong>題號 ✍</strong> 即可開啟該題答題與解析頁面。`
+      : `💡 點擊文章中的 <strong>題號 ✍</strong> 即可開啟該題答題與解析頁面。`;
+
+  return `
+    <article class="card">
+      <div class="q-header">
+        <span class="q-badge">${data.title}</span>
+        <div style="display:flex; gap:0.4rem; align-items:center; flex-wrap:wrap;">
+          ${data.fullPassageAudio ? `<button class="tts-btn" data-speak="${escapeAttr(data.fullPassageAudio)}">🔊 朗讀整篇文章</button>` : ''}
+          <button type="button" class="reset-section-btn" id="btnSolverResetAll">🔄 重新作答</button>
+        </div>
+      </div>
+
+      <div style="font-size:0.82rem; color:var(--text-muted); margin-bottom:0.75rem;">
+        ${guideTipHTML}
+      </div>
+
+      ${solverUploadedImageDataUrl ? `<div class="solver-img-preview-box"><img src="${solverUploadedImageDataUrl}" class="solver-img-thumb" alt="題目附圖"><div style="font-size:0.84rem; color:var(--text-secondary);">已附帶題目圖片：<strong>${escapeAttr(solverUploadedImageName)}</strong></div></div>` : ''}
+
+      ${wordBankHTML}
+
+      <div>${parasHTML}</div>
+
+      ${readingQuestionsBarHTML}
+
+      <div class="analysis-toggles">
+        ${revealBtnHTML}
+        <button type="button" class="toggle-pill" data-open-sub="sent">🔍 逐句解說（單字＋意群句構）</button>
+        <button type="button" class="toggle-pill" data-open-sub="disc">🧭 篇章解說（段落內部與全文架構）</button>
+      </div>
+    </article>
+  `;
+}
+
+function openSolvedFullScreenModal(data) {
+  solverModalAnswers = {};
+  solverModalRevealed = {};
+  solverSubView = { mode: 'main', qnum: null };
+
+  const rerenderModal = (resetScroll = false) => {
+    const bodyEl = document.getElementById('globalModalBody');
+    if (!bodyEl) return;
+    const prevScroll = bodyEl.scrollTop;
+    bodyEl.innerHTML = `<div class="modal-body-inner">${buildSolvedFullScreenHTML(data)}</div>`;
+    bodyEl.scrollTop = resetScroll ? 0 : prevScroll;
+    bindModalInteractions();
+  };
+
+  const bindModalInteractions = () => {
+    const bodyEl = document.getElementById('globalModalBody');
+    if (!bodyEl) return;
+
+    const resetBtn = bodyEl.querySelector('#btnSolverResetAll');
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        window.speechSynthesis.cancel();
+        resetTtsButtons();
+        solverModalAnswers = {};
+        solverModalRevealed = {};
+        solverSubView = { mode: 'main', qnum: null };
+        rerenderModal(true);
+      });
+    }
+
+    bodyEl.querySelectorAll('[data-open-sub]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        window.speechSynthesis.cancel();
+        resetTtsButtons();
+        const subMode = btn.dataset.openSub;
+        const subQ = btn.dataset.subQ ? parseInt(btn.dataset.subQ, 10) : null;
+        solverSubView = { mode: subMode, qnum: subQ };
+        rerenderModal(true);
+      });
+    });
+
+    bodyEl.querySelectorAll('[data-drill-q]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        window.speechSynthesis.cancel();
+        resetTtsButtons();
+        const qn = parseInt(btn.dataset.drillQ, 10);
+        solverSubView = { mode: 'quiz', qnum: qn };
+        rerenderModal(true);
+      });
+    });
+
+    bodyEl.querySelectorAll('[data-subview-back]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        window.speechSynthesis.cancel();
+        resetTtsButtons();
+        solverSubView = { mode: 'main', qnum: null };
+        rerenderModal(true);
+      });
+    });
+
+    bodyEl.querySelectorAll('[data-sq-num]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const qn = parseInt(btn.dataset.sqNum, 10);
+        solverModalAnswers[`sq_${qn}`] = btn.dataset.optKey;
+        rerenderModal(false);
+      });
+    });
+
+    bodyEl.querySelectorAll('[data-pq-num]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const qn = parseInt(btn.dataset.pqNum, 10);
+        const k = btn.dataset.pqKey;
+        if (data.isDelayedReveal && !solverModalRevealed['all_banked']) {
+          Object.keys(solverModalAnswers).forEach(key => {
+            if (key.startsWith('pq_') && key !== `pq_${qn}` && solverModalAnswers[key] === k) {
+              delete solverModalAnswers[key];
+            }
+          });
+          solverModalAnswers[`pq_${qn}`] = k;
+          solverSubView = { mode: 'main', qnum: null };
+          rerenderModal(true);
+          return;
+        }
+        solverModalAnswers[`pq_${qn}`] = k;
+        rerenderModal(false);
+      });
+    });
+
+    const revAllBtn = bodyEl.querySelector('#btnSolverRevealAllBanked');
+    if (revAllBtn) {
+      revAllBtn.addEventListener('click', () => {
+        solverModalRevealed['all_banked'] = true;
+        rerenderModal(false);
+      });
+    }
+
+    bodyEl.querySelectorAll('.solver-hf-inp').forEach(inp => {
+      inp.addEventListener('input', () => {
+        const qn = inp.dataset.qnum;
+        const cur = solverModalAnswers[`hf_${qn}`] || {};
+        cur[inp.dataset.fid] = inp.value;
+        solverModalAnswers[`hf_${qn}`] = cur;
+      });
+    });
+    bodyEl.querySelectorAll('[data-hm-q]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const qn = btn.dataset.hmQ;
+        if (solverModalRevealed[`hq_${qn}`]) return;
+        const set = new Set(solverModalAnswers[`hm_${qn}`] || []);
+        const k = btn.dataset.hmKey;
+        if (set.has(k)) set.delete(k);
+        else set.add(k);
+        solverModalAnswers[`hm_${qn}`] = Array.from(set);
+        rerenderModal(false);
+      });
+    });
+    bodyEl.querySelectorAll('[data-hq-reveal]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        solverModalRevealed[`hq_${btn.dataset.hqReveal}`] = true;
+        rerenderModal(false);
+      });
+    });
+
+    bodyEl.querySelectorAll('.solver-tr-ta').forEach(ta => {
+      ta.addEventListener('input', () => {
+        solverModalAnswers[`tr_${ta.dataset.trNum}`] = ta.value;
+      });
+    });
+    bodyEl.querySelectorAll('[data-reveal-tr]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        solverModalRevealed[`tr_${btn.dataset.revealTr}`] = true;
+        rerenderModal(false);
+      });
+    });
+
+    const essayTa = bodyEl.querySelector('#solverModalEssayTa');
+    if (essayTa) {
+      essayTa.addEventListener('input', () => {
+        solverModalAnswers['essay_draft'] = essayTa.value;
+        const wcEl = bodyEl.querySelector('#solverModalEssayWc');
+        if (wcEl) {
+          wcEl.innerHTML = `目前英文單字數：<strong>${countEnglishWords(essayTa.value)}</strong> words（學測規定：至少 120 words）`;
+        }
+      });
+    }
+    const revEssayBtn = bodyEl.querySelector('#btnSolverRevealEssay');
+    if (revEssayBtn) {
+      revEssayBtn.addEventListener('click', () => {
+        solverModalRevealed['essay_model'] = true;
+        rerenderModal(false);
+      });
+    }
+  };
+
+  openModal(data.title, buildSolvedFullScreenHTML(data));
+  bindModalInteractions();
+}
+
+function renderSolverPage() {
+  setExamChromeVisible(false);
+  const container = document.getElementById('questionsContainer');
+  const qTypes = [
+    '詞彙題', '綜合測驗', '文意選填', '篇章結構',
+    '閱讀測驗', '混合題', '中譯英', '英文作文', '一般文章'
+  ];
+
+  const showNumWarning = needsQuestionNumberRule(solverQuestionType);
+
+  container.innerHTML = `
+    <article class="card solver-card">
+      <div class="q-header">
+        <span class="q-badge">✨ 幫我解題・手機拍照／電腦抓題與全螢幕解析</span>
+        <span style="font-size:0.8rem; color:var(--text-muted);">詞彙級別：大考中心六級（Lv. 3 ～ Lv. 6）</span>
+      </div>
+
+      <!-- 1 & 2. 題目內容輸入／拍照辨識／PDF或Word抓題 ＋ 9種題型選擇 -->
+      <div style="margin-bottom:1.15rem;">
+        <div class="solver-step-badge">1. 選擇題型並輸入題目（支援拍照辨識、PDF／Word 抓題或貼上文字）</div>
+        <div class="solver-controls-row" style="margin-top:0; margin-bottom:0.6rem;">
+          <select id="solverTypeSelect" class="solver-select" aria-label="選擇題型">
+            ${qTypes.map(qt => `<option value="${qt}" ${solverQuestionType === qt ? 'selected' : ''}>題型：${qt}</option>`).join('')}
+          </select>
+          <label class="solver-btn" style="cursor:pointer;">
+            📷 拍照／選照片辨識
+            <input type="file" id="solverPhotoInput" accept="image/*" capture="environment" style="display:none;">
+          </label>
+          <label class="solver-btn" style="cursor:pointer;">
+            📑 上傳考卷（PDF／Word／TXT）
+            <input type="file" id="solverDocInput" accept=".pdf,.doc,.docx,.txt,text/plain,application/pdf" style="display:none;">
+          </label>
+        </div>
+
+        <div id="solverNumLimitNote" class="solver-banner-note ${showNumWarning ? '' : 'hidden'}">
+          ⚠️ 依題號辨識題型（綜合測驗、文意選填、篇章結構、閱讀測驗、混合題）提醒：請上傳 <strong>111 年以後</strong>的學測題目（110 年以前題號編排不同）。
+        </div>
+
+        <textarea id="solverInputText" class="solver-textarea" style="margin-top:0.65rem;" placeholder="可直接貼上題目文字，或使用上方「拍照／選照片辨識」、「上傳考卷（PDF／Word／TXT）」自動帶入...">${escapeAttr(solverQuestionText)}</textarea>
+
+        <div id="solverImgPreviewWrap" class="${solverUploadedImageDataUrl ? '' : 'hidden'}">
+          <div class="solver-img-preview-box">
+            <img id="solverImgPreviewThumb" src="${escapeAttr(solverUploadedImageDataUrl)}" class="solver-img-thumb" alt="已上傳題目圖片">
+            <div style="flex:1; min-width:180px;">
+              <div style="font-size:0.86rem; font-weight:700;">已載入圖片：<span id="solverImgNameText">${escapeAttr(solverUploadedImageName)}</span></div>
+              <div style="font-size:0.78rem; color:var(--text-secondary); margin-top:0.2rem;">若含情境圖、圖表或表情符號，建議使用下方「Gemini 拍照轉文字備案」取得完整畫面敘述。</div>
+            </div>
+            <button type="button" class="reset-section-btn" id="btnClearSolverImg">✕ 移除圖片</button>
+          </div>
+        </div>
+
+        <!-- 手機拍照備案：一鍵複製「照片轉文字＋圖片敘述」指令給 Gemini -->
+        <div class="solver-backup-box">
+          <div class="solver-backup-title">📱 手機拍照備案（防止照片圖片辨識失敗）：一鍵複製「轉文字＋圖片敘述」指令貼給 Gemini</div>
+          <div class="solver-controls-row" style="margin-top:0.35rem; margin-bottom:0.45rem;">
+            <button type="button" class="solver-btn" id="btnCopyPhotoBackupPrompt">📋 一鍵複製「照片轉文字＋圖片敘述」指令</button>
+            <button type="button" class="solver-btn gemini" id="btnGoGeminiBackup">🚀 前往 Gemini</button>
+          </div>
+          <textarea id="solverPhotoBackupPrompt" class="solver-textarea" style="min-height:84px; font-size:0.84rem;" readonly>${escapeAttr(solverPhotoVisionPromptText || buildPhotoToTextPrompt(solverQuestionType))}</textarea>
+        </div>
+      </div>
+
+      <!-- 3 & 4. [生成解題內容指令] + [複製指令] + [前往 Gemini] -->
+      <div style="margin-bottom:1.15rem;">
+        <div class="solver-step-badge">2. 生成解題指令並前往 Gemini 產生解題內容</div>
+        <div class="solver-controls-row" style="margin-top:0; margin-bottom:0.65rem;">
+          <button type="button" class="solver-btn primary" id="btnGenSolverPrompt">⚙️ 生成解題內容指令</button>
+          <button type="button" class="solver-btn" id="btnCopySolverPrompt">📋 複製指令</button>
+          <button type="button" class="solver-btn gemini" id="btnGoGemini">🚀 前往 Gemini</button>
+        </div>
+        <textarea id="solverGeneratedPrompt" class="solver-textarea" style="min-height:125px; font-size:0.86rem;" placeholder="點擊「生成解題內容指令」後，此處會顯示已套用題型與大考中心六級詞彙規範的指令...">${escapeAttr(solverPromptText)}</textarea>
+        <div class="solver-status-msg" id="solverStatusMsg"></div>
+      </div>
+
+      <!-- 5 & 6. 解題內容貼上欄位 + [載入解題內容]（全螢幕視窗） -->
+      <div>
+        <div class="solver-step-badge">3. 貼上 Gemini 產生的解題內容並載入全螢幕視窗</div>
+        <textarea id="solverPasteSolution" class="solver-textarea" style="min-height:135px;" placeholder="請將 Gemini 產生的解題內容貼在此處...">${escapeAttr(solverSolutionPaste)}</textarea>
+        <div class="solver-controls-row">
+          <button type="button" class="solver-btn primary" id="btnLoadSolvedModal">🖥️ 載入解題內容（全螢幕視窗）</button>
+        </div>
+      </div>
+    </article>
+  `;
+
+  const inputTa = document.getElementById('solverInputText');
+  const photoInp = document.getElementById('solverPhotoInput');
+  const docInp = document.getElementById('solverDocInput');
+  const typeSel = document.getElementById('solverTypeSelect');
+  const numNote = document.getElementById('solverNumLimitNote');
+  const backupTa = document.getElementById('solverPhotoBackupPrompt');
+  const promptTa = document.getElementById('solverGeneratedPrompt');
+  const pasteTa = document.getElementById('solverPasteSolution');
+  const statusEl = document.getElementById('solverStatusMsg');
+  const imgWrap = document.getElementById('solverImgPreviewWrap');
+  const imgThumb = document.getElementById('solverImgPreviewThumb');
+  const imgNameEl = document.getElementById('solverImgNameText');
+
+  inputTa.addEventListener('input', () => { solverQuestionText = inputTa.value; });
+  typeSel.addEventListener('change', () => {
+    solverQuestionType = typeSel.value;
+    numNote.classList.toggle('hidden', !needsQuestionNumberRule(solverQuestionType));
+    solverPhotoVisionPromptText = buildPhotoToTextPrompt(solverQuestionType);
+    backupTa.value = solverPhotoVisionPromptText;
+  });
+  promptTa.addEventListener('input', () => { solverPromptText = promptTa.value; });
+  pasteTa.addEventListener('input', () => { solverSolutionPaste = pasteTa.value; });
+
+  photoInp.addEventListener('change', async (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    solverUploadedImageName = file.name || 'photo.jpg';
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      solverUploadedImageDataUrl = String(ev.target.result || '');
+      imgThumb.src = solverUploadedImageDataUrl;
+      imgNameEl.textContent = solverUploadedImageName;
+      imgWrap.classList.remove('hidden');
+    };
+    reader.readAsDataURL(file);
+    await runImageOcrToText(file, statusEl, inputTa);
+  });
+
+  document.getElementById('btnClearSolverImg').addEventListener('click', () => {
+    solverUploadedImageDataUrl = '';
+    solverUploadedImageName = '';
+    imgThumb.src = '';
+    imgWrap.classList.add('hidden');
+  });
+
+  docInp.addEventListener('change', async (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const fname = (file.name || '').toLowerCase();
+    const curType = typeSel.value;
+    if (needsQuestionNumberRule(curType)) {
+      statusEl.textContent = `⏳ 正在從「${file.name}」抓取「${curType}」題目（請確認為 111 年以後學測題目）...`;
+    } else {
+      statusEl.textContent = `⏳ 正在從「${file.name}」抓取「${curType}」內容...`;
+    }
+
+    try {
+      let extracted = '';
+      if (fname.endsWith('.pdf') || file.type === 'application/pdf') {
+        extracted = await extractPdfTextByType(file, curType);
+      } else if (fname.endsWith('.docx') || fname.endsWith('.doc')) {
+        extracted = await extractDocxTextByType(file, curType);
+      } else {
+        const rawTxt = await file.text();
+        extracted = extractByQuestionTypeFromFullExam(rawTxt, curType) || rawTxt.trim();
+      }
+
+      if (extracted) {
+        solverQuestionText = extracted;
+        inputTa.value = extracted;
+        statusEl.textContent = `✅ 已依「${curType}」從 ${file.name} 抓取內容，可確認後按「生成解題內容指令」。`;
+      } else {
+        statusEl.textContent = `⚠️ 未在 ${file.name} 中自動抓到「${curType}」段落，請手動貼上題目文字。`;
+      }
+    } catch (err) {
+      statusEl.textContent = `⚠️ ${err.message}`;
+    }
+  });
+
+  document.getElementById('btnCopyPhotoBackupPrompt').addEventListener('click', async () => {
+    const txt = buildPhotoToTextPrompt(typeSel.value);
+    solverPhotoVisionPromptText = txt;
+    backupTa.value = txt;
+    try {
+      await navigator.clipboard.writeText(txt);
+      statusEl.textContent = '📋 已複製「照片轉文字＋圖片敘述」備案指令！請按「前往 Gemini」上傳照片並貼上指令。';
+    } catch (err) {
+      backupTa.select();
+      document.execCommand('copy');
+      statusEl.textContent = '📋 已選取並複製備案指令！請按「前往 Gemini」上傳照片並貼上指令。';
+    }
+  });
+
+  document.getElementById('btnGoGeminiBackup').addEventListener('click', () => {
+    window.open('https://gemini.google.com/app', '_blank', 'noopener,noreferrer');
+    statusEl.textContent = '🚀 已開啟 Gemini，請上傳考題照片並貼上備案指令，取得文字後回到上方輸入框貼上。';
+  });
+
+  document.getElementById('btnGenSolverPrompt').addEventListener('click', () => {
+    solverQuestionText = inputTa.value.trim();
+    solverQuestionType = typeSel.value;
+    if (!solverQuestionText) {
+      statusEl.textContent = '⚠️ 請先輸入、拍照辨識或上傳檔案取得題目內容，再生成指令。';
+      return;
+    }
+    solverPromptText = buildSolverPrompt(solverQuestionType, solverQuestionText);
+    promptTa.value = solverPromptText;
+    statusEl.textContent = `✅ 已生成「${solverQuestionType}」解題指令（已比對大考中心六等級詞彙表）。`;
+  });
+
+  document.getElementById('btnCopySolverPrompt').addEventListener('click', async () => {
+    const textToCopy = promptTa.value.trim() || (inputTa.value.trim() ? buildSolverPrompt(typeSel.value, inputTa.value.trim()) : '');
+    if (!textToCopy) {
+      statusEl.textContent = '⚠️ 目前沒有可複製的指令，請先生成指令。';
+      return;
+    }
+    promptTa.value = textToCopy;
+    solverPromptText = textToCopy;
+    try {
+      await navigator.clipboard.writeText(textToCopy);
+      statusEl.textContent = '📋 已複製指令至剪貼簿！接下來可按「前往 Gemini」貼上送出。';
+    } catch (err) {
+      promptTa.select();
+      document.execCommand('copy');
+      statusEl.textContent = '📋 已選取並複製指令！接下來可按「前往 Gemini」貼上送出。';
+    }
+  });
+
+  document.getElementById('btnGoGemini').addEventListener('click', () => {
+    window.open('https://gemini.google.com/app', '_blank', 'noopener,noreferrer');
+    statusEl.textContent = '🚀 已開啟 Gemini 新分頁，請貼上指令並取得解題內容後回到此頁貼上。';
+  });
+
+  document.getElementById('btnLoadSolvedModal').addEventListener('click', () => {
+    solverSolutionPaste = pasteTa.value;
+    try {
+      solvedPackCache = normalizeSolvedData(solverSolutionPaste);
+      statusEl.textContent = '✅ 已成功載入解題內容，開啟全螢幕視窗。';
+      openSolvedFullScreenModal(solvedPackCache);
+    } catch (err) {
+      statusEl.textContent = `❌ ${err.message}`;
+    }
+  });
+}
 
 function initFallbackMemory() {
   getAllYearsVocabSeed().forEach(v => {
@@ -1989,8 +3596,14 @@ window.addEventListener('DOMContentLoaded', async () => {
   initSettings();
   initModalEvents();
   await initDB();
-  renderSectionNav();
-  renderMainContent();
+  renderYearSelector();
+  if (activeModePage === 'solver') {
+    renderSolverPage();
+  } else {
+    setExamChromeVisible(true);
+    renderSectionNav();
+    renderMainContent();
+  }
   updateDueBadge();
   startSrsDueWatcher();
   initModeTabs();

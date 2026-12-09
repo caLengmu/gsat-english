@@ -115,7 +115,7 @@
     ],
     grammarNote: "請留意本題詞性搭配與上下文語境邏輯，正確選項為 <strong>(A)</strong>。",
     discourseNote: "<strong>語境線索判讀：</strong>結合句子前後因果或對比關係，鎖定最精準符合語意與詞性搭配的選項 <strong>(A)</strong>。"
-  },
+  }
   {
     id: 'q2', sectionId: 'sec01_vocab', num: 2,
     fullSentence: "Jesse is a talented model. He can easily adopt an elegant pose for a camera shoot.",
@@ -129,7 +129,7 @@
     ],
     grammarNote: "請留意本題詞性搭配與上下文語境邏輯，正確選項為 <strong>(C)</strong>。",
     discourseNote: "<strong>語境線索判讀：</strong>結合句子前後因果或對比關係，鎖定最精準符合語意與詞性搭配的選項 <strong>(C)</strong>。"
-  },
+  }
   {
     id: 'q3', sectionId: 'sec01_vocab', num: 3,
     fullSentence: "In order to draw her family tree, Mary tried to trace her ancestors back to their arrival in North America.",
@@ -143,7 +143,7 @@
     ],
     grammarNote: "請留意本題詞性搭配與上下文語境邏輯，正確選項為 <strong>(C)</strong>。",
     discourseNote: "<strong>語境線索判讀：</strong>結合句子前後因果或對比關係，鎖定最精準符合語意與詞性搭配的選項 <strong>(C)</strong>。"
-  },
+  }
   {
     id: 'q4', sectionId: 'sec01_vocab', num: 4,
     fullSentence: "Upon the super typhoon warning, Nancy rushed to the supermarket only to find the shelves almost bare and the stock nearly gone.",
@@ -157,7 +157,7 @@
     ],
     grammarNote: "請留意本題詞性搭配與上下文語境邏輯，正確選項為 <strong>(B)</strong>。",
     discourseNote: "<strong>語境線索判讀：</strong>結合句子前後因果或對比關係，鎖定最精準符合語意與詞性搭配的選項 <strong>(B)</strong>。"
-  },
+  }
   {
     id: 'q5', sectionId: 'sec01_vocab', num: 5,
     fullSentence: "Even though Jack said 'Sorry!' to me in person, I did not feel any sincerity in his apology.",
@@ -171,7 +171,7 @@
     ],
     grammarNote: "請留意本題詞性搭配與上下文語境邏輯，正確選項為 <strong>(D)</strong>。",
     discourseNote: "<strong>語境線索判讀：</strong>結合句子前後因果或對比關係，鎖定最精準符合語意與詞性搭配的選項 <strong>(D)</strong>。"
-  },
+  }
   {
     id: 'q6', sectionId: 'sec01_vocab', num: 6,
     fullSentence: "My grandfather has astonishing powers of recall. He can still vividly describe his first day at school as a child.",
@@ -185,7 +185,7 @@
     ],
     grammarNote: "請留意本題詞性搭配與上下文語境邏輯，正確選項為 <strong>(D)</strong>。",
     discourseNote: "<strong>語境線索判讀：</strong>結合句子前後因果或對比關係，鎖定最精準符合語意與詞性搭配的選項 <strong>(D)</strong>。"
-  },
+  }
   {
     id: 'q7', sectionId: 'sec01_vocab', num: 7,
     fullSentence: "Recent research has found lots of evidence to counter the drug company's claims about its 'miracle' tablets for curing cancer.",
@@ -199,7 +199,7 @@
     ],
     grammarNote: "請留意本題詞性搭配與上下文語境邏輯，正確選項為 <strong>(B)</strong>。",
     discourseNote: "<strong>語境線索判讀：</strong>結合句子前後因果或對比關係，鎖定最精準符合語意與詞性搭配的選項 <strong>(B)</strong>。"
-  },
+  }
   {
     id: 'q8', sectionId: 'sec01_vocab', num: 8,
     fullSentence: "Corrupt officials and misguided policies have crippled the country's economy and burdened its people with enormous foreign debts.",
@@ -213,7 +213,7 @@
     ],
     grammarNote: "請留意本題詞性搭配與上下文語境邏輯，正確選項為 <strong>(A)</strong>。",
     discourseNote: "<strong>語境線索判讀：</strong>結合句子前後因果或對比關係，鎖定最精準符合語意與詞性搭配的選項 <strong>(A)</strong>。"
-  },
+  }
   {
     id: 'q9', sectionId: 'sec01_vocab', num: 9,
     fullSentence: "As a record number of fans showed up for the baseball final, the highways around the stadium were choked with traffic all day.",
@@ -227,7 +227,7 @@
     ],
     grammarNote: "請留意本題詞性搭配與上下文語境邏輯，正確選項為 <strong>(A)</strong>。",
     discourseNote: "<strong>語境線索判讀：</strong>結合句子前後因果或對比關係，鎖定最精準符合語意與詞性搭配的選項 <strong>(A)</strong>。"
-  },
+  }
   {
     id: 'q10', sectionId: 'sec01_vocab', num: 10,
     fullSentence: "Studies show that the supposedly unbiased media are in fact often deeply influenced by political ideology.",
@@ -1112,9 +1112,9 @@
       }
     ],
     sentences: [
-      { modelId: 'm1', modelTitle: '範文一（A2 程度）', pNum: 1, sNum: 1, en: "Emojis have become a popular way for people to express feelings quickly on social media.", zh: "表情符號已成為人們在社群媒體上快速表達情感的普及方式。", chunks: [{ text: "Emojis have become a popular way for people to express feelings quickly on social media.", role: "第一段主題句", type: "c1" }], grammar: "<strong>for sb to + V</strong> 為不定詞片語的受詞／邏輯主詞結構。", vocabIds: ["y112_v_066", "y112_v_067", "y112_v_068"] },
-      { modelId: 'm1', modelTitle: '範文一（A2 程度）', pNum: 1, sNum: 2, en: "For example, a smiling face eases the tone of a short text message, while a laughing-crying face shows strong humor.", zh: "舉例來說，微笑表情能緩和簡訊語氣，而笑到流淚的表情則展現強烈幽默感。", chunks: [{ text: "For example, a smiling face eases the tone of a short text message, while a laughing-crying face shows strong humor.", role: "舉例對比句（while 表對照）", type: "c2" }], grammar: "<strong>while</strong> 連接兩個分句，對照不同表情符號的溝通效果。", vocabIds: ["y112_v_066", "y112_v_067", "y112_v_068"] },
-      { modelId: 'm1', modelTitle: '範文一（A2 程度）', pNum: 2, sNum: 3, en: "However, a friend once misunderstood my plain message because of a different emoji choice, so checking tone or adding clear words helps avoid confusion.", zh: "然而，有位朋友曾因對表情符號的解讀不同而誤會我原本平淡的訊息，因此確認語氣或加上清楚文字有助於避免困擾。", chunks: [{ text: "However, a friend once misunderstood my plain message because of a different emoji choice, so checking tone or adding clear words helps avoid confusion.", role: "第二段經驗與化解方法", type: "c3" }], grammar: "<strong>However</strong> 表轉折，<strong>so</strong> 引出化解誤會的建議。", vocabIds: ["y112_v_066", "y112_v_067", "y112_v_068"] }
+      { modelId: 'm1', modelTitle: '範文一（A2 程度）', pNum: 1, sNum: 1, en: "Emojis have become a popular way for people to express feelings quickly on social media.", zh: "表情符號已成為人們在社群媒體上快速表達情感的普及方式。", chunks: [{ text: "Emojis have become a popular way for people to express feelings quickly on social media.", role: "第一段主題句", type: "c1" }], grammar: "<strong>for sb to + V</strong> 為不定詞片語的受詞／邏輯主詞結構。", vocabIds: essay_vids },
+      { modelId: 'm1', modelTitle: '範文一（A2 程度）', pNum: 1, sNum: 2, en: "For example, a smiling face eases the tone of a short text message, while a laughing-crying face shows strong humor.", zh: "舉例來說，微笑表情能緩和簡訊語氣，而笑到流淚的表情則展現強烈幽默感。", chunks: [{ text: "For example, a smiling face eases the tone of a short text message, while a laughing-crying face shows strong humor.", role: "舉例對比句（while 表對照）", type: "c2" }], grammar: "<strong>while</strong> 連接兩個分句，對照不同表情符號的溝通效果。", vocabIds: essay_vids },
+      { modelId: 'm1', modelTitle: '範文一（A2 程度）', pNum: 2, sNum: 3, en: "However, a friend once misunderstood my plain message because of a different emoji choice, so checking tone or adding clear words helps avoid confusion.", zh: "然而，有位朋友曾因對表情符號的解讀不同而誤會我原本平淡的訊息，因此確認語氣或加上清楚文字有助於避免困擾。", chunks: [{ text: "However, a friend once misunderstood my plain message because of a different emoji choice, so checking tone or adding clear words helps avoid confusion.", role: "第二段經驗與化解方法", type: "c3" }], grammar: "<strong>However</strong> 表轉折，<strong>so</strong> 引出化解誤會的建議。", vocabIds: essay_vids }
     ],
     discourseModels: {
       m1: {
