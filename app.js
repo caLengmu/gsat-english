@@ -150,7 +150,7 @@ function setExamChromeVisible(visible) {
 }
 
 function buildPhotoToTextPrompt(qType) {
-  return `這是一張「${qType}」的考題照片。請幫我完整擷取照片中的所有文字（包含題號、題幹、選項或文章段落）；如果照片中有圖片、圖表、漫畫或表情符號等視覺元素，請用清楚客觀的繁體中文描述圖片內容與細節，整理成一段純文字讓我貼回自學系統使用。`;
+  return `這是一張「${qType}」的考題圖片／照片。請幫我完整擷取圖片中的所有文字（包含題號、題幹、選項或文章段落）；如果圖片中有情境圖、圖表、漫畫或表情符號等視覺元素，請用清楚客觀的繁體中文描述圖片內容與細節，整理成一段純文字讓我貼回自學系統使用。`;
 }
 
 function needsQuestionNumberRule(qType) {
@@ -208,10 +208,10 @@ function extractByQuestionTypeFromFullExam(rawText, qType) {
 
 async function runImageOcrToText(file, statusEl, inputTa) {
   if (typeof window.Tesseract === 'undefined') {
-    statusEl.textContent = '⚠️ 目前無法載入網頁端 OCR 辨識器，請改用下方「Gemini 拍照轉文字備案」。';
+    statusEl.textContent = '⚠️ 目前無法載入網頁端 OCR 辨識器，請改用下方「Gemini 圖片轉文字備案」。';
     return;
   }
-  statusEl.textContent = '🔍 正在辨識照片中的文字（英／中），請稍候...';
+  statusEl.textContent = '🔍 正在辨識圖片中的文字（英／中），請稍候...';
   try {
     const worker = await window.Tesseract.createWorker('eng+chi_tra');
     const ret = await worker.recognize(file);
@@ -219,15 +219,15 @@ async function runImageOcrToText(file, statusEl, inputTa) {
     const recognized = (ret && ret.data && ret.data.text ? ret.data.text : '').trim();
     if (recognized) {
       solverQuestionText = solverQuestionText
-        ? `${solverQuestionText}\n\n--- 照片辨識內容 ---\n${recognized}`
+        ? `${solverQuestionText}\n\n--- 圖片辨識內容 ---\n${recognized}`
         : recognized;
       inputTa.value = solverQuestionText;
-      statusEl.textContent = '✅ 照片文字辨識完成！若照片有圖畫或情境圖，建議搭配下方「Gemini 拍照轉文字備案」補充畫面敘述。';
+      statusEl.textContent = '✅ 圖片文字辨識完成！若圖片有情境圖或圖表，建議搭配下方「Gemini 圖片轉文字備案」補充畫面敘述。';
     } else {
-      statusEl.textContent = '⚠️ 未辨識出明顯文字，建議改用下方「Gemini 拍照轉文字備案」。';
+      statusEl.textContent = '⚠️ 未辨識出明顯文字，建議改用下方「Gemini 圖片轉文字備案」。';
     }
   } catch (err) {
-    statusEl.textContent = '⚠️ 照片文字辨識失敗，請改用下方「Gemini 拍照轉文字備案」取得文字與圖片敘述。';
+    statusEl.textContent = '⚠️ 圖片文字辨識失敗，請改用下方「Gemini 圖片轉文字備案」取得文字與圖片敘述。';
   }
 }
 
@@ -464,30 +464,55 @@ function getSchemaHintByType(qType) {
     case '英文作文':
       return `{
   "kind": "essay",
-  "title": "英文作文精讀與解析",
-  "prompt": "作文題目與引導說明",
-  "vocabCategories": [{"category": "實用詞彙與短句", "items": [{"en": "phrase", "zh": "中譯"}]}],
-  "patternCategories": [{"category": "高分句型", "items": [{"pattern": "句型結構", "example": "例句", "zh": "中譯"}]}],
+  "title": "英文作文精讀與解析（比照 111 學測雙段式與雙程度範文格式）",
+  "prompt": "<strong>說明：</strong>依提示寫一篇英文作文，文長至少 120 個單詞（words）。<br><strong>提示：</strong>請依題目與圖片／情境提示寫一篇英文作文，文分兩段。<strong>第一段說明題目情境或圖示重點與特色</strong>，<strong>第二段則說明個人看法、理想做法或主張並解釋理由</strong>。",
+  "vocabCategories": [
+    {
+      "category": "實用詞彙與短句",
+      "items": [
+        {"en": "core phrase 1", "zh": "核心片語中譯 1"},
+        {"en": "core phrase 2", "zh": "核心片語中譯 2"}
+      ]
+    }
+  ],
+  "patternCategories": [
+    {
+      "category": "高分句型（第一、二段適用）",
+      "items": [
+        {"pattern": "... is characterized by ...", "example": "The park is characterized by tall trees and clean paths.", "zh": "以…為特色"}
+      ]
+    }
+  ],
   "outlineGuide": {
-    "reminder": "寫作架構提醒",
-    "para1": ["第一段寫作重點"],
-    "para2": ["第二段寫作重點"]
+    "reminder": "寫作前請先花 2～3 分鐘規劃各段落骨架大綱，確認每句功能定位後再下筆，避免離題或結構鬆散。",
+    "para1": ["<strong>破題與重點描寫：</strong>清楚說明第一段核心現象或圖示特色。"],
+    "para2": ["<strong>立場與理由闡述：</strong>提出個人看法／理想做法，並舉例或解釋理由。"]
   },
   "models": [
     {
       "id": "m1",
-      "levelTag": "範文一（基礎高分版）",
+      "levelTag": "範文一（A1–A2 程度｜每段約 100–120 字）",
       "para1Plain": "第一段純英文",
       "para1Formatted": "第一段英文（轉承詞加粗、套用句型用 <mark> 標示）",
-      "para1Zh": "第一段中譯",
+      "para1Zh": "第一段中文翻譯",
       "para2Plain": "第二段純英文",
-      "para2Formatted": "第二段英文",
-      "para2Zh": "第二段中譯"
+      "para2Formatted": "第二段英文（轉承詞加粗、套用句型用 <mark> 標示）",
+      "para2Zh": "第二段中文翻譯"
+    },
+    {
+      "id": "m2",
+      "levelTag": "範文二（A2–B1 程度｜每段約 120–150 字）",
+      "para1Plain": "第一段純英文",
+      "para1Formatted": "第一段英文（轉承詞加粗、套用句型用 <mark> 標示）",
+      "para1Zh": "第一段中文翻譯",
+      "para2Plain": "第二段純英文",
+      "para2Formatted": "第二段英文（轉承詞加粗、套用句型用 <mark> 標示）",
+      "para2Zh": "第二段中文翻譯"
     }
   ],
   "sentences": [
     {
-      "modelId": "m1", "modelTitle": "範文一", "pNum": 1, "sNum": 1,
+      "modelId": "m1", "modelTitle": "範文一（A1–A2 程度）", "pNum": 1, "sNum": 1,
       "en": "英文句子", "zh": "中文翻譯",
       "chunks": [{"text": "意群片段", "role": "句法角色", "type": "c1"}],
       "grammar": "文法重點",
@@ -495,8 +520,11 @@ function getSchemaHintByType(qType) {
     }
   ],
   "discourseAnalysis": {
-    "overallStructure": "全篇寫作架構說明",
-    "paragraphsBreakdown": [{"paraTitle": "段落架構", "internalLogic": "段落邏輯"}]
+    "overallStructure": "全篇雙段式寫作架構說明",
+    "paragraphsBreakdown": [
+      {"paraTitle": "第一段寫作邏輯", "internalLogic": "說明如何鋪陳與描寫重點"},
+      {"paraTitle": "第二段寫作邏輯", "internalLogic": "說明如何提出主張、理由與舉例"}
+    ]
   }
 }`;
     default: // 一般文章
@@ -531,7 +559,9 @@ function buildSolverPrompt(qType, rawQuestion) {
 
   const modeInstruction = qType === '一般文章'
     ? `本題型為「一般文章」：請套用 111 年學測閱讀測驗的【逐句解說】與【篇章解說】格式，但「不要」出考題（questions 陣列請留空 []）。`
-    : `本題型為「${qType}」：請完全比照 111 年學測同題型的解題深度、作答結構、逐句拆解（含中譯、意群切分 chunks、文法說明與 Lv. 3 ～ Lv. 6 單字）與篇章／解題邏輯解說輸出。`;
+    : qType === '英文作文'
+      ? `本題型為「英文作文」：請嚴格比照 111 學測作文格式與高中生易掌握的實戰難度，提供兩段式引導、詞彙短句、高分句型、段落骨架大綱，以及「範文一（A1–A2 程度，每段約 100–120 字）」與「範文二（A2–B1 程度，每段約 120–150 字）」雙程度範文、逐句拆解與寫作架構解析。`
+      : `本題型為「${qType}」：請完全比照 111 年學測同題型的解題深度、作答結構、逐句拆解（含中譯、意群切分 chunks、文法說明與 Lv. 3 ～ Lv. 6 單字）與篇章／解題邏輯解說輸出。`;
 
   return `你是一位專業的台灣高中學測英文解題老師。請根據下方學生提供的題目內容，產生完全對齊 111 年學測自學系統格式的解題資料。
 
@@ -597,7 +627,7 @@ function normalizeSolvedData(rawInput) {
   const sentences = Array.isArray(parsed.sentences) ? parsed.sentences : [];
   const normalizedSentences = sentences.map((s, idx) => ({
     modelId: s.modelId || 'm1',
-    modelTitle: s.modelTitle || '示範範文',
+    modelTitle: s.modelTitle || '範文一',
     pNum: s.pNum || 1,
     sNum: s.sNum || (idx + 1),
     en: s.en || '',
@@ -708,6 +738,21 @@ function renderSolvedVocabCardsHTML(vocabList) {
 function renderSolvedSentSubViewHTML(data, filterQNum = null) {
   let targetSentences = data.sentences || [];
   let extraSingleQHTML = '';
+
+  if (data.isEssay && Array.isArray(data.essayData?.models) && data.essayData.models.length > 1) {
+    const activeMid = solverModalAnswers['essay_sent_mid'] || 'm1';
+    const filteredByModel = targetSentences.filter(s => (s.modelId || 'm1') === activeMid);
+    if (filteredByModel.length > 0) targetSentences = filteredByModel;
+    const switcherHTML = `
+      <div style="display:flex; gap:0.5rem; margin-bottom:0.85rem; flex-wrap:wrap;">
+        ${data.essayData.models.map((m, i) => {
+          const mid = m.id || `m${i + 1}`;
+          return `<button type="button" class="srs-pill-btn ${activeMid === mid ? 'active' : ''}" data-essay-sent-tab="${mid}">📘 ${m.levelTag || `範文 ${i + 1}`}</button>`;
+        }).join('')}
+      </div>
+    `;
+    extraSingleQHTML += switcherHTML;
+  }
 
   if (data.isSingleQ) {
     const qs = filterQNum
@@ -1129,6 +1174,7 @@ function buildSolvedFullScreenHTML(data) {
     return toolbarHTML + itemsHTML;
   }
 
+  // 3. 英文作文（比照 111 學測格式與難度：詞彙短句、句型、段落骨架、雙程度範文、字數統計、公布範文、逐句解說、篇章解說）
   if (data.isEssay) {
     const ed = data.essayData || {};
     const draft = solverModalAnswers['essay_draft'] || '';
@@ -1167,7 +1213,7 @@ function buildSolvedFullScreenHTML(data) {
       return `
         <div class="essay-para-card" style="border-left:4px solid var(--success-text); margin-bottom:${idx === models.length - 1 ? '0' : '1rem'}; font-weight:400;">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.65rem;">
-            <span style="font-weight:800; font-size:1rem; color:var(--success-text);">🌟 ${m.levelTag || '示範範文'}</span>
+            <span style="font-weight:800; font-size:1rem; color:var(--success-text);">🌟 ${m.levelTag || `範文 ${idx + 1}`}</span>
             <button class="tts-btn" data-speak="${escapeAttr(fullTxt)}">🔊 朗讀整篇範文</button>
           </div>
           <div style="margin-bottom:0.85rem;">
@@ -1199,17 +1245,18 @@ function buildSolvedFullScreenHTML(data) {
         <div class="q-header"><span class="q-badge">${data.title}</span></div>
         <div class="essay-prompt-box">${ed.prompt || data.fullPassageAudio || ''}</div>
         ${solverUploadedImageDataUrl ? `<div class="solver-img-preview-box"><img src="${solverUploadedImageDataUrl}" class="solver-img-thumb" alt="題目附圖"><div style="font-size:0.84rem; color:var(--text-secondary);">已附帶題目圖片：<strong>${escapeAttr(solverUploadedImageName)}</strong></div></div>` : ''}
-        ${vocabGuideHTML ? `<div class="essay-para-card" style="margin-bottom:0.75rem; font-size:0.92rem;"><div style="font-weight:800; font-size:0.98rem; color:var(--accent-primary);">1. 詞彙 &amp; 短句</div>${vocabGuideHTML}</div>` : ''}
-        ${patternGuideHTML ? `<div class="essay-para-card" style="margin-bottom:0.75rem; font-size:0.92rem;"><div style="font-weight:800; font-size:0.98rem; color:var(--accent-primary);">2. 句型</div>${patternGuideHTML}</div>` : ''}
+        ${vocabGuideHTML ? `<div class="essay-para-card" style="margin-bottom:0.75rem; font-size:0.92rem;"><div style="font-weight:800; font-size:0.98rem; color:var(--accent-primary);">1. 詞彙 &amp; 短句（Vocabulary &amp; Phrases）</div>${vocabGuideHTML}</div>` : ''}
+        ${patternGuideHTML ? `<div class="essay-para-card" style="margin-bottom:0.75rem; font-size:0.92rem;"><div style="font-weight:800; font-size:0.98rem; color:var(--accent-primary);">2. 句型（Sentence Patterns）</div>${patternGuideHTML}</div>` : ''}
         ${outlineGuideHTML ? `<div class="essay-para-card" style="margin-bottom:0.95rem; font-size:0.92rem;"><div style="font-weight:800; font-size:0.98rem; color:var(--accent-primary);">3. 建議段落架構</div>${outlineGuideHTML}</div>` : ''}
-        <textarea class="essay-textarea" id="solverModalEssayTa" placeholder="請在此撰寫英文作文草稿（至少 120 words）...">${escapeAttr(draft)}</textarea>
+        <textarea class="essay-textarea" id="solverModalEssayTa" placeholder="請先在心中或紙上列出第一段與第二段大綱，再於此撰寫英文作文草稿（至少 120 words）...">${escapeAttr(draft)}</textarea>
         <div class="essay-meta-bar">
           <span id="solverModalEssayWc">目前英文單字數：<strong>${wc}</strong> words（學測規定：至少 120 words）</span>
+          <span>💡 切換解說視窗時，草稿會自動保留</span>
         </div>
         <div class="${isRev ? '' : 'hidden'}" style="margin-bottom:0.9rem;">${modelsHTML}</div>
         <div class="analysis-toggles">
           <button type="button" class="reveal-btn ${isRev ? 'revealed' : ''}" id="btnSolverRevealEssay">
-            ${isRev ? '✅ 已公布範文' : '📢 公布範文'}
+            ${isRev ? '✅ 已公布雙程度範文' : '📢 公布雙程度範文'}
           </button>
           <button type="button" class="toggle-pill" data-open-sub="sent">🔍 逐句解說（單字＋意群句構）</button>
           <button type="button" class="toggle-pill" data-open-sub="disc">🧭 篇章解說（寫作架構邏輯）</button>
@@ -1358,6 +1405,13 @@ function openSolvedFullScreenModal(data) {
       });
     }
 
+    bodyEl.querySelectorAll('[data-essay-sent-tab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        solverModalAnswers['essay_sent_mid'] = btn.dataset.essaySentTab;
+        rerenderModal(false);
+      });
+    });
+
     bodyEl.querySelectorAll('[data-open-sub]').forEach(btn => {
       btn.addEventListener('click', () => {
         window.speechSynthesis.cancel();
@@ -1499,20 +1553,24 @@ function renderSolverPage() {
   container.innerHTML = `
     <article class="card solver-card">
       <div class="q-header">
-        <span class="q-badge">✨ 幫我解題・手機拍照／電腦抓題與全螢幕解析</span>
+        <span class="q-badge">✨ 幫我解題・智慧指令與全螢幕解析</span>
         <span style="font-size:0.8rem; color:var(--text-muted);">詞彙級別：大考中心六級（Lv. 3 ～ Lv. 6）</span>
       </div>
 
-      <!-- 1 & 2. 題目內容輸入／拍照辨識／PDF或Word抓題 ＋ 9種題型選擇 -->
-      <div style="margin-bottom:1.15rem;">
-        <div class="solver-step-badge">1. 選擇題型並輸入題目（支援拍照辨識、PDF／Word 抓題或貼上文字）</div>
-        <div class="solver-controls-row" style="margin-top:0; margin-bottom:0.6rem;">
+      <!-- Step 1: 選擇題型並匯入題目（上傳圖片與上傳考卷分開，並附題目內容清除鍵） -->
+      <div style="margin-bottom:1.25rem;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+          <div class="solver-step-badge">Step 1: 選擇題型並輸入題目</div>
+          <button type="button" class="solver-clear-btn" id="btnClearQuestionText">🧹 清除題目內容</button>
+        </div>
+
+        <div class="solver-controls-row" style="margin-top:0.2rem; margin-bottom:0.6rem;">
           <select id="solverTypeSelect" class="solver-select" aria-label="選擇題型">
             ${qTypes.map(qt => `<option value="${qt}" ${solverQuestionType === qt ? 'selected' : ''}>題型：${qt}</option>`).join('')}
           </select>
           <label class="solver-btn" style="cursor:pointer;">
-            📷 拍照／選照片辨識
-            <input type="file" id="solverPhotoInput" accept="image/*" capture="environment" style="display:none;">
+            🖼️ 上傳圖片
+            <input type="file" id="solverPhotoInput" accept="image/*" style="display:none;">
           </label>
           <label class="solver-btn" style="cursor:pointer;">
             📑 上傳考卷（PDF／Word／TXT）
@@ -1524,34 +1582,34 @@ function renderSolverPage() {
           ⚠️ 依題號辨識題型（綜合測驗、文意選填、篇章結構、閱讀測驗、混合題）提醒：請上傳 <strong>111 年以後</strong>的學測題目（110 年以前題號編排不同）。
         </div>
 
-        <textarea id="solverInputText" class="solver-textarea" style="margin-top:0.65rem;" placeholder="可直接貼上題目文字，或使用上方「拍照／選照片辨識」、「上傳考卷（PDF／Word／TXT）」自動帶入...">${escapeAttr(solverQuestionText)}</textarea>
+        <textarea id="solverInputText" class="solver-textarea" style="margin-top:0.65rem;" placeholder="可直接貼上題目文字，或使用上方「上傳圖片」、「上傳考卷（PDF／Word／TXT）」自動帶入...">${escapeAttr(solverQuestionText)}</textarea>
 
         <div id="solverImgPreviewWrap" class="${solverUploadedImageDataUrl ? '' : 'hidden'}">
           <div class="solver-img-preview-box">
             <img id="solverImgPreviewThumb" src="${escapeAttr(solverUploadedImageDataUrl)}" class="solver-img-thumb" alt="已上傳題目圖片">
             <div style="flex:1; min-width:180px;">
               <div style="font-size:0.86rem; font-weight:700;">已載入圖片：<span id="solverImgNameText">${escapeAttr(solverUploadedImageName)}</span></div>
-              <div style="font-size:0.78rem; color:var(--text-secondary); margin-top:0.2rem;">若含情境圖、圖表或表情符號，建議使用下方「Gemini 拍照轉文字備案」取得完整畫面敘述。</div>
+              <div style="font-size:0.78rem; color:var(--text-secondary); margin-top:0.2rem;">若含情境圖、圖表或表情符號，建議使用下方「Gemini 圖片轉文字備案」取得完整畫面敘述。</div>
             </div>
             <button type="button" class="reset-section-btn" id="btnClearSolverImg">✕ 移除圖片</button>
           </div>
         </div>
 
-        <!-- 手機拍照備案：一鍵複製「照片轉文字＋圖片敘述」指令給 Gemini -->
+        <!-- 圖片辨識備案：一鍵複製「圖片轉文字＋圖片敘述」指令給 Gemini -->
         <div class="solver-backup-box">
-          <div class="solver-backup-title">📱 手機拍照備案（防止照片圖片辨識失敗）：一鍵複製「轉文字＋圖片敘述」指令貼給 Gemini</div>
+          <div class="solver-backup-title">📱 圖片辨識備案：一鍵複製「圖片轉文字＋圖片敘述」指令貼給 Gemini</div>
           <div class="solver-controls-row" style="margin-top:0.35rem; margin-bottom:0.45rem;">
-            <button type="button" class="solver-btn" id="btnCopyPhotoBackupPrompt">📋 一鍵複製「照片轉文字＋圖片敘述」指令</button>
+            <button type="button" class="solver-btn" id="btnCopyPhotoBackupPrompt">📋 一鍵複製「圖片轉文字＋圖片敘述」指令</button>
             <button type="button" class="solver-btn gemini" id="btnGoGeminiBackup">🚀 前往 Gemini</button>
           </div>
-          <textarea id="solverPhotoBackupPrompt" class="solver-textarea" style="min-height:84px; font-size:0.84rem;" readonly>${escapeAttr(solverPhotoVisionPromptText || buildPhotoToTextPrompt(solverQuestionType))}</textarea>
+          <textarea id="solverPhotoBackupPrompt" class="solver-textarea" style="min-height:80px; font-size:0.84rem;" readonly>${escapeAttr(solverPhotoVisionPromptText || buildPhotoToTextPrompt(solverQuestionType))}</textarea>
         </div>
       </div>
 
-      <!-- 3 & 4. [生成解題內容指令] + [複製指令] + [前往 Gemini] -->
-      <div style="margin-bottom:1.15rem;">
-        <div class="solver-step-badge">2. 生成解題指令並前往 Gemini 產生解題內容</div>
-        <div class="solver-controls-row" style="margin-top:0; margin-bottom:0.65rem;">
+      <!-- Step 2: [生成解題內容指令] + [複製指令] + [前往 Gemini] -->
+      <div style="margin-bottom:1.25rem;">
+        <div class="solver-step-badge">Step 2: 生成解題指令並前往 Gemini</div>
+        <div class="solver-controls-row" style="margin-top:0.2rem; margin-bottom:0.65rem;">
           <button type="button" class="solver-btn primary" id="btnGenSolverPrompt">⚙️ 生成解題內容指令</button>
           <button type="button" class="solver-btn" id="btnCopySolverPrompt">📋 複製指令</button>
           <button type="button" class="solver-btn gemini" id="btnGoGemini">🚀 前往 Gemini</button>
@@ -1560,12 +1618,15 @@ function renderSolverPage() {
         <div class="solver-status-msg" id="solverStatusMsg"></div>
       </div>
 
-      <!-- 5 & 6. 解題內容貼上欄位 + [載入解題內容]（全螢幕視窗） -->
+      <!-- Step 3: 解題內容貼上欄位（附清除鍵） + [載入解題內容] -->
       <div>
-        <div class="solver-step-badge">3. 貼上 Gemini 產生的解題內容並載入全螢幕視窗</div>
-        <textarea id="solverPasteSolution" class="solver-textarea" style="min-height:135px;" placeholder="請將 Gemini 產生的解題內容貼在此處...">${escapeAttr(solverSolutionPaste)}</textarea>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+          <div class="solver-step-badge">Step 3: 貼上解題內容並載入</div>
+          <button type="button" class="solver-clear-btn" id="btnClearSolutionPaste">🧹 清除解題內容</button>
+        </div>
+        <textarea id="solverPasteSolution" class="solver-textarea" style="margin-top:0.2rem; min-height:135px;" placeholder="請將 Gemini 產生的解題內容貼在此處...">${escapeAttr(solverSolutionPaste)}</textarea>
         <div class="solver-controls-row">
-          <button type="button" class="solver-btn primary" id="btnLoadSolvedModal">🖥️ 載入解題內容（全螢幕視窗）</button>
+          <button type="button" class="solver-btn primary" id="btnLoadSolvedModal">🖥️ 載入解題內容</button>
         </div>
       </div>
     </article>
@@ -1594,10 +1655,22 @@ function renderSolverPage() {
   promptTa.addEventListener('input', () => { solverPromptText = promptTa.value; });
   pasteTa.addEventListener('input', () => { solverSolutionPaste = pasteTa.value; });
 
+  document.getElementById('btnClearQuestionText').addEventListener('click', () => {
+    solverQuestionText = '';
+    inputTa.value = '';
+    statusEl.textContent = '🧹 已清除題目內容。';
+  });
+
+  document.getElementById('btnClearSolutionPaste').addEventListener('click', () => {
+    solverSolutionPaste = '';
+    pasteTa.value = '';
+    statusEl.textContent = '🧹 已清除解題內容。';
+  });
+
   photoInp.addEventListener('change', async (e) => {
     const file = e.target.files && e.target.files[0];
     if (!file) return;
-    solverUploadedImageName = file.name || 'photo.jpg';
+    solverUploadedImageName = file.name || 'image.jpg';
     const reader = new FileReader();
     reader.onload = (ev) => {
       solverUploadedImageDataUrl = String(ev.target.result || '');
@@ -1656,24 +1729,24 @@ function renderSolverPage() {
     backupTa.value = txt;
     try {
       await navigator.clipboard.writeText(txt);
-      statusEl.textContent = '📋 已複製「照片轉文字＋圖片敘述」備案指令！請按「前往 Gemini」上傳照片並貼上指令。';
+      statusEl.textContent = '📋 已複製「圖片轉文字＋圖片敘述」備案指令！請按「前往 Gemini」上傳圖片並貼上指令。';
     } catch (err) {
       backupTa.select();
       document.execCommand('copy');
-      statusEl.textContent = '📋 已選取並複製備案指令！請按「前往 Gemini」上傳照片並貼上指令。';
+      statusEl.textContent = '📋 已選取並複製備案指令！請按「前往 Gemini」上傳圖片並貼上指令。';
     }
   });
 
   document.getElementById('btnGoGeminiBackup').addEventListener('click', () => {
     window.open('https://gemini.google.com/app', '_blank', 'noopener,noreferrer');
-    statusEl.textContent = '🚀 已開啟 Gemini，請上傳考題照片並貼上備案指令，取得文字後回到上方輸入框貼上。';
+    statusEl.textContent = '🚀 已開啟 Gemini，請上傳圖片並貼上備案指令，取得文字後回到上方輸入框貼上。';
   });
 
   document.getElementById('btnGenSolverPrompt').addEventListener('click', () => {
     solverQuestionText = inputTa.value.trim();
     solverQuestionType = typeSel.value;
     if (!solverQuestionText) {
-      statusEl.textContent = '⚠️ 請先輸入、拍照辨識或上傳檔案取得題目內容，再生成指令。';
+      statusEl.textContent = '⚠️ 請先輸入、上傳圖片或上傳考卷取得題目內容，再生成指令。';
       return;
     }
     solverPromptText = buildSolverPrompt(solverQuestionType, solverQuestionText);
